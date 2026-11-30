@@ -59,7 +59,7 @@ export function Hero() {
     <section
       ref={section}
       aria-labelledby="hero-title"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,#FCF1D0_55%,#FDF5DC_100%)]"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,#FDF6E1_55%,#FEF9EC_100%)]"
     >
       {/* 3D world */}
       {isDesktop && (
@@ -68,7 +68,7 @@ export function Hero() {
         </div>
       )}
       {/* Legibility veil */}
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(252,241,208,1)_0%,rgba(252,241,208,.9)_48%,rgba(252,241,208,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(252,241,208,.96)_0%,rgba(252,241,208,.78)_38%,rgba(252,241,208,0)_64%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(253,246,225,1)_0%,rgba(253,246,225,.9)_48%,rgba(253,246,225,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(253,246,225,.96)_0%,rgba(253,246,225,.78)_38%,rgba(253,246,225,0)_64%)]" />
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">

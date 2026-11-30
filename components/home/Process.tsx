@@ -21,13 +21,13 @@ const visuals = [
   </svg>,
   // Design — layout grid
   <svg key="de" viewBox="0 0 200 140" className="h-full w-full" aria-hidden>
-    <rect x="25" y="20" width="150" height="100" rx="6" fill="#FFF9E9" stroke="#BFC6D6" />
+    <rect x="25" y="20" width="150" height="100" rx="6" fill="#FFFCF3" stroke="#BFC6D6" />
     <rect x="35" y="30" width="60" height="40" rx="3" fill="#5B7DC4" />
     <rect x="105" y="30" width="60" height="8" rx="4" fill="#22396F" />
     <rect x="105" y="44" width="40" height="6" rx="3" fill="#BFC6D6" />
     <rect x="35" y="80" width="40" height="30" rx="3" fill="#BFC6D6" />
     <rect x="80" y="80" width="40" height="30" rx="3" fill="#8A96B4" />
-    <rect x="125" y="80" width="40" height="30" rx="3" fill="#FCF1D0" stroke="#BFC6D6" />
+    <rect x="125" y="80" width="40" height="30" rx="3" fill="#FDF6E1" stroke="#BFC6D6" />
   </svg>,
   // Develop — brackets
   <svg key="dv" viewBox="0 0 200 140" className="h-full w-full" aria-hidden>

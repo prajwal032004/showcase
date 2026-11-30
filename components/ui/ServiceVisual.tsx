@@ -91,6 +91,21 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
           ))}
         </div>
       )}
+      {kind === "consult" && (
+        <div className="absolute inset-0">
+          <div className={cn("absolute left-[14%] top-[20%] w-[46%] rounded-xl rounded-bl-sm p-3", card, T, "group-hover:-translate-y-1")}>
+            <div className={cn("h-2 w-3/4 rounded-full", line)} />
+            <div className={cn("mt-2 h-2 w-1/2 rounded-full", line)} />
+          </div>
+          <div className={cn("absolute right-[14%] top-[46%] w-[42%] rounded-xl rounded-br-sm bg-deep p-3", T, "group-hover:translate-y-1")}>
+            <div className="h-2 w-2/3 rounded-full bg-lav/50" />
+            <div className="mt-2 h-2 w-1/3 rounded-full bg-lav/30" />
+          </div>
+          <svg viewBox="0 0 24 24" className={cn("absolute bottom-[12%] left-[22%] size-[16%] text-peri", T, "group-hover:-translate-y-1.5")}>
+            <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+          </svg>
+        </div>
+      )}
       {kind === "revamp" && (
         <div className={cn("absolute inset-[12%] overflow-hidden rounded-md", card)}>
           <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,#DCD3BA_0_6px,#F1E6C6_6px_12px)]" />

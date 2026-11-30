@@ -17,8 +17,8 @@ const C = {
   peri: "#5B7DC4",
   muted: "#8A96B4",
   mist: "#BFC6D6",
-  lav: "#FCF1D0",
-  paper: "#FFF9E9",
+  lav: "#FDF6E1",
+  paper: "#FFFCF3",
   ink: "#0D1C42",
   night: "#010736",
 };
@@ -260,7 +260,7 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
           position: "relative",
           background: dark
             ? `linear-gradient(150deg, ${C.night} 0%, #0F2150 60%, ${C.deep} 100%)`
-            : "linear-gradient(160deg, #FEF7E3 0%, #FCF1D0 45%, #E0DBCB 100%)",
+            : "linear-gradient(160deg, #FFFAEE 0%, #FDF6E1 45%, #E0DBCB 100%)",
           fontFamily: "sans-serif",
           color: fg,
         }}
@@ -295,7 +295,7 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
               fontSize: 17,
               letterSpacing: 3,
               color: dark ? C.lav : C.deep,
-              background: dark ? "rgba(252,241,208,.12)" : "rgba(34,57,111,.09)",
+              background: dark ? "rgba(253,246,225,.12)" : "rgba(34,57,111,.09)",
             }}
           >
             {eyebrow.toUpperCase()}

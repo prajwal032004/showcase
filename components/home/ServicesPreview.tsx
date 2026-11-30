@@ -20,7 +20,7 @@ export function ServicesPreview() {
           </ButtonLink>
         </div>
 
-        <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-ink/10 sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
+        <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-ink/10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
           {featuredServices.map((s) => (
             <Link
               key={s.slug}

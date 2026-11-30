@@ -1,4 +1,4 @@
-export type ServiceVisual = "design" | "develop" | "commerce" | "landing" | "business" | "revamp";
+export type ServiceVisual = "design" | "develop" | "commerce" | "landing" | "business" | "revamp" | "consult";
 
 export type Service = {
   slug: string;
@@ -110,6 +110,7 @@ export const services: Service[] = [
     intro:
       "If your current site feels dated, slow or hard to use, we redesign it around what your business needs today — keeping what works and fixing what does not.",
     visual: "revamp",
+    featured: true,
     points: [
       { title: "Redesign outdated sites", text: "A fresh visual direction that reflects where your business is now." },
       { title: "Improved navigation", text: "Simplified structure so visitors find what they need quickly." },
@@ -118,6 +119,25 @@ export const services: Service[] = [
       { title: "Performance", text: "Lighter pages and better loading for a smoother experience." },
       { title: "Better presentation", text: "Your services explained more clearly and persuasively." },
     ],
+  },
+  {
+    slug: "consultation",
+    index: "07",
+    title: "Consultation",
+    short: "Expert advice on your website, domain and digital presence — offline or online.",
+    intro:
+      "Not sure where to start? Sit down with us in person or on a call. We review what you have, understand where you want to go and give you a clear, honest plan — whether or not you build with us.",
+    visual: "consult",
+    featured: true,
+    points: [
+      { title: "Offline consultation", text: "Meet us in person for a focused, face-to-face planning session." },
+      { title: "Online consultation", text: "A video call at a time that suits you, wherever you are." },
+      { title: "Website audit", text: "An honest review of your current site's design, speed, SEO and mobile experience." },
+      { title: "Project planning", text: "Pages, features, timeline and budget mapped into a clear written plan." },
+      { title: "Domain & email guidance", text: "Choosing the right name, buying it safely and setting up business email." },
+      { title: "Platform advice", text: "Which tools fit your needs — from simple sites to Shopify stores or booking services." },
+    ],
+    note: "Consultation fees, if any, are confirmed before the session and adjusted against your project if you go ahead with us.",
   },
 ];
 

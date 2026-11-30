@@ -198,7 +198,7 @@ export const projects: Project[] = [
     ],
     features: ["Animated product story", "Team & careers pages", "Investor contact", "Press kit download"],
     technologies: ["Next.js", "Three.js", "Tailwind CSS", "GSAP"],
-    theme: { layout: "startup", bg: "#FCF1D0", ink: "#1A1F45", accent: "#22396F", soft: "#BFC6D6", headline: "Built for what's next.", brand: "kinetic" },
+    theme: { layout: "startup", bg: "#FDF6E1", ink: "#1A1F45", accent: "#22396F", soft: "#BFC6D6", headline: "Built for what's next.", brand: "kinetic" },
   },
 ];
 

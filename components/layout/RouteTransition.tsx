@@ -100,10 +100,10 @@ export function RouteTransition() {
         transition={{ duration: 0.4, delay: phase === "cover" ? 0.25 : 0 }}
       >
         <svg viewBox="0 0 48 48" className="size-10" aria-hidden>
-          <rect x="2" y="4" width="44" height="12" rx="2" fill="#FCF1D0" />
+          <rect x="2" y="4" width="44" height="12" rx="2" fill="#FDF6E1" />
           <rect x="2" y="18" width="14" height="12" rx="2" fill="#BFC6D6" />
           <rect x="2" y="32" width="30" height="12" rx="2" fill="#8A96B4" />
-          <circle cx="40" cy="38" r="6" fill="#FCF1D0" />
+          <circle cx="40" cy="38" r="6" fill="#FDF6E1" />
         </svg>
         <p className="mt-5 font-display text-[clamp(2rem,4vw,4rem)] font-light tracking-[-0.04em]">{label}</p>
       </motion.div>

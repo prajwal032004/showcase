@@ -86,7 +86,7 @@ export function BrandPromise() {
             <span key={l.text} className="mask-line" aria-hidden>
               <span
                 data-promise-line
-                className={`block origin-bottom-left ${l.accent ? "bg-[linear-gradient(100deg,#FCF1D0_10%,#E9CF8A_55%,#FCF1D0_95%)] bg-clip-text pr-[0.08em] font-extralight italic text-transparent" : ""}`}
+                className={`block origin-bottom-left ${l.accent ? "bg-[linear-gradient(100deg,#FDF6E1_10%,#E9CF8A_55%,#FDF6E1_95%)] bg-clip-text pr-[0.08em] font-extralight italic text-transparent" : ""}`}
               >
                 {l.text}
               </span>

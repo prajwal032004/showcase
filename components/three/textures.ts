@@ -7,8 +7,8 @@ const C = {
   peri: "#5B7DC4",
   muted: "#8A96B4",
   mist: "#BFC6D6",
-  lav: "#FCF1D0",
-  paper: "#FFF9E9",
+  lav: "#FDF6E1",
+  paper: "#FFFCF3",
   ink: "#0D1C42",
   night: "#010736",
 };
@@ -153,7 +153,7 @@ export function productTexture() {
   const f = fontFamily();
   clipRounded(ctx, W, H, 36);
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#FDF6E0");
+  g.addColorStop(0, "#FEF9EB");
   g.addColorStop(1, "#E4DECB");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
@@ -215,7 +215,7 @@ export function portraitTexture() {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   // abstract presenter silhouette
-  ctx.fillStyle = "rgba(252,241,208,.22)";
+  ctx.fillStyle = "rgba(253,246,225,.22)";
   ctx.beginPath();
   ctx.arc(310, 300, 110, 0, Math.PI * 2);
   ctx.fill();
@@ -223,7 +223,7 @@ export function portraitTexture() {
   ctx.ellipse(310, 690, 240, 260, 0, Math.PI, 0);
   ctx.fill();
   // play
-  ctx.fillStyle = "rgba(252,241,208,.95)";
+  ctx.fillStyle = "rgba(253,246,225,.95)";
   ctx.beginPath();
   ctx.arc(310, 420, 54, 0, Math.PI * 2);
   ctx.fill();
@@ -242,7 +242,7 @@ export function portraitTexture() {
   ctx.fillText("2026 · 01:24", 44, 104);
   ctx.globalAlpha = 1;
   // progress bar
-  ctx.fillStyle = "rgba(252,241,208,.25)";
+  ctx.fillStyle = "rgba(253,246,225,.25)";
   rr(ctx, 44, 700, 532, 6, 3);
   ctx.fill();
   ctx.fillStyle = C.lav;
@@ -266,7 +266,7 @@ export function dashboardTexture() {
   rr(ctx, 32, 36, 36, 36, 9);
   ctx.fill();
   for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = i === 1 ? "rgba(91,125,196,.35)" : "rgba(252,241,208,.1)";
+    ctx.fillStyle = i === 1 ? "rgba(91,125,196,.35)" : "rgba(253,246,225,.1)";
     rr(ctx, 28, 120 + i * 58, 164, 36, 10);
     ctx.fill();
   }
@@ -281,10 +281,10 @@ export function dashboardTexture() {
   ];
   stats.forEach(([l, v, d], i) => {
     const x = 260 + i * 270;
-    ctx.fillStyle = "rgba(252,241,208,.06)";
+    ctx.fillStyle = "rgba(253,246,225,.06)";
     rr(ctx, x, 120, 250, 140, 18);
     ctx.fill();
-    ctx.fillStyle = "rgba(252,241,208,.55)";
+    ctx.fillStyle = "rgba(253,246,225,.55)";
     ctx.font = `400 19px ${f}`;
     ctx.fillText(l, x + 24, 160);
     ctx.fillStyle = C.lav;
@@ -295,7 +295,7 @@ export function dashboardTexture() {
     ctx.fillText(d, x + 170, 220);
   });
   // chart
-  ctx.fillStyle = "rgba(252,241,208,.06)";
+  ctx.fillStyle = "rgba(253,246,225,.06)";
   rr(ctx, 260, 290, 790, 380, 18);
   ctx.fill();
   const pts = [0.3, 0.42, 0.38, 0.55, 0.5, 0.68, 0.62, 0.8, 0.74, 0.9];
