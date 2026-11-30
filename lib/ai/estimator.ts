@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  FORMA PROJECT ANALYZER — runs 100% in the browser.
+ *  CRAFTO PROJECT ANALYZER — runs 100% in the browser.
  *  Reads a free-text project description, detects project type,
  *  industry, features and page count, then produces a scoped
  *  recommendation with an indicative price range and timeline.

@@ -1,4 +1,4 @@
-# Forma Studio — website
+# Crafto — website
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Three.js · GSAP + ScrollTrigger · Lenis · Framer Motion.
 

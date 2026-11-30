@@ -65,7 +65,7 @@ export const viewport: Viewport = {
 };
 
 /** Runs before paint: skip the intro loader on repeat visits / reduced motion. */
-const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('forma-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='seen'}}catch(e){document.documentElement.dataset.intro='seen'}`;
+const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('crafto-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='seen'}}catch(e){document.documentElement.dataset.intro='seen'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

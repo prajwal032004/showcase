@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  FORMA ASSISTANT — a lightweight, on-device conversational engine.
+ *  CRAFTO ASSISTANT — a lightweight, on-device conversational engine.
  *  • Normalises text (synonyms, light stemming, typo tolerance)
  *  • Scores intents with weighted keywords + phrase similarity
  *  • Keeps short-term context (follow-ups, pending questions)

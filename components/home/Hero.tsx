@@ -72,36 +72,41 @@ export function Hero() {
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
-          <div data-hero-fade className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-paper/70 py-1.5 pl-2 pr-3.5 text-[0.78rem] text-ink/75 backdrop-blur-sm sm:text-sm">
-            <span className="relative grid size-5 place-items-center rounded-full bg-deep/10">
+          <div data-hero-fade className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink/10 bg-paper/70 py-1.5 pl-2 pr-3.5 text-[0.78rem] text-ink/75 backdrop-blur-sm sm:mb-8 sm:text-sm">
+            <span className="relative grid size-5 shrink-0 place-items-center rounded-full bg-deep/10">
               <span className="animate-pulse-dot size-1.5 rounded-full bg-deep" />
             </span>
-            <span className="font-medium text-ink">{site.tagline}</span>
-            <span className="hidden text-ink/30 sm:inline">/</span>
-            <span className="hidden sm:inline">{site.availability}</span>
+            <span className="font-medium text-ink">{site.domain}</span>
+            <span className="text-ink/30">/</span>
+            <span className="truncate">
+              <span className="sm:hidden">Web design studio</span>
+              <span className="hidden sm:inline">{hero.status}</span>
+            </span>
           </div>
 
-          <h1 id="hero-title" className="display-xl text-[clamp(2.3rem,5.1vw,9rem)]! uppercase text-ink" aria-label={hero.headline.join(" ")}>
+          {/* The tagline is the headline. Sized so "craftsmanship" always fits one line, from 320px phones up. */}
+          <h1
+            id="hero-title"
+            className="display-xl text-[clamp(2.1rem,10.6vw,5.6rem)]! uppercase text-ink md:text-[clamp(4.5rem,9vw,7rem)]! lg:text-[clamp(4rem,6.6vw,10.5rem)]!"
+            aria-label={site.tagline}
+          >
             {hero.headline.map((line, i) => (
               <span key={i} className="mask-line" aria-hidden>
-                <span data-hero-line className="block origin-bottom-left will-change-transform">
-                  {i === 2 ? (
-                    <>
-                      <span className="font-extralight italic text-deep">{line.split(" ")[0]}</span> {line.split(" ").slice(1).join(" ")}
-                    </>
-                  ) : (
-                    line
-                  )}
+                <span
+                  data-hero-line
+                  className={`block origin-bottom-left will-change-transform ${line.accent ? "font-extralight italic normal-case tracking-[-0.055em] text-deep" : ""}`}
+                >
+                  {line.text}
                 </span>
               </span>
             ))}
           </h1>
 
-          <div className="mt-8 flex flex-col gap-8 sm:mt-10 md:max-w-xl">
+          <div className="mt-7 flex flex-col gap-7 sm:mt-10 sm:gap-8 md:max-w-xl">
             <p data-hero-fade className="text-base leading-relaxed text-ink/70 sm:text-lg">
               {hero.sub}
             </p>
-            <div data-hero-fade className="flex flex-wrap items-center gap-3">
+            <div data-hero-fade className="flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center">
               <ButtonLink href="/contact" size="lg" icon>
                 Start a project
               </ButtonLink>

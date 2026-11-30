@@ -13,7 +13,7 @@ import { copyText, cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
 type Msg = { id: number; role: "user" | "bot"; text: string; reply?: BotReply; streamed?: boolean };
-const STORE = "forma-chat";
+const STORE = "crafto-chat";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Tiny markdown: **bold**, *italic*, line breaks, bullet lines. */
@@ -178,8 +178,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
 
   useEffect(() => {
     const on = (e: Event) => ask((e as CustomEvent<string>).detail);
-    window.addEventListener("forma:chat-ask", on);
-    return () => window.removeEventListener("forma:chat-ask", on);
+    window.addEventListener("crafto:chat-ask", on);
+    return () => window.removeEventListener("crafto:chat-ask", on);
   }, [ask]);
 
   const runAction = async (a: ChatAction) => {

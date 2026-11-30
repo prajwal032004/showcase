@@ -44,7 +44,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const setReady = useCallback(() => {
     try {
-      sessionStorage.setItem("forma-intro", "1");
+      sessionStorage.setItem("crafto-intro", "1");
     } catch {}
     document.documentElement.dataset.intro = "done";
     setReadyState(true);

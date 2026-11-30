@@ -135,8 +135,8 @@ export function Loader() {
               <svg viewBox="0 0 48 48" className="size-14 sm:size-16" aria-hidden>
                 {[
                   { y: 4, w: 44, fill: "#3D52A0" },
-                  { y: 18, w: 30, fill: "#7091E6" },
-                  { y: 32, w: 16, fill: "#8697C4" },
+                  { y: 18, w: 14, fill: "#7091E6" },
+                  { y: 32, w: 30, fill: "#8697C4" },
                 ].map((r, i) => (
                   <motion.rect
                     key={i}
@@ -151,20 +151,20 @@ export function Loader() {
                   />
                 ))}
                 <motion.circle
-                  cx={39}
+                  cx={40}
                   cy={38}
                   r={6}
                   fill="#3D52A0"
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.7, ease: [0.34, 1.4, 0.64, 1], delay: 0.45 }}
-                  style={{ transformOrigin: "39px 38px" }}
+                  style={{ transformOrigin: "40px 38px" }}
                 />
               </svg>
 
               <div className="mt-5 overflow-hidden">
                 <motion.p
-                  className="flex items-baseline gap-2 font-display text-base font-medium tracking-[-0.03em] text-ink/70"
+                  className="flex items-baseline gap-1 font-display text-base font-medium tracking-[-0.03em] text-ink/70"
                   initial={{ y: "110%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
@@ -175,11 +175,11 @@ export function Loader() {
               </div>
 
               {/* Tagline — the hero of the intro */}
-              <p className="mt-5 font-display text-[clamp(2.4rem,7vw,5.5rem)] font-light leading-[0.95] tracking-[-0.05em] text-ink">
+              <p className="mt-5 font-display text-[clamp(2.1rem,9vw,5.5rem)] font-light leading-[0.95] tracking-[-0.05em] text-ink">
                 {TAGLINE.map((word, i) => (
                   <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                     <motion.span
-                      className={`inline-block ${i >= 2 ? "font-extralight italic text-deep" : ""}`}
+                      className={`inline-block ${i === 1 ? "font-extralight italic text-deep" : ""}`}
                       initial={{ y: "105%", rotate: 4 }}
                       animate={{ y: 0, rotate: 0 }}
                       transition={{ duration: 1, ease: EASE, delay: 0.45 + i * 0.09 }}

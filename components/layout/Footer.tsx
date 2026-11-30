@@ -27,7 +27,7 @@ export function Footer() {
               <Wordmark className="text-2xl" />
             </Link>
             <p className="mt-8 font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-light leading-[1.05] tracking-[-0.035em] text-lav">
-              Dream it. <span className="font-extralight italic text-peri">We build it.</span>
+              The <span className="font-extralight italic text-peri">craftsmanship</span> you deserve.
             </p>
             <p className="mt-4 max-w-sm text-lav/60">
               An independent studio designing and building thoughtful, high-performance websites.

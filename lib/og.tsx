@@ -42,9 +42,9 @@ function Mark({ size = 40, light = false }: { size?: number; light?: boolean }) 
   return (
     <svg width={size} height={size} viewBox="0 0 48 48">
       <rect x="2" y="4" width="44" height="12" rx="2" fill={light ? C.lav : C.deep} />
-      <rect x="2" y="18" width="30" height="12" rx="2" fill={light ? C.mist : C.peri} />
-      <rect x="2" y="32" width="16" height="12" rx="2" fill={C.muted} />
-      <circle cx="39" cy="38" r="6" fill={light ? C.lav : C.deep} />
+      <rect x="2" y="18" width="14" height="12" rx="2" fill={light ? C.mist : C.peri} />
+      <rect x="2" y="32" width="30" height="12" rx="2" fill={C.muted} />
+      <circle cx="40" cy="38" r="6" fill={light ? C.lav : C.deep} />
     </svg>
   );
 }
@@ -108,7 +108,7 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
         ))}
         <div style={{ position: "absolute", left: 400, top: 0, width: 56, height: 56, borderRadius: 99, background: C.deep, display: "flex" }} />
         <div style={{ position: "absolute", left: 0, top: 150, display: "flex" }}>
-          <Browser w={250} h={170} bg="#E9E5F6" ink={C.ink} accent={C.deep} soft={C.mist} headline="Design that performs." brand="FORMA" />
+          <Browser w={250} h={170} bg="#E9E5F6" ink={C.ink} accent={C.deep} soft={C.mist} headline="Design that performs." brand={site.wordmark} />
         </div>
       </div>
     );

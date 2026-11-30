@@ -9,7 +9,7 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
       id: "card",
       size: ogSize,
       contentType: ogContentType,
-      alt: `${p.title} — ${p.type}${p.concept ? " concept" : ""} by Forma Studio`,
+      alt: `${p.title} — ${p.type}${p.concept ? " concept" : ""} by Crafto`,
     },
   ];
 }

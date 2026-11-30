@@ -12,12 +12,12 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: `${site.name} — Web Design & Development Studio`,
+    title: `${site.name} — Web Design Studio | ${site.tagline.replace(/\.$/, "")}`,
     description:
-    "Independent web design & development studio crafting custom, fast, responsive websites that make brands impossible to ignore. From ₹15,000.",
+      "Crafto is an independent web design & development studio crafting custom, fast, responsive websites — the craftsmanship you deserve. From ₹15,000.",
     path: "/",
   }),
-  title: { absolute: `${site.name} — Web Design & Development Studio` },
+  title: { absolute: `${site.name} — Web Design Studio | ${site.tagline.replace(/\.$/, "")}` },
 };
 
 export default function HomePage() {

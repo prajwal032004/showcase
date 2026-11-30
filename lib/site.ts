@@ -4,22 +4,24 @@
  * ─────────────────────────────────────────────────────────────
  */
 export const site = {
-  name: "Forma Studio",
-  shortName: "Forma",
+  name: "Crafto",
+  shortName: "Crafto",
+  /** Public domain — shown in the logo suffix, mockups and social cards */
+  domain: "crafto.in",
   /** Used in the logo wordmark */
-  wordmark: "FORMA",
-  wordmarkSuffix: "STUDIO",
+  wordmark: "CRAFTO",
+  wordmarkSuffix: ".IN",
   /** Primary brand line — loader, hero, footer */
-  tagline: "Dream It. We Build It.",
+  tagline: "The Craftsmanship You Deserve.",
   /** Supporting lines */
   promise: "What We Promise, We Deliver.",
   craft: "Your Vision. Our Craft.",
   description:
-    "Forma Studio is an independent web design & development studio crafting custom, high-performance websites that help brands stand out, build trust and turn visitors into customers.",
+    "Crafto is an independent web design & development studio crafting custom, high-performance websites that help brands stand out, build trust and turn visitors into customers.",
   /** Resolved in next.config.ts (NEXT_PUBLIC_SITE_URL → Vercel domain → localhost) */
   url: (process.env.SITE_URL_RESOLVED || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** Set NEXT_PUBLIC_STUDIO_EMAIL — the contact form opens Gmail addressed to this inbox */
-  email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "hello@formastudio.example",
+  email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "hello@crafto.in",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide
   location: "India · Working worldwide", // placeholder
   locale: "en_IN",
@@ -155,9 +157,14 @@ export const pricing = {
 } as const;
 
 export const hero = {
-  status: "Independent digital studio · Available for select projects",
-  headline: ["We build digital", "experiences that make", "brands impossible", "to ignore."],
-  sub: "We design and build thoughtful, high-performance websites that help businesses stand out, build trust and turn visitors into customers.",
+  status: "Independent web design & development studio",
+  /** The tagline, split into display lines. `accent` lines render in italic indigo. */
+  headline: [
+    { text: "The", accent: false },
+    { text: "craftsmanship", accent: true },
+    { text: "you deserve.", accent: false },
+  ],
+  sub: "Crafto designs and builds thoughtful, high-performance websites that help businesses stand out, build trust and turn visitors into customers.",
 } as const;
 
 export function absoluteUrl(path = "/") {

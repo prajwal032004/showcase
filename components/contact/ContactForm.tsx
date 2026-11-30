@@ -25,7 +25,7 @@ import { useSmoothScroll, useToast } from "@/components/layout/Providers";
 import { copyText, cn } from "@/lib/utils";
 
 type Step = "form" | "review" | "opened";
-const STORE = "forma-inquiry-draft";
+const STORE = "crafto-inquiry-draft";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ContactForm() {
@@ -66,8 +66,8 @@ export function ContactForm() {
         setStep("form");
       } catch {}
     };
-    window.addEventListener("forma:draft-updated", reload);
-    return () => window.removeEventListener("forma:draft-updated", reload);
+    window.addEventListener("crafto:draft-updated", reload);
+    return () => window.removeEventListener("crafto:draft-updated", reload);
   }, []);
 
   useEffect(() => {

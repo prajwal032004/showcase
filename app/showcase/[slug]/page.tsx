@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return pageMetadata({
     title: `${p.title} — ${p.concept ? "Concept" : "Case Study"}`,
-    description: `${p.summary} ${p.concept ? "A design concept" : "A live project"} by Forma Studio: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
+    description: `${p.summary} ${p.concept ? "A design concept" : "A live project"} by Crafto: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
     path: `/showcase/${p.slug}`,
   });
 }

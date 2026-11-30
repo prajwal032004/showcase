@@ -1,6 +1,6 @@
 /**
  * ═════════════════════════════════════════════════════════════
- *  FORMA ASSISTANT DICTIONARY — edit freely.
+ *  CRAFTO ASSISTANT DICTIONARY — edit freely.
  *
  *  1. SYNONYMS  → maps many words/typos onto one canonical token.
  *                 Canonical tokens are what `keys` below match on.

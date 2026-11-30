@@ -1,6 +1,6 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Forma Studio terms and conditions";
+export const alt = "Crafto terms and conditions";
 export const size = ogSize;
 export const contentType = ogContentType;
 

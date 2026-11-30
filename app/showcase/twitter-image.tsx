@@ -1,6 +1,6 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Forma Studio showcase — live projects and design concepts";
+export const alt = "Crafto showcase — live projects and design concepts";
 export const size = ogSize;
 export const contentType = ogContentType;
 

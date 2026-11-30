@@ -1,6 +1,6 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Forma Studio services and pricing — websites from ₹15,000";
+export const alt = "Crafto services and pricing — websites from ₹15,000";
 export const size = ogSize;
 export const contentType = ogContentType;
 

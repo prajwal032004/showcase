@@ -18,8 +18,8 @@ export function Marquee({ items, className, duration = 38, reverse = false }: { 
           {t}
           <svg viewBox="0 0 48 48" className="size-[0.5em] opacity-60" aria-hidden>
             <rect x="2" y="4" width="44" height="12" rx="1.5" fill="currentColor" />
-            <rect x="2" y="18" width="30" height="12" rx="1.5" fill="currentColor" />
-            <rect x="2" y="32" width="16" height="12" rx="1.5" fill="currentColor" />
+            <rect x="2" y="18" width="14" height="12" rx="1.5" fill="currentColor" />
+            <rect x="2" y="32" width="30" height="12" rx="1.5" fill="currentColor" />
           </svg>
         </span>
       ))}

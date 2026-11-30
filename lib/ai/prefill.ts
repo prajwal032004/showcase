@@ -3,8 +3,8 @@
 import { emptyInquiry, formatText, type Inquiry } from "@/lib/inquiry";
 import { inr, type Estimate } from "./estimator";
 
-export const DRAFT_KEY = "forma-inquiry-draft";
-export const DRAFT_EVENT = "forma:draft-updated";
+export const DRAFT_KEY = "crafto-inquiry-draft";
+export const DRAFT_EVENT = "crafto:draft-updated";
 
 /** Merge an AI estimate into the contact-form draft (kept in sessionStorage only). */
 export function applyEstimateToDraft(est: Estimate, description: string) {

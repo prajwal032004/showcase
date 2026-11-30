@@ -73,7 +73,7 @@ export function browserTexture(brand: string) {
   ctx.fillStyle = C.muted;
   ctx.font = `500 17px ${f}`;
   ctx.textAlign = "center";
-  ctx.fillText(`${brand.toLowerCase()}.studio`, 640, 38);
+  ctx.fillText(`${brand.toLowerCase()}.in`, 640, 38);
   ctx.textAlign = "left";
   // hero gradient
   const g = ctx.createLinearGradient(0, 64, W, H);
@@ -438,12 +438,12 @@ export function markTexture() {
   ctx.fillStyle = "rgba(61,82,160,.55)";
   rr(ctx, 2, 4, 44, 12, 1.5);
   ctx.fill();
-  rr(ctx, 2, 18, 30, 12, 1.5);
+  rr(ctx, 2, 18, 14, 12, 1.5);
   ctx.fill();
-  rr(ctx, 2, 32, 16, 12, 1.5);
+  rr(ctx, 2, 32, 30, 12, 1.5);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(39, 38, 6, 0, Math.PI * 2);
+  ctx.arc(40, 38, 6, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   return finish(c);

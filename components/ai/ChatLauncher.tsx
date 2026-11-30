@@ -9,7 +9,7 @@ import { useIntro } from "@/components/layout/Providers";
 // The chat panel (engine + UI) loads only when first opened — zero cost on page load.
 const ChatPanel = dynamic(() => import("./ChatPanel"), { ssr: false });
 
-export const CHAT_OPEN_EVENT = "forma:chat-open";
+export const CHAT_OPEN_EVENT = "crafto:chat-open";
 
 export function ChatLauncher() {
   const { ready } = useIntro();
@@ -22,7 +22,7 @@ export function ChatLauncher() {
       setMounted(true);
       setOpen(true);
       const q = (e as CustomEvent<string | undefined>).detail;
-      if (q) setTimeout(() => window.dispatchEvent(new CustomEvent("forma:chat-ask", { detail: q })), 400);
+      if (q) setTimeout(() => window.dispatchEvent(new CustomEvent("crafto:chat-ask", { detail: q })), 400);
     };
     window.addEventListener(CHAT_OPEN_EVENT, on);
     return () => window.removeEventListener(CHAT_OPEN_EVENT, on);
@@ -33,13 +33,13 @@ export function ChatLauncher() {
     if (!ready) return;
     let seen = false;
     try {
-      seen = !!sessionStorage.getItem("forma-chat-hint");
+      seen = !!sessionStorage.getItem("crafto-chat-hint");
     } catch {}
     if (seen) return;
     const t = setTimeout(() => {
       setHint(true);
       try {
-        sessionStorage.setItem("forma-chat-hint", "1");
+        sessionStorage.setItem("crafto-chat-hint", "1");
       } catch {}
     }, 9000);
     const t2 = setTimeout(() => setHint(false), 17000);
@@ -77,7 +77,7 @@ export function ChatLauncher() {
         <motion.button
           type="button"
           onClick={toggle}
-          aria-label={open ? "Close assistant" : "Open Forma assistant"}
+          aria-label={open ? "Close assistant" : "Open Crafto assistant"}
           aria-expanded={open}
           initial={{ scale: 0, opacity: 0 }}
           animate={ready ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
