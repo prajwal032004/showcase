@@ -6,7 +6,7 @@ const T = "transition-all duration-700 ease-[var(--ease-out-expo)]";
 /** Minimal, CSS-only illustrations. Animate on parent `.group` hover. */
 export function ServiceVisual({ kind, className, dark = false }: { kind: V; className?: string; dark?: boolean }) {
   const line = dark ? "bg-lav/20" : "bg-ink/10";
-  const card = dark ? "bg-lav/10 ring-1 ring-lav/15" : "bg-paper ring-1 ring-ink/[0.06] shadow-[0_18px_40px_-24px_rgba(22,27,63,.45)]";
+  const card = dark ? "bg-lav/10 ring-1 ring-lav/15" : "bg-paper ring-1 ring-ink/[0.06] shadow-[0_18px_40px_-24px_rgba(13,28,66,.45)]";
   return (
     <div aria-hidden className={cn("relative aspect-[4/3] w-full overflow-hidden", className)}>
       {kind === "design" && (
@@ -56,7 +56,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
       {kind === "commerce" && (
         <>
           <div className={cn("absolute left-[16%] top-[14%] h-[70%] w-[38%] rounded-md p-2.5", card, T, "group-hover:-translate-y-2")}>
-            <div className="h-[62%] rounded bg-[radial-gradient(circle_at_40%_35%,#c9d4ff,#7091E6_45%,#3D52A0)]" />
+            <div className="h-[62%] rounded bg-[radial-gradient(circle_at_40%_35%,#c9d4ff,#5B7DC4_45%,#22396F)]" />
             <div className={cn("mt-2 h-2 w-2/3 rounded-full", line)} />
             <div className="mt-2 h-4 w-full rounded-full bg-deep" />
           </div>
@@ -93,7 +93,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
       )}
       {kind === "revamp" && (
         <div className={cn("absolute inset-[12%] overflow-hidden rounded-md", card)}>
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,#d8d4e3_0_6px,#e8e4f0_6px_12px)]" />
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,#DCD3BA_0_6px,#F1E6C6_6px_12px)]" />
           <div className="absolute inset-y-0 left-0 w-[55%] bg-gradient-to-br from-lav to-mist transition-[width] duration-700 ease-[var(--ease-out-expo)] group-hover:w-[92%]">
             <div className="m-3 h-2 w-1/2 rounded-full bg-ink/20" />
             <div className="mx-3 h-6 w-3/4 rounded bg-deep/80" />

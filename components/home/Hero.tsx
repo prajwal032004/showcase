@@ -59,7 +59,7 @@ export function Hero() {
     <section
       ref={section}
       aria-labelledby="hero-title"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#dfe2f6_0%,#ede8f5_55%,#f3f0f9_100%)]"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,#FCF1D0_55%,#FDF5DC_100%)]"
     >
       {/* 3D world */}
       {isDesktop && (
@@ -68,7 +68,7 @@ export function Hero() {
         </div>
       )}
       {/* Legibility veil */}
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(237,232,245,1)_0%,rgba(237,232,245,.9)_48%,rgba(237,232,245,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(237,232,245,.96)_0%,rgba(237,232,245,.78)_38%,rgba(237,232,245,0)_64%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(252,241,208,1)_0%,rgba(252,241,208,.9)_48%,rgba(252,241,208,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(252,241,208,.96)_0%,rgba(252,241,208,.78)_38%,rgba(252,241,208,0)_64%)]" />
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
@@ -87,7 +87,7 @@ export function Hero() {
           {/* The tagline is the headline. Sized so "craftsmanship" always fits one line, from 320px phones up. */}
           <h1
             id="hero-title"
-            className="display-xl text-[clamp(2.1rem,10.6vw,5.6rem)]! uppercase text-ink md:text-[clamp(4.5rem,9vw,7rem)]! lg:text-[clamp(4rem,6.6vw,10.5rem)]!"
+            className="display-xl text-[clamp(2.4rem,12.6vw,5.6rem)]! uppercase text-ink md:text-[clamp(5rem,11vw,8rem)]! lg:text-[clamp(4rem,6.6vw,10.5rem)]!"
             aria-label={site.tagline}
           >
             {hero.headline.map((line, i) => (
@@ -145,7 +145,7 @@ function SceneFallback() {
         {[180, 260, 340, 420, 300].map((h, i) => (
           <div
             key={i}
-            className="w-24 rounded-md bg-gradient-to-b from-paper to-[#dfe3f5] shadow-[0_30px_60px_-30px_rgba(61,82,160,.5)] md:w-32"
+            className="w-24 rounded-md bg-gradient-to-b from-paper to-[#E9E2CB] shadow-[0_30px_60px_-30px_rgba(34,57,111,.5)] md:w-32"
             style={{ height: h }}
           />
         ))}

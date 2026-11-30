@@ -12,7 +12,7 @@ export function ProjectCard({ project, index, className, size = "md" }: { projec
     <article data-project-slug={project.slug} className={cn("group relative flex flex-col", className)} aria-labelledby={`p-${project.slug}`}>
       <div
         className="relative overflow-hidden rounded-3xl p-[6%] pb-[8%] transition-[background-color] duration-700"
-        style={{ background: `linear-gradient(150deg, ${project.theme.soft}55, #ADBDDA66 60%, #8697C455)` }}
+        style={{ background: `linear-gradient(150deg, ${project.theme.soft}55, #BFC6D666 60%, #8A96B455)` }}
       >
         <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
         <button

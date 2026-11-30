@@ -78,7 +78,7 @@ export default function AboutPage() {
           <Reveal className="grid gap-6 md:grid-cols-2 lg:col-span-8" stagger={0.15}>
             {founders.map((f, i) => (
               <article key={f.name} className="group relative overflow-hidden rounded-3xl bg-lav ring-1 ring-ink/[0.06]">
-                <div className="relative aspect-[5/4] overflow-hidden bg-[linear-gradient(150deg,#ADBDDA,#7091E6_60%,#3D52A0)] lg:aspect-auto lg:h-[min(36svh,24rem)]" data-ctx-image>
+                <div className="relative aspect-[5/4] overflow-hidden bg-[linear-gradient(150deg,#BFC6D6,#5B7DC4_60%,#22396F)] lg:aspect-auto lg:h-[min(36svh,24rem)]" data-ctx-image>
                   <div className="grid-lines absolute inset-0 opacity-40 invert" aria-hidden />
                   {/* Photo placeholder — set `photo` in lib/founders.ts */}
                   <div className="absolute inset-0 flex items-end justify-center" aria-hidden>

@@ -130,7 +130,7 @@ export function Navbar() {
             className={cn(
               "relative z-[2] flex h-14 items-center justify-between rounded-full pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 sm:h-16 sm:pl-6",
               solid
-                ? "border border-ink/[0.07] bg-lav/90 shadow-[0_12px_40px_-24px_rgba(22,27,63,.45)] backdrop-blur-md"
+                ? "border border-ink/[0.07] bg-lav/90 shadow-[0_12px_40px_-24px_rgba(13,28,66,.45)] backdrop-blur-md"
                 : "border border-transparent bg-transparent"
             )}
           >
@@ -224,7 +224,7 @@ export function Navbar() {
                 transition={{ duration: 0.35, ease: EASE }}
                 className="absolute inset-x-0 top-full hidden pt-2 lg:block"
               >
-                <div className="overflow-hidden rounded-[2rem] bg-paper/95 shadow-[0_40px_100px_-40px_rgba(22,27,63,.55)] ring-1 ring-ink/[0.07] backdrop-blur-xl">
+                <div className="overflow-hidden rounded-[2rem] bg-paper/95 shadow-[0_40px_100px_-40px_rgba(13,28,66,.55)] ring-1 ring-ink/[0.07] backdrop-blur-xl">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={current.href}

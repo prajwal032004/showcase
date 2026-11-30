@@ -134,9 +134,9 @@ export function Loader() {
             <div className="flex flex-1 flex-col items-center justify-center px-4 text-center">
               <svg viewBox="0 0 48 48" className="size-14 sm:size-16" aria-hidden>
                 {[
-                  { y: 4, w: 44, fill: "#3D52A0" },
-                  { y: 18, w: 14, fill: "#7091E6" },
-                  { y: 32, w: 30, fill: "#8697C4" },
+                  { y: 4, w: 44, fill: "#22396F" },
+                  { y: 18, w: 14, fill: "#5B7DC4" },
+                  { y: 32, w: 30, fill: "#8A96B4" },
                 ].map((r, i) => (
                   <motion.rect
                     key={i}
@@ -154,7 +154,7 @@ export function Loader() {
                   cx={40}
                   cy={38}
                   r={6}
-                  fill="#3D52A0"
+                  fill="#22396F"
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.7, ease: [0.34, 1.4, 0.64, 1], delay: 0.45 }}

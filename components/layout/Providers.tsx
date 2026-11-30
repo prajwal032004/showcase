@@ -153,7 +153,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex items-center gap-2 rounded-full bg-night px-4 py-2.5 text-sm text-lav shadow-[0_12px_40px_-12px_rgba(16,20,47,.6)]"
+                    className="flex items-center gap-2 rounded-full bg-night px-4 py-2.5 text-sm text-lav shadow-[0_12px_40px_-12px_rgba(1,7,54,.6)]"
                   >
                     {t.tone === "ok" ? <Check className="size-4 text-peri" aria-hidden /> : <CircleAlert className="size-4 text-mist" aria-hidden />}
                     {t.message}

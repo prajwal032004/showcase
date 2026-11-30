@@ -44,8 +44,8 @@ export function PageHero({
     <section ref={root} className={cn("relative overflow-hidden bg-lav pb-20 pt-36 sm:pb-28 sm:pt-44", className)}>
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" aria-hidden />
       <div className="pointer-events-none absolute right-[4%] top-28 hidden h-[60%] w-[34%] lg:block" aria-hidden>
-        <div data-ph-block className="absolute right-0 top-[10%] h-20 w-[78%] rounded-md bg-deep shadow-[0_30px_60px_-30px_rgba(61,82,160,.8)]" />
-        <div data-ph-block className="absolute right-0 top-[34%] h-20 w-[54%] rounded-md bg-peri shadow-[0_30px_60px_-30px_rgba(112,145,230,.8)]" />
+        <div data-ph-block className="absolute right-0 top-[10%] h-20 w-[78%] rounded-md bg-deep shadow-[0_30px_60px_-30px_rgba(34,57,111,.8)]" />
+        <div data-ph-block className="absolute right-0 top-[34%] h-20 w-[54%] rounded-md bg-peri shadow-[0_30px_60px_-30px_rgba(91,125,196,.8)]" />
         <div data-ph-block className="absolute right-0 top-[58%] h-20 w-[30%] rounded-md bg-muted" />
         <div data-ph-block className="absolute right-[38%] top-[60%] size-16 rounded-full bg-deep" />
       </div>

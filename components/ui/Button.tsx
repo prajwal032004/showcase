@@ -12,7 +12,7 @@ const base =
   "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[color,background-color,border-color,box-shadow,transform] duration-500 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-60 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-deep text-lav shadow-[0_10px_30px_-12px_rgba(61,82,160,.7)] hover:shadow-[0_18px_40px_-14px_rgba(61,82,160,.85)]",
+  primary: "bg-deep text-lav shadow-[0_10px_30px_-12px_rgba(34,57,111,.7)] hover:shadow-[0_18px_40px_-14px_rgba(34,57,111,.85)]",
   secondary: "bg-paper text-ink border border-ink/10 hover:border-deep/30",
   ghost: "text-ink hover:bg-ink/5",
   light: "bg-lav text-deep hover:bg-paper",

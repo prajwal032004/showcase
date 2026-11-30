@@ -123,8 +123,19 @@ export const services: Service[] = [
 
 export const featuredServices = services.filter((s) => s.featured);
 
-export const process = [
-  { step: "01", title: "Discover", text: "We learn about your business, audience and goals, and define what success looks like." },
+/** Shown on the Process section — consultations happen in person or online. */
+export const consultation = {
+  badge: "Offline consultation available",
+  note: "Meet us in person or online — whichever suits you.",
+} as const;
+
+export const process: { step: string; title: string; text: string; badge?: string }[] = [
+  {
+    step: "01",
+    title: "Discover",
+    text: "We learn about your business, audience and goals over an in-person or online consultation, and define what success looks like.",
+    badge: consultation.badge,
+  },
   { step: "02", title: "Design", text: "We shape the structure and visual direction, then design key pages for your review." },
   { step: "03", title: "Develop", text: "We build a fast, responsive website with clean code and careful attention to detail." },
   { step: "04", title: "Deliver", text: "We test, refine and help you launch — then hand over everything agreed." },
@@ -134,7 +145,7 @@ export const collaboration = [
   {
     step: "01",
     title: "Initial Conversation",
-    text: "You tell us about the project. No jargon required — just your goals in your own words.",
+    text: "You tell us about the project — in person or online, offline consultation is available. No jargon required, just your goals in your own words.",
     items: ["Your business", "Your website goals", "Your audience", "Desired functionality", "Visual preferences"],
   },
   {
@@ -186,6 +197,10 @@ export const reasons = [
 ];
 
 export const faqs = [
+  {
+    q: "Can we meet in person?",
+    a: "Yes — offline consultation is available. We're happy to meet in person for the kick-off and key reviews, or work entirely online if that suits you better.",
+  },
   {
     q: "How much does a website cost?",
     a: "It depends on scope — number of pages, features, content and integrations. Our websites start at ₹15,000 for a professionally designed site of up to approximately five core pages. After our first conversation we share a clear, written quote.",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
+import { BrandPromise } from "@/components/home/BrandPromise";
 import { Statement } from "@/components/home/Statement";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { SelectedWork } from "@/components/home/SelectedWork";
@@ -24,6 +25,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <BrandPromise />
       <Statement />
       <ServicesPreview />
       <SelectedWork />

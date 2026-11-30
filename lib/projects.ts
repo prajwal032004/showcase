@@ -115,7 +115,7 @@ export const projects: Project[] = [
     ],
     features: ["Interactive dashboard preview", "Pricing comparison table", "Integration grid", "Trial signup flow"],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
-    theme: { layout: "saas", bg: "#0F1638", ink: "#EEF1FF", accent: "#7091E6", soft: "#1C2659", headline: "Work, in flow.", brand: "flowboard" },
+    theme: { layout: "saas", bg: "#0F1638", ink: "#EEF1FF", accent: "#5B7DC4", soft: "#1C2659", headline: "Work, in flow.", brand: "flowboard" },
     featured: true,
   },
   {
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     ],
     features: ["Animated product story", "Team & careers pages", "Investor contact", "Press kit download"],
     technologies: ["Next.js", "Three.js", "Tailwind CSS", "GSAP"],
-    theme: { layout: "startup", bg: "#EDE8F5", ink: "#1A1F45", accent: "#3D52A0", soft: "#ADBDDA", headline: "Built for what's next.", brand: "kinetic" },
+    theme: { layout: "startup", bg: "#FCF1D0", ink: "#1A1F45", accent: "#22396F", soft: "#BFC6D6", headline: "Built for what's next.", brand: "kinetic" },
   },
 ];
 

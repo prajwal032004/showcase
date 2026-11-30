@@ -50,7 +50,7 @@ export function ShowcaseGrid() {
       </h2>
       <div className="container-x">
         <div className="sticky top-20 z-20 mb-12 sm:top-24">
-          <div className="flex flex-col gap-3 rounded-[1.75rem] bg-paper/90 p-2 shadow-[0_18px_50px_-28px_rgba(22,27,63,.5)] ring-1 ring-ink/[0.06] backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 rounded-[1.75rem] bg-paper/90 p-2 shadow-[0_18px_50px_-28px_rgba(13,28,66,.5)] ring-1 ring-ink/[0.06] backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
             <div role="toolbar" aria-label="Filter projects by category" className="no-scrollbar flex gap-1 overflow-x-auto">
               {categories.map((c) => {
                 const on = active === c;

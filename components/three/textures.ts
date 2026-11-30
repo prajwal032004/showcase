@@ -3,14 +3,14 @@ import * as THREE from "three";
 /** Canvas-painted UI screens used as textures for the floating mockups. */
 
 const C = {
-  deep: "#3D52A0",
-  peri: "#7091E6",
-  muted: "#8697C4",
-  mist: "#ADBDDA",
-  lav: "#EDE8F5",
-  paper: "#F8F6FC",
-  ink: "#161B3F",
-  night: "#10142F",
+  deep: "#22396F",
+  peri: "#5B7DC4",
+  muted: "#8A96B4",
+  mist: "#BFC6D6",
+  lav: "#FCF1D0",
+  paper: "#FFF9E9",
+  ink: "#0D1C42",
+  night: "#010736",
 };
 
 function fontFamily() {
@@ -57,7 +57,7 @@ export function browserTexture(brand: string) {
   ctx.fillStyle = C.paper;
   ctx.fillRect(0, 0, W, H);
   // chrome
-  ctx.fillStyle = "#ECE9F4";
+  ctx.fillStyle = "#F4EACC";
   ctx.fillRect(0, 0, W, 64);
   ["#ff6159", "#ffbd2e", "#28c941"].forEach((col, i) => {
     ctx.fillStyle = col;
@@ -77,8 +77,8 @@ export function browserTexture(brand: string) {
   ctx.textAlign = "left";
   // hero gradient
   const g = ctx.createLinearGradient(0, 64, W, H);
-  g.addColorStop(0, "#E9E5F6");
-  g.addColorStop(1, "#C9D3F1");
+  g.addColorStop(0, "#F6EBCB");
+  g.addColorStop(1, "#C9CEDB");
   ctx.fillStyle = g;
   ctx.fillRect(0, 64, W, H - 64);
   // nav
@@ -153,8 +153,8 @@ export function productTexture() {
   const f = fontFamily();
   clipRounded(ctx, W, H, 36);
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#F4F2FA");
-  g.addColorStop(1, "#DCE2F5");
+  g.addColorStop(0, "#FDF6E0");
+  g.addColorStop(1, "#E4DECB");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   // product: glossy helmet-like dome
@@ -171,7 +171,7 @@ export function productTexture() {
   ctx.quadraticCurveTo(cx, cy + 110, cx - 175, cy + 40);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = "rgba(16,20,47,.85)";
+  ctx.fillStyle = "rgba(1,7,54,.85)";
   ctx.beginPath();
   ctx.ellipse(cx + 40, cy + 10, 120, 55, -0.08, 0, Math.PI * 2);
   ctx.fill();
@@ -180,7 +180,7 @@ export function productTexture() {
   ctx.ellipse(cx - 60, cy - 100, 60, 22, -0.5, 0, Math.PI * 2);
   ctx.fill();
   // shadow
-  ctx.fillStyle = "rgba(61,82,160,.18)";
+  ctx.fillStyle = "rgba(34,57,111,.18)";
   ctx.beginPath();
   ctx.ellipse(cx, cy + 150, 160, 18, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -215,7 +215,7 @@ export function portraitTexture() {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   // abstract presenter silhouette
-  ctx.fillStyle = "rgba(237,232,245,.22)";
+  ctx.fillStyle = "rgba(252,241,208,.22)";
   ctx.beginPath();
   ctx.arc(310, 300, 110, 0, Math.PI * 2);
   ctx.fill();
@@ -223,7 +223,7 @@ export function portraitTexture() {
   ctx.ellipse(310, 690, 240, 260, 0, Math.PI, 0);
   ctx.fill();
   // play
-  ctx.fillStyle = "rgba(237,232,245,.95)";
+  ctx.fillStyle = "rgba(252,241,208,.95)";
   ctx.beginPath();
   ctx.arc(310, 420, 54, 0, Math.PI * 2);
   ctx.fill();
@@ -242,7 +242,7 @@ export function portraitTexture() {
   ctx.fillText("2026 · 01:24", 44, 104);
   ctx.globalAlpha = 1;
   // progress bar
-  ctx.fillStyle = "rgba(237,232,245,.25)";
+  ctx.fillStyle = "rgba(252,241,208,.25)";
   rr(ctx, 44, 700, 532, 6, 3);
   ctx.fill();
   ctx.fillStyle = C.lav;
@@ -260,13 +260,13 @@ export function dashboardTexture() {
   ctx.fillStyle = C.night;
   ctx.fillRect(0, 0, W, H);
   // sidebar
-  ctx.fillStyle = "#171C3E";
+  ctx.fillStyle = "#0D1C42";
   ctx.fillRect(0, 0, 220, H);
   ctx.fillStyle = C.peri;
   rr(ctx, 32, 36, 36, 36, 9);
   ctx.fill();
   for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = i === 1 ? "rgba(112,145,230,.35)" : "rgba(237,232,245,.1)";
+    ctx.fillStyle = i === 1 ? "rgba(91,125,196,.35)" : "rgba(252,241,208,.1)";
     rr(ctx, 28, 120 + i * 58, 164, 36, 10);
     ctx.fill();
   }
@@ -281,10 +281,10 @@ export function dashboardTexture() {
   ];
   stats.forEach(([l, v, d], i) => {
     const x = 260 + i * 270;
-    ctx.fillStyle = "rgba(237,232,245,.06)";
+    ctx.fillStyle = "rgba(252,241,208,.06)";
     rr(ctx, x, 120, 250, 140, 18);
     ctx.fill();
-    ctx.fillStyle = "rgba(237,232,245,.55)";
+    ctx.fillStyle = "rgba(252,241,208,.55)";
     ctx.font = `400 19px ${f}`;
     ctx.fillText(l, x + 24, 160);
     ctx.fillStyle = C.lav;
@@ -295,15 +295,15 @@ export function dashboardTexture() {
     ctx.fillText(d, x + 170, 220);
   });
   // chart
-  ctx.fillStyle = "rgba(237,232,245,.06)";
+  ctx.fillStyle = "rgba(252,241,208,.06)";
   rr(ctx, 260, 290, 790, 380, 18);
   ctx.fill();
   const pts = [0.3, 0.42, 0.38, 0.55, 0.5, 0.68, 0.62, 0.8, 0.74, 0.9];
   const gx = (i: number) => 300 + i * 78;
   const gy = (v: number) => 630 - v * 280;
   const grad = ctx.createLinearGradient(0, 330, 0, 640);
-  grad.addColorStop(0, "rgba(112,145,230,.55)");
-  grad.addColorStop(1, "rgba(112,145,230,0)");
+  grad.addColorStop(0, "rgba(91,125,196,.55)");
+  grad.addColorStop(1, "rgba(91,125,196,0)");
   ctx.beginPath();
   ctx.moveTo(gx(0), gy(pts[0]));
   pts.forEach((p, i) => ctx.lineTo(gx(i), gy(p)));
@@ -391,7 +391,7 @@ export function widgetTexture() {
     ctx.arc(i === 0 ? 488 : 436, y + 3, 19, 0, Math.PI * 2);
     ctx.fill();
   });
-  ctx.fillStyle = "rgba(22,27,63,.12)";
+  ctx.fillStyle = "rgba(13,28,66,.12)";
   rr(ctx, 40, 280, 474, 8, 4);
   ctx.fill();
   ctx.fillStyle = C.peri;
@@ -427,15 +427,15 @@ export function markTexture() {
   const S = 512;
   const { c, ctx } = canvas(S, S);
   const g = ctx.createRadialGradient(S * 0.35, S * 0.3, 20, S / 2, S / 2, S * 0.6);
-  g.addColorStop(0, "#F1F0F8");
-  g.addColorStop(1, "#B9C2DE");
+  g.addColorStop(0, "#FBF2D8");
+  g.addColorStop(1, "#B4BCCE");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
   // engraved logo mark
   ctx.save();
   ctx.translate(S / 2 - 120, S / 2 - 120);
   ctx.scale(5, 5);
-  ctx.fillStyle = "rgba(61,82,160,.55)";
+  ctx.fillStyle = "rgba(34,57,111,.55)";
   rr(ctx, 2, 4, 44, 12, 1.5);
   ctx.fill();
   rr(ctx, 2, 18, 14, 12, 1.5);

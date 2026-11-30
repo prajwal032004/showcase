@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section aria-label="Desktop and mobile preview" className="bg-lav pb-24">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-[2rem] p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, #ADBDDA 55%, #8697C4)` }}>
+          <div className="relative overflow-hidden rounded-[2rem] p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, #BFC6D6 55%, #8A96B4)` }}>
             <div className="grid-lines absolute inset-0 opacity-40" aria-hidden />
             <div className="relative">
               <DesktopMockup project={p} />

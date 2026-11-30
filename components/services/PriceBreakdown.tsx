@@ -50,7 +50,7 @@ export function PriceBreakdown() {
                   className="relative h-full origin-left transition-opacity duration-300"
                   style={{ width: `${(it.amount / total) * 100}%`, background: it.color, opacity: focus && focus !== it.id ? 0.35 : 1 }}
                 >
-                  <span className="absolute inset-0 grid place-items-center font-mono text-[0.65rem] font-medium text-white [text-shadow:0_1px_2px_rgba(16,20,47,.6)]">
+                  <span className="absolute inset-0 grid place-items-center font-mono text-[0.65rem] font-medium text-white [text-shadow:0_1px_2px_rgba(1,7,54,.6)]">
                     {Math.round((it.amount / total) * 100)}%
                   </span>
                 </motion.button>

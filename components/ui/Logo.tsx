@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
-      <rect x="2" y="4" width="44" height="12" rx="1.5" fill={mono ? "currentColor" : "#3D52A0"} />
-      <rect x="2" y="18" width="14" height="12" rx="1.5" fill={mono ? "currentColor" : "#7091E6"} opacity={mono ? 0.75 : 1} />
-      <rect x="2" y="32" width="30" height="12" rx="1.5" fill={mono ? "currentColor" : "#8697C4"} opacity={mono ? 0.5 : 1} />
-      <circle cx="40" cy="38" r="6" fill={mono ? "currentColor" : "#3D52A0"} opacity={mono ? 0.9 : 1} />
+      <rect x="2" y="4" width="44" height="12" rx="1.5" fill={mono ? "currentColor" : "#22396F"} />
+      <rect x="2" y="18" width="14" height="12" rx="1.5" fill={mono ? "currentColor" : "#5B7DC4"} opacity={mono ? 0.75 : 1} />
+      <rect x="2" y="32" width="30" height="12" rx="1.5" fill={mono ? "currentColor" : "#8A96B4"} opacity={mono ? 0.5 : 1} />
+      <circle cx="40" cy="38" r="6" fill={mono ? "currentColor" : "#22396F"} opacity={mono ? 0.9 : 1} />
     </svg>
   );
 }

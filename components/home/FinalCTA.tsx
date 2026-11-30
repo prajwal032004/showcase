@@ -44,7 +44,7 @@ export function FinalCTA({
   return (
     <section ref={root} aria-labelledby="cta-title" className="grain panel relative my-3 bg-night py-28 text-lav sm:py-40">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute left-1/2 top-1/2 size-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(112,145,230,.35),transparent_60%)]" />
+        <div className="absolute left-1/2 top-1/2 size-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(91,125,196,.35),transparent_60%)]" />
         <div data-block className="absolute -left-10 bottom-10 h-28 w-56 rounded-md bg-deep/80 sm:left-[6%] sm:h-36 sm:w-72" />
         <div data-block className="absolute bottom-40 left-[12%] hidden h-24 w-40 rounded-md bg-peri/70 md:block" />
         <div data-block className="absolute right-[-3rem] top-16 h-32 w-60 rounded-md bg-muted/40 sm:right-[8%]" />

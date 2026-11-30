@@ -12,7 +12,7 @@ export function DesktopMockup({ project, className, chrome = true }: { project: 
   const media = project.media?.gif || project.media?.desktop;
   return (
     <div
-      className={cn("@container relative overflow-hidden rounded-2xl bg-paper shadow-[0_30px_80px_-30px_rgba(22,27,63,.45)] ring-1 ring-ink/[0.06]", className)}
+      className={cn("@container relative overflow-hidden rounded-2xl bg-paper shadow-[0_30px_80px_-30px_rgba(13,28,66,.45)] ring-1 ring-ink/[0.06]", className)}
       data-ctx-image
       role="img"
       aria-label={`${project.title} — desktop preview (${project.concept ? "concept" : "project"})`}
@@ -43,7 +43,7 @@ export function MobileMockup({ project, className }: { project: Project; classNa
   const media = project.media?.mobile;
   return (
     <div className={cn("@container", className)} data-ctx-image role="img" aria-label={`${project.title} — mobile preview`}>
-      <div className="relative overflow-hidden rounded-[14cqw] bg-ink p-[3.5cqw] shadow-[0_30px_60px_-20px_rgba(22,27,63,.55)]">
+      <div className="relative overflow-hidden rounded-[14cqw] bg-ink p-[3.5cqw] shadow-[0_30px_60px_-20px_rgba(13,28,66,.55)]">
         <div className="relative aspect-[9/19] overflow-hidden rounded-[11cqw]" style={{ background: t.bg, color: t.ink }}>
           <span className="absolute left-1/2 top-[2.5cqw] z-10 h-[5cqw] w-[30cqw] -translate-x-1/2 rounded-full bg-ink" />
           {media ? <Image src={media} alt="" fill sizes="200px" className="object-cover" /> : <MobileLayout project={project} />}
@@ -223,7 +223,7 @@ function Layout({ project }: { project: Project }) {
     default:
       return (
         <div className="absolute inset-0">
-          <div className="absolute -right-[10cqw] -top-[16cqw] size-[60cqw] rounded-full blur-[4cqw]" style={{ background: `radial-gradient(circle, ${t.accent}, #7091E6 45%, transparent 70%)`, opacity: 0.55 }} />
+          <div className="absolute -right-[10cqw] -top-[16cqw] size-[60cqw] rounded-full blur-[4cqw]" style={{ background: `radial-gradient(circle, ${t.accent}, #5B7DC4 45%, transparent 70%)`, opacity: 0.55 }} />
           <div className="absolute -bottom-[20cqw] left-[10cqw] size-[40cqw] rounded-full blur-[5cqw]" style={{ background: t.soft, opacity: 0.9 }} />
           <Nav t={t} />
           <div className="absolute left-[4cqw] top-[15cqw] w-[60cqw]">
