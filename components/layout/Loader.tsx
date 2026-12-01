@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useTransform } from "framer-motion";
 import { useIntro } from "./Providers";
 import { site } from "@/lib/site";
+import { MARK, MARK_COLORS } from "@/lib/brand";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CURTAIN = [0.83, 0, 0.17, 1] as const;
@@ -11,7 +12,8 @@ const MIN_MS = 1700; // long enough to read the tagline, never artificially long
 const HOLD_MS = 280; // beat at 100% before the curtain lifts
 const COLS = 5;
 const PHASES = ["Discover", "Design", "Develop", "Deliver"];
-const TAGLINE = site.tagline.split(" ");
+// Keep the last two words together so the line never ends on a lone word ("You / Deserve.")
+const TAGLINE = site.tagline.replace(/ (\S+)$/, "\u00a0$1").split(" ");
 
 /** Smooth ease-in-out so the counter accelerates then settles instead of ticking linearly. */
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -49,13 +51,15 @@ export function Loader() {
     let hold: ReturnType<typeof setTimeout> | undefined;
 
     const tick = (now: number) => {
-      const dt = Math.min(64, now - prev);
+      // rAF timestamps can precede performance.now() taken in the effect (background tabs, slow devices):
+      // clamp so a negative step can never blow the smoothing up.
+      const dt = Math.max(0, Math.min(64, now - prev));
       prev = now;
-      const t = Math.min(1, (now - start) / MIN_MS);
+      const t = Math.max(0, Math.min(1, (now - start) / MIN_MS));
       // Eased time curve; stall softly at 88% until the page has actually loaded.
       const target = loaded ? 100 * easeInOut(t) : Math.min(88, 100 * easeInOut(t));
       // Frame-rate independent smoothing (same feel at 60Hz and 144Hz).
-      value += (target - value) * (1 - Math.exp(-dt / 70));
+      value = Math.min(100, Math.max(0, value + (target - value) * (1 - Math.exp(-dt / 70))));
       if (loaded && t === 1 && value > 99.6) value = 100;
       progress.set(value);
 
@@ -93,7 +97,7 @@ export function Loader() {
     <AnimatePresence>
       {visible && (
         <motion.div data-loader className="fixed inset-0 z-[150]" role="status" aria-label={`Loading ${site.name}`}>
-          {/* Two-layer staircase curtain: lavender lifts first, a deep accent trails it */}
+          {/* Two-layer staircase curtain: cream lifts first, a deep accent trails it */}
           {(["deep", "lav"] as const).map((layer) => (
             <div key={layer} className="absolute inset-0 flex" aria-hidden>
               {Array.from({ length: COLS }).map((_, i) => (
@@ -132,45 +136,41 @@ export function Loader() {
 
             {/* Centre mark */}
             <div className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-              <svg viewBox="0 0 48 48" className="size-14 sm:size-16" aria-hidden>
+              <svg viewBox={MARK.viewBox} className="size-24 sm:size-28 lg:size-40" aria-hidden>
                 {[
-                  { y: 4, w: 44, fill: "#22396F" },
-                  { y: 18, w: 14, fill: "#5B7DC4" },
-                  { y: 32, w: 30, fill: "#8A96B4" },
-                ].map((r, i) => (
-                  <motion.rect
+                  { d: MARK.top, stroke: MARK_COLORS.light.top },
+                  { d: MARK.bottom, stroke: MARK_COLORS.light.bottom },
+                ].map((piece, i) => (
+                  <motion.path
                     key={i}
-                    x={2}
-                    y={r.y}
-                    height={12}
-                    rx={2}
-                    fill={r.fill}
-                    initial={{ width: 0 }}
-                    animate={{ width: r.w }}
-                    transition={{ duration: 0.9, ease: EASE, delay: 0.05 + i * 0.1 }}
+                    d={piece.d}
+                    fill="none"
+                    stroke={piece.stroke}
+                    strokeWidth={MARK.stroke}
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1, ease: EASE, delay: 0.05 + i * 0.22 }}
                   />
                 ))}
                 <motion.circle
-                  cx={40}
-                  cy={38}
-                  r={6}
-                  fill="#22396F"
+                  {...MARK.dot}
+                  fill={MARK_COLORS.light.dot}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ duration: 0.7, ease: [0.34, 1.4, 0.64, 1], delay: 0.45 }}
-                  style={{ transformOrigin: "40px 38px" }}
+                  transition={{ duration: 0.7, ease: [0.34, 1.4, 0.64, 1], delay: 0.6 }}
+                  style={{ transformOrigin: `${MARK.dot.cx}px ${MARK.dot.cy}px` }}
                 />
               </svg>
 
-              <div className="mt-5 overflow-hidden">
+              <div className="mt-6 overflow-hidden lg:mt-8">
                 <motion.p
-                  className="flex items-baseline gap-1 font-display text-base font-medium tracking-[-0.03em] text-ink/70"
+                  className="flex items-baseline gap-1 font-display text-xl font-medium tracking-[-0.03em] text-ink sm:text-2xl lg:text-3xl"
                   initial={{ y: "110%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
                 >
                   {site.wordmark}
-                  <span className="font-mono text-[0.55rem] font-normal tracking-[0.3em] text-ink/45">{site.wordmarkSuffix}</span>
+                  <span className="font-mono text-[0.5em] font-medium tracking-[0.18em] text-gold-deep">{site.wordmarkSuffix}</span>
                 </motion.p>
               </div>
 
@@ -198,7 +198,7 @@ export function Loader() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <motion.div className="absolute inset-0 origin-left bg-deep" style={{ scaleX: bar }} />
+                <motion.div className="absolute inset-0 origin-left bg-gold" style={{ scaleX: bar }} />
               </motion.div>
             </div>
 

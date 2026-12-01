@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { markSvg } from "@/lib/brand";
 import { site, pricing } from "@/lib/site";
 import { projects, type Project } from "@/lib/projects";
 import { founders } from "@/lib/founders";
@@ -40,12 +41,8 @@ const domain = site.url.replace(/^https?:\/\//, "").replace(/^www\./, "");
 
 function Mark({ size = 40, light = false }: { size?: number; light?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48">
-      <rect x="2" y="4" width="44" height="12" rx="2" fill={light ? C.lav : C.deep} />
-      <rect x="2" y="18" width="14" height="12" rx="2" fill={light ? C.mist : C.peri} />
-      <rect x="2" y="32" width="30" height="12" rx="2" fill={C.muted} />
-      <circle cx="40" cy="38" r="6" fill={light ? C.lav : C.deep} />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img width={size} height={size} alt="" src={`data:image/svg+xml;utf8,${encodeURIComponent(markSvg({ tone: light ? "dark" : "light" }))}`} />
   );
 }
 
@@ -282,7 +279,7 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <Mark size={40} light={dark} />
             <div style={{ display: "flex", fontSize: 28, fontWeight: 600, letterSpacing: -1 }}>{site.wordmark}</div>
-            <div style={{ display: "flex", fontSize: 13, letterSpacing: 4, opacity: 0.55 }}>{site.wordmarkSuffix}</div>
+            <div style={{ display: "flex", fontSize: 14, fontWeight: 600, letterSpacing: 3, color: dark ? "#E2C276" : "#9A7628" }}>{site.wordmarkSuffix}</div>
           </div>
 
           <div

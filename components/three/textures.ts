@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { MARK } from "@/lib/brand";
 
 /** Canvas-painted UI screens used as textures for the floating mockups. */
 
@@ -78,7 +79,7 @@ export function browserTexture(brand: string) {
   // hero gradient
   const g = ctx.createLinearGradient(0, 64, W, H);
   g.addColorStop(0, "#F6EBCB");
-  g.addColorStop(1, "#C9CEDB");
+  g.addColorStop(1, "#EFE2C0");
   ctx.fillStyle = g;
   ctx.fillRect(0, 64, W, H - 64);
   // nav
@@ -113,28 +114,26 @@ export function browserTexture(brand: string) {
   ctx.globalAlpha = 1;
   ctx.fillStyle = C.ink;
   ctx.fillText("Our work", 332, 559);
-  // stacked blocks illustration
-  const blocks = [
-    [820, 520, 340, 70, C.deep],
-    [880, 450, 280, 70, C.peri],
-    [940, 380, 220, 70, C.muted],
-    [1000, 310, 160, 70, C.mist],
-  ] as const;
-  blocks.forEach(([x, y, w, h, col]) => {
-    ctx.fillStyle = col;
-    rr(ctx, x, y, w, h, 10);
-    ctx.fill();
-  });
-  ctx.fillStyle = C.deep;
+  // the "C." mark as the hero illustration
+  ctx.save();
+  ctx.translate(800, 200);
+  ctx.scale(8, 8);
+  ctx.lineWidth = MARK.stroke;
+  ctx.strokeStyle = C.deep;
+  ctx.stroke(new Path2D(MARK.top));
+  ctx.strokeStyle = C.ink;
+  ctx.stroke(new Path2D(MARK.bottom));
+  ctx.fillStyle = "#C9A24E";
   ctx.beginPath();
-  ctx.arc(1080, 250, 40, 0, Math.PI * 2);
+  ctx.arc(MARK.dot.cx, MARK.dot.cy, MARK.dot.r, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
   // cards row
   for (let i = 0; i < 3; i++) {
     ctx.fillStyle = "rgba(255,255,255,.7)";
     rr(ctx, 60 + i * 300, 650, 280, 130, 18);
     ctx.fill();
-    ctx.fillStyle = [C.peri, C.deep, C.muted][i];
+    ctx.fillStyle = [C.deep, "#C9A24E", C.ink][i];
     rr(ctx, 82 + i * 300, 672, 48, 48, 12);
     ctx.fill();
     ctx.fillStyle = C.ink;
@@ -161,9 +160,9 @@ export function productTexture() {
   const cx = 300,
     cy = 320;
   const rg = ctx.createRadialGradient(cx - 70, cy - 90, 20, cx, cy, 200);
-  rg.addColorStop(0, "#C9D4FF");
-  rg.addColorStop(0.45, C.peri);
-  rg.addColorStop(1, C.deep);
+  rg.addColorStop(0, "#9FB4EA");
+  rg.addColorStop(0.45, C.deep);
+  rg.addColorStop(1, C.night);
   ctx.fillStyle = rg;
   ctx.beginPath();
   ctx.ellipse(cx, cy, 175, 165, 0, Math.PI, 0);
@@ -190,7 +189,7 @@ export function productTexture() {
   ctx.fillText("Alpine Shell", 48, 620);
   ctx.globalAlpha = 0.55;
   ctx.font = `400 22px ${f}`;
-  ctx.fillText("Ultralight · Iris Blue", 48, 658);
+  ctx.fillText("Ultralight · Royal Navy", 48, 658);
   ctx.globalAlpha = 1;
   ctx.fillStyle = C.deep;
   rr(ctx, 48, 700, 504, 72, 36);
@@ -340,8 +339,8 @@ export function phoneTexture() {
   ctx.fillText("Hello,", 36, 150);
   ctx.fillText("world.", 36, 216);
   const g = ctx.createLinearGradient(0, 260, 0, 620);
-  g.addColorStop(0, C.mist);
-  g.addColorStop(1, C.peri);
+  g.addColorStop(0, "#F1E3BD");
+  g.addColorStop(1, C.deep);
   ctx.fillStyle = g;
   rr(ctx, 36, 260, 348, 360, 28);
   ctx.fill();
@@ -427,24 +426,284 @@ export function markTexture() {
   const S = 512;
   const { c, ctx } = canvas(S, S);
   const g = ctx.createRadialGradient(S * 0.35, S * 0.3, 20, S / 2, S / 2, S * 0.6);
-  g.addColorStop(0, "#FBF2D8");
-  g.addColorStop(1, "#B4BCCE");
+  g.addColorStop(0, "#F6E3AE");
+  g.addColorStop(1, "#B8913F");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
   // engraved logo mark
   ctx.save();
   ctx.translate(S / 2 - 120, S / 2 - 120);
   ctx.scale(5, 5);
-  ctx.fillStyle = "rgba(34,57,111,.55)";
-  rr(ctx, 2, 4, 44, 12, 1.5);
-  ctx.fill();
-  rr(ctx, 2, 18, 14, 12, 1.5);
-  ctx.fill();
-  rr(ctx, 2, 32, 30, 12, 1.5);
-  ctx.fill();
+  ctx.lineWidth = MARK.stroke;
+  ctx.strokeStyle = "rgba(34,57,111,.85)";
+  ctx.stroke(new Path2D(MARK.top));
+  ctx.strokeStyle = "rgba(13,28,66,.85)";
+  ctx.stroke(new Path2D(MARK.bottom));
+  ctx.fillStyle = "rgba(255,248,225,.9)";
   ctx.beginPath();
-  ctx.arc(40, 38, 6, 0, Math.PI * 2);
+  ctx.arc(MARK.dot.cx, MARK.dot.cy, MARK.dot.r, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   return finish(c);
+}
+
+/* ───────────────────────── Service showcase cards ───────────────────────── */
+
+const GOLD = "#C9A24E";
+const GOLD_SOFT = "#E2C276";
+
+/** Development — a dark editor with syntax-highlighted code */
+export function codeEditorTexture() {
+  const W = 1000,
+    H = 680;
+  const { c, ctx } = canvas(W, H);
+  clipRounded(ctx, W, H, 30);
+  ctx.fillStyle = C.night;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = C.ink;
+  ctx.fillRect(0, 0, W, 60);
+  ["#ff6159", "#ffbd2e", "#28c941"].forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath();
+    ctx.arc(34 + i * 26, 30, 8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  ctx.font = `500 20px ui-monospace, SFMono-Regular, Menlo, monospace`;
+  ctx.fillStyle = "rgba(253,246,225,.55)";
+  ctx.fillText("Hero.tsx", 130, 37);
+  ctx.fillStyle = GOLD;
+  rr(ctx, 120, 52, 110, 4, 2);
+  ctx.fill();
+  const KW = "#8A96B4",
+    TAG = "#7D9AE0";
+  // [indent level, ...[colour, text] tokens]
+  const lines: [number, ...[string, string][]][] = [
+    [0, [KW, "export function "], [GOLD_SOFT, "Hero"], [C.lav, "() {"]],
+    [1, [KW, "return "], [C.lav, "("]],
+    [2, [TAG, "<section "], [GOLD_SOFT, "className"], [C.lav, '="crafted"'], [TAG, ">"]],
+    [3, [TAG, "<h1>"], [C.lav, "Websites crafted"], [TAG, "</h1>"]],
+    [3, [TAG, "<Button "], [GOLD_SOFT, "href"], [C.lav, '="/contact"'], [TAG, " />"]],
+    [2, [TAG, "</section>"]],
+    [1, [C.lav, ");"]],
+    [0, [C.lav, "}"]],
+  ];
+  ctx.font = `400 26px ui-monospace, SFMono-Regular, Menlo, monospace`;
+  let lastX = 96;
+  lines.forEach(([indent, ...tokens], li) => {
+    const y = 128 + li * 58;
+    ctx.fillStyle = "rgba(253,246,225,.25)";
+    ctx.fillText(String(li + 1), 32, y);
+    let x = 96 + indent * 32;
+    tokens.forEach(([col, txt]) => {
+      ctx.fillStyle = col;
+      ctx.fillText(txt, x, y);
+      x += ctx.measureText(txt).width;
+    });
+    lastX = x;
+  });
+  // blinking-style cursor after the last line + build status
+  ctx.fillStyle = GOLD_SOFT;
+  rr(ctx, lastX + 6, 128 + 7 * 58 - 24, 3, 30, 1);
+  ctx.fill();
+  ctx.fillStyle = "rgba(201,162,78,.16)";
+  rr(ctx, 32, H - 76, 300, 48, 24);
+  ctx.fill();
+  ctx.fillStyle = GOLD_SOFT;
+  ctx.font = `500 22px ${fontFamily()}`;
+  ctx.fillText("✓  Build passed · 0.9s", 56, H - 44);
+  return finish(c);
+}
+
+/** SEO — a search result ranking #1 */
+export function seoTexture(domain: string) {
+  const W = 760,
+    H = 520;
+  const { c, ctx } = canvas(W, H);
+  const f = fontFamily();
+  clipRounded(ctx, W, H, 30);
+  ctx.fillStyle = C.paper;
+  ctx.fillRect(0, 0, W, H);
+  // search bar
+  ctx.fillStyle = "#fff";
+  ctx.strokeStyle = "rgba(13,28,66,.12)";
+  ctx.lineWidth = 2;
+  rr(ctx, 36, 36, W - 72, 72, 36);
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = C.muted;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(84, 70, 13, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(94, 80);
+  ctx.lineTo(104, 90);
+  ctx.stroke();
+  ctx.fillStyle = C.ink;
+  ctx.font = `400 26px ${f}`;
+  ctx.fillText("best web design studio", 122, 80);
+  // result #1
+  ctx.fillStyle = "rgba(201,162,78,.14)";
+  rr(ctx, 36, 140, W - 72, 210, 22);
+  ctx.fill();
+  ctx.fillStyle = GOLD;
+  rr(ctx, W - 150, 160, 92, 46, 23);
+  ctx.fill();
+  ctx.fillStyle = C.ink;
+  ctx.font = `600 24px ${f}`;
+  ctx.textAlign = "center";
+  ctx.fillText("#1", W - 104, 191);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(13,28,66,.55)";
+  ctx.font = `400 20px ${f}`;
+  ctx.fillText(`${domain} › web-design`, 62, 186);
+  ctx.fillStyle = C.deep;
+  ctx.font = `500 32px ${f}`;
+  ctx.fillText("The Craftsmanship You Deserve", 62, 232);
+  ctx.fillStyle = "rgba(13,28,66,.6)";
+  ctx.font = `400 21px ${f}`;
+  ctx.fillText("Custom, fast, responsive websites that", 62, 272);
+  ctx.fillText("turn visitors into customers.", 62, 302);
+  ctx.fillStyle = GOLD;
+  ctx.font = `400 24px ${f}`;
+  ctx.fillText("★★★★★", 62, 334);
+  // results below (muted)
+  for (let i = 0; i < 2; i++) {
+    ctx.fillStyle = "rgba(13,28,66,.1)";
+    rr(ctx, 62, 384 + i * 62, 260, 14, 7);
+    ctx.fill();
+    rr(ctx, 62, 408 + i * 62, 420, 12, 6);
+    ctx.fill();
+  }
+  return finish(c);
+}
+
+/** Performance — three perfect scores */
+export function performanceTexture() {
+  const W = 1100,
+    H = 720;
+  const { c, ctx } = canvas(W, H);
+  const f = fontFamily();
+  clipRounded(ctx, W, H, 30);
+  ctx.fillStyle = C.night;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = C.lav;
+  ctx.font = `500 34px ${f}`;
+  ctx.fillText("Site health", 60, 86);
+  ctx.fillStyle = "rgba(253,246,225,.5)";
+  ctx.font = `400 22px ${f}`;
+  ctx.fillText("Measured on every launch", 60, 124);
+  const scores = [
+    ["Performance", GOLD_SOFT],
+    ["Accessibility", "#7D9AE0"],
+    ["SEO", C.lav],
+  ];
+  scores.forEach(([label, col], i) => {
+    const cx = 200 + i * 350,
+      cy = 370,
+      r = 120;
+    ctx.lineWidth = 18;
+    ctx.strokeStyle = "rgba(253,246,225,.08)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = col;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI * 1.5 - 0.001);
+    ctx.stroke();
+    ctx.fillStyle = C.lav;
+    ctx.font = `300 92px ${f}`;
+    ctx.textAlign = "center";
+    ctx.fillText("100", cx, cy + 32);
+    ctx.fillStyle = "rgba(253,246,225,.65)";
+    ctx.font = `400 26px ${f}`;
+    ctx.fillText(label, cx, cy + r + 70);
+    ctx.textAlign = "left";
+  });
+  return finish(c);
+}
+
+/** Consultation — offline or online */
+export function consultTexture() {
+  const W = 680,
+    H = 560;
+  const { c, ctx } = canvas(W, H);
+  const f = fontFamily();
+  clipRounded(ctx, W, H, 34);
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, C.deep);
+  g.addColorStop(1, C.night);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  // client bubble
+  ctx.fillStyle = "rgba(253,246,225,.12)";
+  rr(ctx, 40, 44, 430, 96, 26);
+  ctx.fill();
+  ctx.fillStyle = C.lav;
+  ctx.font = `400 26px ${f}`;
+  ctx.fillText("Can we meet in person?", 68, 102);
+  // studio bubble
+  ctx.fillStyle = C.lav;
+  rr(ctx, 170, 164, 470, 136, 26);
+  ctx.fill();
+  ctx.fillStyle = C.ink;
+  ctx.font = `500 27px ${f}`;
+  ctx.fillText("Of course — offline", 200, 222);
+  ctx.fillText("consultation is available.", 200, 262);
+  // map pin + badge
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.arc(96, 380, 34, Math.PI, 0);
+  ctx.lineTo(96, 446);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(96, 380, 34, 0, Math.PI);
+  ctx.fill();
+  ctx.fillStyle = C.night;
+  ctx.beginPath();
+  ctx.arc(96, 378, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = C.lav;
+  ctx.font = `500 28px ${f}`;
+  ctx.fillText("In person or online", 156, 374);
+  ctx.fillStyle = "rgba(253,246,225,.6)";
+  ctx.font = `400 22px ${f}`;
+  ctx.fillText("Book a free first conversation", 156, 410);
+  ctx.fillStyle = GOLD_SOFT;
+  rr(ctx, 40, 470, 250, 56, 28);
+  ctx.fill();
+  ctx.fillStyle = C.ink;
+  ctx.font = `600 22px ${f}`;
+  ctx.fillText("Let's talk  →", 76, 506);
+  return finish(c);
+}
+
+/** Floating service label (used on sprites): "01  Website Design" */
+export function labelTexture(index: string, text: string) {
+  const H = 112;
+  const f = fontFamily();
+  const probe = document.createElement("canvas").getContext("2d")!;
+  probe.font = `500 44px ${f}`;
+  const tw = probe.measureText(text).width;
+  const W = Math.ceil(tw + 190);
+  const { c, ctx } = canvas(W, H);
+  ctx.fillStyle = "rgba(13,28,66,.94)";
+  rr(ctx, 4, 4, W - 8, H - 8, (H - 8) / 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(226,194,118,.55)";
+  ctx.lineWidth = 3;
+  rr(ctx, 4, 4, W - 8, H - 8, (H - 8) / 2);
+  ctx.stroke();
+  ctx.fillStyle = GOLD_SOFT;
+  ctx.font = `500 30px ui-monospace, SFMono-Regular, Menlo, monospace`;
+  ctx.fillText(index, 44, 68);
+  ctx.fillStyle = C.lav;
+  ctx.font = `500 44px ${f}`;
+  ctx.fillText(text, 120, 72);
+  const tex = finish(c);
+  return { tex, aspect: W / H };
 }

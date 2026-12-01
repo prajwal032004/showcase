@@ -562,7 +562,7 @@ function MobileMenu({
                 }}
                 className="flex flex-col items-start gap-3 rounded-2xl bg-lav/10 p-4 text-left ring-1 ring-lav/10 active:scale-[0.98]"
               >
-                <Sparkles className="size-5 text-peri" aria-hidden />
+                <Sparkles className="size-5 text-gold-soft" aria-hidden />
                 <span className="text-sm font-medium leading-tight">Instant AI estimate</span>
               </button>
               <Link href="/contact" onClick={onClose} className="flex flex-col items-start gap-3 rounded-2xl bg-lav p-4 text-deep active:scale-[0.98]">
@@ -592,7 +592,7 @@ function MobileMenu({
                         className="flex flex-1 items-baseline gap-4 py-4 font-display text-[clamp(2rem,9vw,3.2rem)] font-light leading-none tracking-[-0.04em]"
                       >
                         <span className="font-mono text-xs tracking-normal text-lav/40">0{i + 1}</span>
-                        <span className={cn(isActive(item.href) && "italic text-peri")}>{item.label}</span>
+                        <span className={cn(isActive(item.href) && "italic text-gold-soft")}>{item.label}</span>
                       </Link>
                       <button
                         type="button"

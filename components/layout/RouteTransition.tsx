@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { nav, legalNav, site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 
+import { MARK, MARK_COLORS } from "@/lib/brand";
 type Phase = "idle" | "cover" | "reveal";
 const COLS = 5;
 const CURTAIN = [0.76, 0, 0.24, 1] as const;
@@ -99,11 +100,10 @@ export function RouteTransition() {
         animate={{ opacity: phase === "cover" ? 1 : 0, y: phase === "cover" ? 0 : phase === "reveal" ? -30 : 20 }}
         transition={{ duration: 0.4, delay: phase === "cover" ? 0.25 : 0 }}
       >
-        <svg viewBox="0 0 48 48" className="size-10" aria-hidden>
-          <rect x="2" y="4" width="44" height="12" rx="2" fill="#FDF6E1" />
-          <rect x="2" y="18" width="14" height="12" rx="2" fill="#BFC6D6" />
-          <rect x="2" y="32" width="30" height="12" rx="2" fill="#8A96B4" />
-          <circle cx="40" cy="38" r="6" fill="#FDF6E1" />
+        <svg viewBox={MARK.viewBox} className="size-11" aria-hidden>
+          <path d={MARK.top} fill="none" stroke={MARK_COLORS.dark.top} strokeWidth={MARK.stroke} />
+          <path d={MARK.bottom} fill="none" stroke={MARK_COLORS.dark.bottom} strokeWidth={MARK.stroke} />
+          <circle {...MARK.dot} fill={MARK_COLORS.dark.dot} />
         </svg>
         <p className="mt-5 font-display text-[clamp(2rem,4vw,4rem)] font-light tracking-[-0.04em]">{label}</p>
       </motion.div>

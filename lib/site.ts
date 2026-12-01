@@ -158,11 +158,12 @@ export const pricing = {
 
 export const hero = {
   status: "Independent web design & development studio",
-  /** The tagline, split into display lines. `accent` lines render in italic indigo. */
+  /** Hero headline, split into display lines. `accent` lines render in italic royal.
+   *  (The tagline itself lives in the "Our promise" section right below.) */
   headline: [
-    { text: "The", accent: false },
-    { text: "craftsmanship", accent: true },
-    { text: "you deserve.", accent: false },
+    { text: "Websites", accent: false },
+    { text: "crafted", accent: true },
+    { text: "to stand out.", accent: false },
   ],
   sub: "Crafto designs and builds thoughtful, high-performance websites that help businesses stand out, build trust and turn visitors into customers.",
 } as const;

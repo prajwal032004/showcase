@@ -7,6 +7,7 @@ import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect, useMediaQuery } from "@/lib/hooks";
 import { hero, site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { LogoMark } from "@/components/ui/Logo";
 import { useIntro, useSmoothScroll } from "@/components/layout/Providers";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
@@ -67,6 +68,13 @@ export function Hero() {
           {webglFailed ? <SceneFallback /> : <HeroScene ready={ready} triggerRef={section} onFail={() => setWebglFailed(true)} brand={site.wordmark} />}
         </div>
       )}
+      {/* Phones & tablets: an oversized floating mark (the 3D world is desktop-only) */}
+      <div className="pointer-events-none absolute bottom-[11%] right-[6%] -z-10 w-[40%] max-w-[20rem] sm:bottom-[12%] sm:right-[7%] sm:w-[34%] lg:hidden" aria-hidden>
+        <div className="absolute -inset-[30%] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.32),rgba(253,246,225,0)_65%)] blur-xl" />
+        <div className="animate-float relative">
+          <LogoMark className="w-full" />
+        </div>
+      </div>
       {/* Legibility veil */}
       <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(253,246,225,1)_0%,rgba(253,246,225,.9)_48%,rgba(253,246,225,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(253,246,225,.96)_0%,rgba(253,246,225,.78)_38%,rgba(253,246,225,0)_64%)]" />
 
@@ -88,7 +96,7 @@ export function Hero() {
           <h1
             id="hero-title"
             className="display-xl text-[clamp(2.4rem,12.6vw,5.6rem)]! uppercase text-ink md:text-[clamp(5rem,11vw,8rem)]! lg:text-[clamp(4rem,6.6vw,10.5rem)]!"
-            aria-label={site.tagline}
+            aria-label={hero.headline.map((l) => l.text).join(" ")}
           >
             {hero.headline.map((line, i) => (
               <span key={i} className="mask-line" aria-hidden>
@@ -117,7 +125,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div data-hero-fade className="mt-auto flex items-end justify-between pt-6 lg:pt-14">
+        <div data-hero-fade className="mt-auto flex items-end justify-between pt-6 md:pr-20 lg:pr-24 lg:pt-14">
           <button
             type="button"
             onClick={() => scrollTo("#statement")}

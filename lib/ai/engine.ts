@@ -5,6 +5,9 @@
  *  • Scores intents with weighted keywords + phrase similarity
  *  • Keeps short-term context (follow-ups, pending questions)
  *  • Hands project descriptions to the analyzer for estimates
+ *  • Understands meaning, not just keywords, with an on-device
+ *    sentence model (lib/ai/semantic.ts) once it has loaded
+ *  • Declines abusive messages politely (lib/ai/moderation.ts)
  *  No network calls, no API keys — everything runs in the browser.
  * ─────────────────────────────────────────────────────────────
  */
@@ -14,6 +17,8 @@ import { projects } from "@/lib/projects";
 import { founders } from "@/lib/founders";
 import { analyzeProject, estimateToText, hasProjectSignal, type Estimate } from "./estimator";
 import { SYNONYMS as DICT_SYNONYMS, KNOWLEDGE } from "./dictionary";
+import { moderate, boundaryReply } from "./moderation";
+import { bestMatch, detectFeatures, getSemanticStatus } from "./semantic";
 
 export type ChatAction =
   | { kind: "navigate"; label: string; href: string }
@@ -31,7 +36,12 @@ export type Context = {
   lastDescription?: string;
   name?: string;
   turns: number;
+  /** Times the visitor sent abusive messages */
+  strikes?: number;
 };
+
+/** What the on-device model understood (optional — the engine works without it). */
+export type Hint = { intent?: string; sim?: number; features?: string[] };
 
 /* ───────── text normalisation ───────── */
 
@@ -372,8 +382,68 @@ function score(input: string) {
   }).sort((a, b) => b.s - a.s);
 }
 
+/* ───────── on-device understanding ───────── */
+
+/** Extra natural phrasings per intent (the model generalises from these). */
+const PARAPHRASES: Record<string, string[]> = {
+  greeting: ["hi there", "good morning", "hello, anyone here?"],
+  pricing: ["how much will it cost me", "what's your rate for a website", "what's the damage for a small site", "is it expensive", "what do you charge"],
+  timeline: ["how long will it take", "how quickly can you deliver", "when will my site be ready", "can you finish it in a week"],
+  services: ["what kind of work do you do", "what can you build for me", "which services do you provide"],
+  process: ["how do you work with clients", "what happens after I contact you", "walk me through the steps"],
+  work: ["can I see some examples", "show me sites you have made", "do you have a portfolio"],
+  team: ["who runs this studio", "who will build my website", "tell me about the founders"],
+  contact: ["how can I reach you", "I want to talk to someone", "give me your email or phone"],
+  estimate: ["estimate my website", "calculate the cost of my project", "help me plan my site"],
+  included: ["what do I get for fifteen thousand", "what comes in the starting package"],
+  excluded: ["what is not part of the price", "are there any hidden costs"],
+  hosting: ["do you host the website", "who pays for the domain and hosting"],
+  maintenance: ["can you look after the site after launch", "do you offer support later"],
+  responsive: ["will it look good on phones", "does it work on mobile"],
+  seo: ["will people find me on google", "do you do search engine optimisation"],
+  payment: ["do I need to pay upfront", "how do payments work"],
+  meeting: ["can we meet in person", "do you offer offline consultation", "can I visit your office", "can we have a call"],
+  thanks: ["thank you so much", "that was helpful"],
+  bye: ["see you later", "goodbye"],
+};
+
+let GROUPS: Record<string, string[]> | null = null;
+function intentGroups() {
+  if (GROUPS) return GROUPS;
+  GROUPS = {};
+  for (const i of INTENTS) GROUPS[i.id] = [...new Set([...i.examples, ...(PARAPHRASES[i.id] ?? [])])].slice(0, 10);
+  return GROUPS;
+}
+
+/**
+ * The assistant's main entry point: moderation → on-device understanding (when loaded) → engine.
+ * Always resolves quickly — if the model isn't ready, the rule-based engine answers on its own.
+ */
+export async function respondSmart(input: string, ctx: Context): Promise<{ reply: BotReply; ctx: Context }> {
+  const text = input.trim();
+  const mod = moderate(text);
+  if (mod.flagged) {
+    const strikes = (ctx.strikes ?? 0) + 1;
+    return {
+      reply: { text: boundaryReply(strikes), chips: ["Estimate my project", "Pricing", "What do you offer?"] },
+      ctx: { ...ctx, turns: ctx.turns + 1, strikes, awaiting: undefined },
+    };
+  }
+  let hint: Hint | undefined;
+  if (getSemanticStatus() === "ready" && text.length > 2) {
+    try {
+      const [m, features] = await Promise.all([bestMatch(text, intentGroups()), detectFeatures(text)]);
+      hint = { features };
+      if (m && m.score >= 0.45 && m.margin >= 0.04) Object.assign(hint, { intent: m.id, sim: m.score });
+    } catch {
+      hint = undefined;
+    }
+  }
+  return respond(text, ctx, hint);
+}
+
 /* ───────── public API ───────── */
-export function respond(input: string, ctx: Context): { reply: BotReply; ctx: Context } {
+export function respond(input: string, ctx: Context, hint?: Hint): { reply: BotReply; ctx: Context } {
   const text = input.trim();
   const next: Context = { ...ctx, turns: ctx.turns + 1 };
   if (!text) return { reply: { text: "Ask me anything about websites, pricing or your project." }, ctx: next };
@@ -382,9 +452,9 @@ export function respond(input: string, ctx: Context): { reply: BotReply; ctx: Co
   if (nameMatch) next.name = nameMatch[1];
 
   // 1) Project description → analyzer (explicit wait state or strong signal)
-  if (next.awaiting === "description" || hasProjectSignal(text)) {
+  if (next.awaiting === "description" || hasProjectSignal(text, hint?.features?.length ?? 0)) {
     if (text.split(/\s+/).length >= 4 || next.awaiting === "description") {
-      const est = analyzeProject(text);
+      const est = analyzeProject(text, hint?.features);
       const thin = !est.features.length && !est.industry && est.type === "Business website";
       if (thin && next.awaiting !== "description") {
         next.awaiting = "description";
@@ -425,7 +495,11 @@ export function respond(input: string, ctx: Context): { reply: BotReply; ctx: Co
     return { reply: { text: "Sure — tell me more: number of pages, must-have features, languages, integrations or anything else, and I'll recalculate." }, ctx: next };
   }
   const ranked = score(text);
-  const top = ranked[0];
+  let top = ranked[0];
+  // The sentence model understands paraphrases the keywords miss ("what's the damage for 5 pages?"):
+  // use it when keywords are unsure, or when it is confident and the keywords disagree.
+  const sem = hint?.intent ? INTENTS.find((i) => i.id === hint.intent) : undefined;
+  if (sem && sem !== top.intent && (top.s < 2.2 || ((hint?.sim ?? 0) >= 0.62 && top.s < 4))) top = { intent: sem, s: 99 };
   if (top.s >= 2.2) {
     if (top.intent.id === "estimate") next.awaiting = "description";
     next.lastIntent = top.intent.id;

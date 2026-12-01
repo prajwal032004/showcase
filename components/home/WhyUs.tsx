@@ -19,7 +19,7 @@ export function WhyUs() {
         <Reveal as="ul" className="lg:col-span-7" stagger={0.06}>
           {reasons.map((r, i) => (
             <li key={r.title} className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-lav/15 py-6 last:border-b sm:grid-cols-[4rem_1fr_1.3fr] sm:items-baseline">
-              <span className="font-mono text-xs text-peri">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs text-gold-soft">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="font-display text-xl font-normal tracking-[-0.02em] transition-transform duration-500 group-hover:translate-x-2 sm:text-2xl">{r.title}</h3>
               <p className="col-start-2 text-[0.95rem] leading-relaxed text-lav/65 sm:col-start-3">{r.text}</p>
             </li>
@@ -31,7 +31,7 @@ export function WhyUs() {
           <p className="font-display text-[clamp(2.2rem,5.6vw,6.5rem)] font-light leading-[0.95] tracking-[-0.045em]">
             What we promise,
             <br />
-            we <span className="font-extralight italic text-peri">deliver.</span>
+            we <span className="font-extralight italic text-gold-soft">deliver.</span>
           </p>
           <p className="max-w-xs text-[0.95rem] leading-relaxed text-lav/65 sm:pb-3">
             Clear scope, honest timelines and a finished site that matches what we agreed. No surprises.

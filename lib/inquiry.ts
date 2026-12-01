@@ -1,6 +1,7 @@
 import { site } from "./site";
+import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
 
-export const projectTypes = ["Business website", "Landing page", "E-commerce", "Portfolio", "Website redesign", "Web application", "Other"] as const;
+export const projectTypes = ["Business website", "Landing page", "E-commerce", "Portfolio", "Website redesign", "Web application", "Consultation", "Other"] as const;
 export const budgets = ["₹15,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "₹1,00,000+", "Need guidance"] as const;
 export const timelines = ["ASAP", "Within 2 weeks", "Within a month", "1–3 months", "Flexible"] as const;
 
@@ -34,6 +35,7 @@ export const emptyInquiry: Inquiry = {
 export function typeFromService(service: string | null): string {
   if (!service) return "";
   const s = service.toLowerCase();
+  if (s.includes("consult")) return "Consultation";
   if (s.includes("landing")) return "Landing page";
   if (s.includes("commerce")) return "E-commerce";
   if (s.includes("revamp") || s.includes("redesign")) return "Website redesign";
@@ -46,6 +48,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validate(field: keyof Inquiry, value: string): string | null {
   const v = value.trim();
+  // Free-text fields are screened locally for abusive language
+  if (v && (field === "name" || field === "company" || field === "description" || field === "additional") && moderate(v).flagged) return FORM_MODERATION_MESSAGE;
   switch (field) {
     case "name":
       if (!v) return "Please tell us your name.";

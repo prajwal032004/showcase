@@ -6,11 +6,14 @@
   --color-deep: #22396F; /* Royal navy — primary brand */
   --color-peri: #5B7DC4; /* Bright royal — accents on dark */
   --color-muted: #8A96B4; /* Slate blue */
-  --color-mist: #BFC6D6; /* Soft slate */
+  --color-mist: #CDCCC8; /* Warm stone — soft fills on cream */
   --color-lav: #FDF6E1; /* Cream — page background, text on dark */
   --color-paper: #FFFCF3; /* Warm card surface (never pure white) */
   --color-ink: #0D1C42; /* Navy — body text */
   --color-night: #010736; /* Midnight — deepest sections */
+  --color-gold: #C9A24E; /* Gold — logo full stop, fills */
+  --color-gold-soft: #E2C276; /* Light gold — accents on dark sections */
+  --color-gold-deep: #9A7628; /* Deep gold — gold text on cream */
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
@@ -176,6 +179,23 @@
 }
 @utility animate-float {
   animation: float-y 6s ease-in-out infinite;
+}
+
+/* Light sweep across imagery */
+@keyframes sweep {
+  0% { transform: translate3d(0, 0, 0); }
+  55%, 100% { transform: translate3d(320%, 0, 0); }
+}
+@utility animate-sweep {
+  animation: sweep 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+/* Slow drifting gold on gradient text */
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+@utility animate-shimmer {
+  animation: shimmer 7s linear infinite;
 }
 
 /* ─────────────────────────  LOADER (first-visit only)  ───────────────────────── */

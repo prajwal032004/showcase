@@ -24,10 +24,10 @@ export function Footer() {
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
               <LogoMark className="size-10" mono />
-              <Wordmark className="text-2xl" />
+              <Wordmark className="text-2xl" dark />
             </Link>
             <p className="mt-8 font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-light leading-[1.05] tracking-[-0.035em] text-lav">
-              The <span className="font-extralight italic text-peri">craftsmanship</span> you deserve.
+              The <span className="font-extralight italic text-gold-soft">craftsmanship</span> you deserve.
             </p>
             <p className="mt-4 max-w-sm text-lav/60">
               An independent studio designing and building thoughtful, high-performance websites.

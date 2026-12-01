@@ -63,27 +63,37 @@ export type Estimate = {
 const roundK = (n: number) => Math.round(n / 1000) * 1000;
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-export function hasProjectSignal(text: string) {
+/** Does this message describe a project? `semanticFeatures` = features the on-device model recognised. */
+export function hasProjectSignal(text: string, semanticFeatures = 0) {
   const t = text.toLowerCase();
   const f = FEATURES.filter((x) => x.re.test(t)).length;
   const i = INDUSTRIES.some((x) => x.re.test(t));
   const intent = /\b(need|want|looking for|build|create|make|planning|require)\b.*\b(website|site|store|page|app|portfolio|shop)\b/.test(t);
-  return intent || f >= 2 || (i && /\b(website|site|for (my|our))\b/.test(t));
+  const question = /\?\s*$/.test(t) || /^(how|what|when|why|who|which|do|does|can|could|is|are|will|would|should)\b/.test(t.trim());
+  const described = !question && semanticFeatures >= 1 && t.split(/\s+/).length >= 5;
+  return intent || f >= 2 || described || (i && /\b(website|site|for (my|our))\b/.test(t));
 }
 
-export function analyzeProject(raw: string): Estimate {
+/**
+ * @param raw       the visitor's description
+ * @param semantic  feature ids the on-device model recognised from meaning ("guests reserve a table" → booking)
+ */
+export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
+  const sem = new Set(semantic);
   const t = ` ${raw.toLowerCase().replace(/\s+/g, " ")} `;
 
   // Project type
   let type = "Business website";
   if (/\b(landing page|single page|one page|one-page|campaign|launch page|waitlist)\b/.test(t)) type = "Landing page";
   if (/\b(portfolio|photographer|artist|personal (brand|website)|resume|cv)\b/.test(t)) type = "Portfolio";
-  if (/\b(e-?commerce|online store|shop|sell (my |our )?products|shopify|woocommerce)\b/.test(t)) type = "E-commerce";
+  if (/\b(e-?commerce|online store|shop|sell (my |our )?products|shopify|woocommerce)\b/.test(t) || sem.has("shop")) type = "E-commerce";
   if (/\b(redesign|revamp|outdated|old website|existing (website|site)|refresh|rebuild)\b/.test(t)) type = "Website redesign";
   if (/\b(web ?app|saas platform|dashboard|portal|log ?in|sign ?up|user accounts?)\b/.test(t)) type = "Web application";
 
   const industry = INDUSTRIES.find((i) => i.re.test(t));
-  const features = FEATURES.filter((f) => f.re.test(t) && !(f.id === "shop" && type !== "E-commerce" && !/\b(sell|cart|checkout|products)\b/.test(t)));
+  const features = FEATURES.filter(
+    (f) => (f.re.test(t) || sem.has(f.id)) && !(f.id === "shop" && type !== "E-commerce" && !sem.has("shop") && !/\b(sell|cart|checkout|products)\b/.test(t))
+  );
 
   // Pages
   const pageMatch = t.match(/(\d{1,2})\s*(-|to)?\s*(\d{1,2})?\s*pages?/);

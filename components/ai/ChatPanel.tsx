@@ -4,7 +4,8 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUp, Copy, Eye, Maximize2, Minimize2, RotateCcw, Send, Sparkles, X } from "lucide-react";
-import { respond, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
+import { respondSmart, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
+import { useSemanticStatus } from "@/components/ai/useSemantic";
 import { inr, type Estimate } from "@/lib/ai/estimator";
 import { applyEstimateToDraft } from "@/lib/ai/prefill";
 import { openProjectPreview } from "@/components/showcase/previewBus";
@@ -92,6 +93,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const idRef = useRef(1);
+  // Start loading the on-device model as soon as the assistant opens
+  const ai = useSemanticStatus(open);
 
   // Restore session conversation
   useEffect(() => {
@@ -162,8 +165,9 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       setInput("");
       setMsgs((m) => [...m, { id: idRef.current++, role: "user", text, streamed: true }]);
       setTyping(true);
-      const { reply, ctx: next } = respond(text, ctx);
-      const think = Math.min(1100, 380 + text.length * 6 + (reply.estimate ? 450 : 0));
+      const started = performance.now();
+      respondSmart(text, ctx).then(({ reply, ctx: next }) => {
+      const think = Math.max(0, Math.min(1100, 380 + text.length * 6 + (reply.estimate ? 450 : 0)) - (performance.now() - started));
       setTimeout(() => {
         const id = idRef.current++;
         setTyping(false);
@@ -172,6 +176,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         setStreamId(id);
         setCtx(next);
       }, think);
+      });
     },
     [ctx, typing]
   );
@@ -245,7 +250,16 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             </span>
             <div className="relative min-w-0 flex-1">
               <p className="font-display text-lg font-medium leading-tight tracking-[-0.02em]">{site.shortName} Assistant</p>
-              <p className="text-xs text-lav/65">Instant answers · runs privately in your browser</p>
+              <p className="flex items-center gap-1.5 text-xs text-lav/65" aria-live="polite">
+                <span
+                  className={cn(
+                    "inline-block size-1.5 rounded-full",
+                    ai === "ready" ? "bg-gold-soft" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40"
+                  )}
+                  aria-hidden
+                />
+                {ai === "ready" ? "On-device AI · private, nothing leaves your browser" : ai === "loading" ? "Loading on-device AI… you can ask already" : "Instant answers · runs privately in your browser"}
+              </p>
             </div>
             <button type="button" onClick={reset} aria-label="Start a new conversation" className="relative grid size-9 place-items-center rounded-full text-lav/70 hover:bg-lav/10 hover:text-lav">
               <RotateCcw className="size-4" aria-hidden />

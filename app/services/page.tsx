@@ -70,7 +70,7 @@ export default function ServicesPage() {
       <section aria-labelledby="svc-list-title" className="bg-paper py-24 sm:py-32">
         <div className="container-x">
           <SectionLabel index="01">What we do</SectionLabel>
-          <SplitReveal id="svc-list-title" as="h2" text="Six ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
+          <SplitReveal id="svc-list-title" as="h2" text="Seven ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
 
           <div className="mt-20 space-y-24 sm:space-y-32">
             {services.map((s, i) => (

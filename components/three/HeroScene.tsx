@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { ScrollTrigger } from "@/lib/gsap";
+import { MARK } from "@/lib/brand";
 import * as TX from "./textures";
 
 type Props = {
@@ -15,11 +16,12 @@ type Props = {
 };
 
 const COLORS = {
-  lav: 0xede8f5,
-  deep: 0x3d52a0,
-  peri: 0x7091e6,
-  muted: 0x8697c4,
-  mist: 0xadbdda,
+  cream: 0xfdf6e1,
+  royal: 0x22396f,
+  navy: 0x0d1c42,
+  gold: 0xc9a24e,
+  goldSoft: 0xe2c276,
+  bright: 0x5b7dc4,
 };
 
 // Deterministic pseudo-random so the composition is identical every visit.
@@ -36,9 +38,10 @@ const easeBack = (t: number) => {
 };
 
 /**
- * A miniature architectural world: stepped lavender platforms with floating
- * website, product and dashboard mockups — inspired by editorial 3D product
- * compositions. Pure three.js, one instanced draw call for the city.
+ * A miniature architectural world: stepped cream platforms with a floating
+ * card for every service Crafto delivers — each labelled, hover-lifted and
+ * clickable through to its section on /services. Pure three.js, one
+ * instanced draw call for the city.
  */
 export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -91,19 +94,19 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(COLORS.lav, 40, 78);
+      scene.fog = new THREE.Fog(COLORS.cream, 40, 78);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTex;
-      scene.environmentIntensity = 0.5;
+      scene.environmentIntensity = 0.55;
 
       const camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 200);
       const target = new THREE.Vector3(0, 2.4, -0.5);
 
       /* ── Lights ── */
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xc5cbe8, 1.15));
-      const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+      scene.add(new THREE.HemisphereLight(0xfffbf0, 0xe6d6ae, 1.1));
+      const sun = new THREE.DirectionalLight(0xfff1d6, 2.5);
       sun.position.set(9, 18, 12);
       sun.castShadow = true;
       sun.shadow.mapSize.set(small ? 768 : 1536, small ? 768 : 1536);
@@ -115,14 +118,14 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
       sun.shadow.bias = -0.0005;
       sun.shadow.normalBias = 0.03;
       scene.add(sun);
-      const rim = new THREE.DirectionalLight(0x9fb2ff, 0.9);
+      const rim = new THREE.DirectionalLight(0x8fa6e6, 0.75);
       rim.position.set(-12, 7, -6);
       scene.add(rim);
 
       /* ── Ground (shadow catcher) ── */
       const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(220, 220).rotateX(-Math.PI / 2),
-        new THREE.ShadowMaterial({ color: COLORS.deep, opacity: 0.12 })
+        new THREE.ShadowMaterial({ color: COLORS.navy, opacity: 0.14 })
       );
       ground.receiveShadow = true;
       scene.add(ground);
@@ -130,68 +133,64 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
       const world = new THREE.Group();
       scene.add(world);
 
-      /* ── Stepped platforms (instanced) ── */
+      /* ── Gallery: a few cream stone plinths with a gold inlay, generously spaced on a soft stage ── */
       const CELL = 1.7;
-      const SIZE = 1.6;
-      const xr = small ? 4 : 6;
-      const zMin = -5,
-        zMax = 3;
-      type Cell = { ix: number; iz: number; h: number; x: number; z: number; delay: number };
-      const cells: Cell[] = [];
       const heights = new Map<string, number>();
-      for (let ix = -xr; ix <= xr; ix++) {
-        for (let iz = zMin; iz <= zMax; iz++) {
-          const n = hash(ix, iz);
-          if (n < 0.07 && Math.abs(ix) > 1) continue;
-          // Keep the city an "island" so the lavender sky breathes around it
-          const radius = Math.hypot((ix - 0.5) * 0.95, (iz + 0.5) * 1.05);
-          if (radius > (small ? 4.2 : 4.7) + n * 1.2) continue;
-          const back = (zMax - iz) * 0.55;
-          const side = -Math.abs(ix - 0.5) * 0.16;
-          const raw = 0.35 + back + side + n * 0.95;
-          const h = Math.max(0.45, Math.round(raw / 0.45) * 0.45);
-          const x = ix * CELL;
-          const z = iz * CELL;
-          const d = Math.hypot(ix, iz);
-          cells.push({ ix, iz, h, x, z, delay: d * 0.045 + n * 0.18 });
-          heights.set(`${ix},${iz}`, h);
-        }
+      const topAt = (ix: number, iz: number) => heights.get(`${ix},${iz}`) ?? 0;
+
+      // Soft warm stage under the exhibits (grounds them without a hard floor edge)
+      {
+        const c = document.createElement("canvas");
+        c.width = c.height = 512;
+        const g2 = c.getContext("2d")!;
+        const grad = g2.createRadialGradient(256, 256, 0, 256, 256, 256);
+        grad.addColorStop(0, "rgba(226,194,118,.22)");
+        grad.addColorStop(0.55, "rgba(226,194,118,.08)");
+        grad.addColorStop(1, "rgba(226,194,118,0)");
+        g2.fillStyle = grad;
+        g2.fillRect(0, 0, 512, 512);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const stage = new THREE.Mesh(
+          new THREE.PlaneGeometry(26, 20).rotateX(-Math.PI / 2),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+        );
+        stage.position.set(1.2 * CELL, 0.003, -0.4 * CELL);
+        world.add(stage);
       }
-      const topAt = (ix: number, iz: number) => heights.get(`${ix},${iz}`) ?? 0.45;
 
-      const boxGeo = new RoundedBoxGeometry(1, 1, 1, 3, 0.045);
-      const boxMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0 });
-      const city = new THREE.InstancedMesh(boxGeo, boxMat, cells.length);
-      city.castShadow = true;
-      city.receiveShadow = true;
-      const palette = [0xf4f2fb, 0xeceaf7, 0xe3e6f6, 0xd9dff4];
-      const col = new THREE.Color();
-      cells.forEach((c, i) => {
-        const n = hash(c.ix + 11, c.iz - 7);
-        let hex = palette[Math.floor(n * palette.length)];
-        if (n > 0.955) hex = COLORS.peri;
-        else if (n > 0.93) hex = COLORS.mist;
-        else if (n < 0.025) hex = COLORS.deep;
-        col.setHex(hex);
-        city.setColorAt(i, col);
-      });
-      world.add(city);
-
-      const m4 = new THREE.Matrix4();
-      const q = new THREE.Quaternion();
-      const v = new THREE.Vector3();
-      const s = new THREE.Vector3();
-      const setCity = (t: number) => {
-        cells.forEach((c, i) => {
-          const k = reduce ? 1 : easeOut((t - c.delay) / 1.3);
-          const h = Math.max(0.0001, c.h * k);
-          v.set(c.x, h / 2 - (1 - k) * 0.6, c.z);
-          s.set(SIZE, h, SIZE);
-          m4.compose(v, q, s);
-          city.setMatrixAt(i, m4);
-        });
-        city.instanceMatrix.needsUpdate = true;
+      type Plinth = { body: THREE.Mesh; inlay: THREE.Mesh; h: number; delay: number };
+      const plinths: Plinth[] = [];
+      const stone = new THREE.MeshPhysicalMaterial({ color: 0xfbf3df, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.3 });
+      const inlayMat = new THREE.MeshStandardMaterial({ color: COLORS.gold, metalness: 1, roughness: 0.28 });
+      const plinth = (ix: number, iz: number, h: number, w: number, d: number, delay: number) => {
+        heights.set(`${ix},${iz}`, h);
+        const body = new THREE.Mesh(new RoundedBoxGeometry(w, 1, d, 4, 0.05), stone);
+        body.castShadow = body.receiveShadow = true;
+        body.position.set(ix * CELL, 0, iz * CELL);
+        const inlay = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.03, d + 0.02), inlayMat);
+        inlay.position.set(ix * CELL, 0, iz * CELL);
+        world.add(body, inlay);
+        plinths.push({ body, inlay, h, delay });
       };
+      const setCity = (t: number) => {
+        plinths.forEach((p) => {
+          const k = reduce ? 1 : easeOut((t - p.delay) / 1.3);
+          const h = Math.max(0.0001, p.h * k);
+          p.body.scale.y = h;
+          p.body.position.y = h / 2;
+          p.inlay.position.y = Math.max(0, h - 0.14);
+          p.inlay.visible = k > 0.2;
+        });
+      };
+
+      // Exhibit layout (grid units): plenty of air between pieces
+      plinth(1, -3, 1.0, 5.2, 1.3, 0.0); // Website Design
+      plinth(-2.5, 0.9, 0.6, 2.6, 1.1, 0.12); // Development
+      plinth(0.2, 2.7, 0.35, 1.8, 1.3, 0.22); // E-commerce
+      plinth(3.2, 2.2, 0.5, 1.3, 1.1, 0.3); // Landing pages
+      plinth(4.3, -1.6, 0.7, 2.3, 1.7, 0.18); // Performance
+      plinth(1.8, 4.0, 0.22, 1.0, 1.0, 0.36); // gold sphere
       setCity(0);
 
       /* ── Floating mockups ── */
@@ -254,92 +253,97 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
         });
       };
 
-      place(makeCard(TX.browserTexture(brand), 4.3, 2.75), 1, -3, 1.85, { delay: 0.9, amp: 0.1, depth: 0.6 });
-      place(makeCard(TX.portraitTexture(), 1.55, 1.9), -1, -1, 1.25, { delay: 1.05, yaw: 0.08, depth: 1.1 });
-      place(makeCard(TX.productTexture(), 1.32, 1.8), -1, 2, 1.15, { delay: 1.15, yaw: 0.1, depth: 1.4 });
-      if (!small) place(makeCard(TX.phoneTexture(), 0.82, 1.68), 3, 2, 1.1, { delay: 1.25, yaw: -0.15, depth: 1.5 });
-      place(makeCard(TX.widgetTexture(), 1.6, 1.03), 2, 0, 1.0, { delay: 1.3, yaw: -0.05, amp: 0.16, depth: 1.2 });
-      place(makeCard(TX.codeTexture(), 0.86, 0.64), -4, 0, 1.4, { delay: 1.4, amp: 0.2, speed: 0.8, depth: 1.3 });
+      // A floating label above each card ("01  Website Design"), always facing the camera
+      const labels: { sprite: THREE.Sprite; mat: THREE.SpriteMaterial }[] = [];
+      const label = (card: THREE.Object3D, index: string, text: string, y: number, scale = 0.5) => {
+        const { tex, aspect } = TX.labelTexture(index, text);
+        tex.anisotropy = maxAniso;
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, toneMapped: false, fog: false, opacity: 0, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(scale * aspect, scale, 1);
+        sprite.position.set(0, y, 0.15);
+        sprite.renderOrder = 10;
+        card.add(sprite);
+        labels.push({ sprite, mat });
+      };
 
-      // Tablet on a stand
+      // Clickable service cards: hover lifts them, click opens the service
+      const hotspots: { obj: THREE.Object3D; href: string; label?: number }[] = [];
+      const service = (
+        tex: THREE.Texture,
+        w: number,
+        h: number,
+        at: [number, number, number],
+        meta: { index: string; text: string; href: string },
+        opts: Partial<Omit<Floater, "obj" | "base">> & { yaw?: number } = {}
+      ) => {
+        const card = makeCard(tex, w, h);
+        label(card, meta.index, meta.text, h / 2 + 0.36);
+        hotspots.push({ obj: card, href: meta.href, label: labels.length - 1 });
+        place(card, at[0], at[1], at[2], opts);
+        return card;
+      };
+
+      const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xe6c47a, metalness: 1, roughness: 0.16, clearcoat: 0.6, envMapIntensity: 1.5 });
+
+      service(TX.browserTexture(brand), 4.3, 2.75, [1, -3, 1.85], { index: "01", text: "Website Design", href: "/services#website-design" }, { delay: 0.9, amp: 0.08, depth: 0.6 });
+      service(TX.codeEditorTexture(), 2.3, 1.56, [-2.5, 0.9, 1.25], { index: "02", text: "Development", href: "/services#website-development" }, { delay: 1.05, yaw: 0.1, depth: 1.1 });
+      service(TX.productTexture(), 1.32, 1.8, [0.2, 2.7, 1.1], { index: "03", text: "E-commerce", href: "/services#e-commerce" }, { delay: 1.15, yaw: 0.1, depth: 1.4 });
+      service(TX.phoneTexture(), 0.82, 1.68, [3.2, 2.2, 1.05], { index: "04", text: "Landing Pages", href: "/services#landing-pages" }, { delay: 1.25, yaw: -0.15, depth: 1.5 });
+
+      // Performance screen on a gold stand (Website Revamp)
       {
         const g = new THREE.Group();
-        const tablet = makeCard(TX.dashboardTexture(), 2.2, 1.44);
+        const tablet = makeCard(TX.performanceTexture(), 2.2, 1.44);
         tablet.rotation.x = -0.32;
         tablet.position.y = 1.05;
-        const metal = new THREE.MeshStandardMaterial({ color: 0xc9cfe6, metalness: 0.85, roughness: 0.28 });
+        const metal = new THREE.MeshStandardMaterial({ color: 0xd9c08a, metalness: 0.9, roughness: 0.25 });
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 24), metal);
         pole.position.y = 0.4;
         const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.08, 48), metal);
         base.position.y = 0.04;
         pole.castShadow = base.castShadow = true;
         g.add(tablet, pole, base);
-        place(g, small ? 3 : 4, -1, 0, { delay: 1.2, amp: 0, depth: 0.9, yaw: -0.25 });
+        label(g, "05", "Website Revamp", 2.2);
+        hotspots.push({ obj: g, href: "/services#website-revamp", label: labels.length - 1 });
+        place(g, 4.3, -1.6, 0, { delay: 1.2, amp: 0, depth: 0.9, yaw: -0.25 });
       }
 
-      // Crystals + sparkle (left)
-      const crystalMat = new THREE.MeshPhysicalMaterial({
-        color: COLORS.peri,
-        metalness: 0.15,
-        roughness: 0.08,
-        clearcoat: 1,
-        clearcoatRoughness: 0.05,
-        iridescence: 0.55,
-        iridescenceIOR: 1.4,
-        envMapIntensity: 1.4,
-      });
-      const crystal = (scale: number) => {
-        const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), crystalMat);
-        m.scale.set(0.62 * scale, 1.25 * scale, 0.62 * scale);
-        m.castShadow = true;
-        return m;
-      };
-      place(crystal(1), small ? -3 : -5, -2, 3.0, { delay: 1.35, amp: 0.25, speed: 0.5, spin: 0.35, depth: 1.6 });
-      place(crystal(0.7), small ? -2 : -4, 1, 2.6, { delay: 1.45, amp: 0.2, speed: 0.7, spin: -0.5, depth: 1.8 });
+      // The "C." mark, extruded from the logo geometry — the studio's signature, floating free
       {
-        const star = new THREE.Group();
-        const starMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.2, envMapIntensity: 1.5 });
-        const a = new THREE.Mesh(new THREE.OctahedronGeometry(0.4, 0), starMat);
-        a.scale.set(0.22, 1, 0.12);
-        const b = a.clone();
-        b.rotation.z = Math.PI / 2;
-        star.add(a, b);
-        place(star, small ? -1 : -3, -4, 2.4, { delay: 1.5, amp: 0.18, speed: 0.9, spin: 0.6, depth: 1.2 });
+        const mark = new THREE.Group();
+        const lacquer = (color: number) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06 });
+        const sector = (a0: number, a1: number) => {
+          const sh = new THREE.Shape();
+          const r0 = (a0 * Math.PI) / 180,
+            r1 = (a1 * Math.PI) / 180;
+          sh.absarc(20.8, 24, 17.75, r0, r1, false);
+          sh.absarc(20.8, 24, 8.25, r1, r0, true);
+          sh.closePath();
+          return new THREE.ExtrudeGeometry(sh, { depth: 7, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.6, bevelSegments: 4, curveSegments: 48 });
+        };
+        const top = new THREE.Mesh(sector(38, 213.5), lacquer(COLORS.royal));
+        const bottom = new THREE.Mesh(sector(218.5, 322), lacquer(COLORS.navy));
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(MARK.dot.r, 40, 32), goldMat);
+        dot.position.set(MARK.dot.cx, 48 - MARK.dot.cy, 3.5);
+        [top, bottom, dot].forEach((m) => {
+          m.castShadow = true;
+          mark.add(m);
+        });
+        mark.position.set(-24, -24, -3.5); // centre the 48-grid on the pivot
+        const pivot = new THREE.Group();
+        pivot.add(mark);
+        pivot.scale.setScalar(0.04);
+        const holder = new THREE.Group();
+        holder.add(pivot);
+        place(holder, -3.0, -3.6, 3.1, { delay: 1.5, amp: 0.22, speed: 0.6, spin: 0.22, depth: 1.2, size: 1 });
       }
 
-      // Coin stack with engraved mark (right)
+      // A single gold sphere resting on its own low plinth — the full stop
       {
-        const g = new THREE.Group();
-        const metal = new THREE.MeshStandardMaterial({ color: 0xdfe3f3, metalness: 0.9, roughness: 0.22, envMapIntensity: 1.3 });
-        for (let i = 0; i < 6; i++) {
-          const c = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.09, 48), metal);
-          c.position.set(Math.sin(i * 2.1) * 0.03, 0.05 + i * 0.095, Math.cos(i * 1.7) * 0.03);
-          c.castShadow = true;
-          g.add(c);
-        }
-        const face = TX.markTexture();
-        const capMat = new THREE.MeshStandardMaterial({ map: face, metalness: 0.75, roughness: 0.3 });
-        const big = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.12, 64), [metal, capMat, capMat]);
-        big.rotation.x = Math.PI / 2;
-        big.position.y = 1.55;
-        big.castShadow = true;
-        big.name = "coin";
-        g.add(big);
-        place(g, small ? 2 : 3, -4, 0, { delay: 1.3, amp: 0, depth: 0.8 });
-      }
-
-      // Spheres echoing the logo mark
-      {
-        const sphereMat = new THREE.MeshPhysicalMaterial({ color: COLORS.deep, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.1 });
-        const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 32), sphereMat);
-        s1.castShadow = true;
-        place(s1, 0, 3, 0.5, { delay: 1.55, amp: 0, depth: 1, size: 1.2 });
-        const s2 = new THREE.Mesh(
-          new THREE.SphereGeometry(0.28, 32, 32),
-          new THREE.MeshPhysicalMaterial({ color: COLORS.peri, roughness: 0.2, clearcoat: 1 })
-        );
+        const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 36), goldMat);
         s2.castShadow = true;
-        place(s2, -3, 3, 1.2, { delay: 1.6, amp: 0.15, speed: 0.8, depth: 1.5 });
+        place(s2, 1.8, 4.0, 0.25, { delay: 1.6, amp: 0, depth: 1.5, size: 1.2 });
       }
 
       /* ── Camera framing (responsive) ── */
@@ -349,14 +353,14 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
         const aspect = W / H;
         camera.aspect = aspect;
         const portrait = aspect < 1;
-        const dist = portrait ? 1.12 + Math.max(0, aspect - 0.7) * 0.4 : aspect < 1.4 ? 1.2 : 1;
+        const dist = portrait ? 1.12 + Math.max(0, aspect - 0.7) * 0.4 : aspect < 1.4 ? 1.2 : 1.07;
         camHomeScaled.copy(camHome).multiplyScalar(dist);
         const fog = scene.fog as THREE.Fog;
         const d = camHomeScaled.length();
-        fog.near = d * 1.0;
-        fog.far = d * 1.95;
+        fog.near = d * 1.35;
+        fog.far = d * 2.8;
         if (portrait) camera.setViewOffset(W, H, W * 0.02, 0, W, H);
-        else camera.setViewOffset(W, H, -W * (aspect < 1.4 ? 0.14 : 0.24), -H * 0.04, W, H);
+        else camera.setViewOffset(W, H, -W * (aspect < 1.4 ? 0.12 : 0.19), -H * 0.02, W, H);
         camera.updateProjectionMatrix();
         renderer.setSize(W, H, false);
       };
@@ -365,12 +369,33 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
 
       /* ── Interaction state ── */
       const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+      const ndc = new THREE.Vector2(9, 9);
+      const raycaster = new THREE.Raycaster();
+      let hovered = -1;
+      const hoverLift = hotspots.map(() => 0);
+      // The hero copy sits on top of the canvas: only hit-test where the pointer isn't over text or controls
+      const overUi = (el: EventTarget | null) => !!(el as HTMLElement | null)?.closest?.("a,button,h1,p,input,[data-hero-copy] *");
       const onPointer = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+        const r = mount.getBoundingClientRect();
+        const inside = e.clientY >= r.top && e.clientY <= r.bottom && !overUi(e.target);
+        ndc.set(inside ? ((e.clientX - r.left) / r.width) * 2 - 1 : 9, inside ? -((e.clientY - r.top) / r.height) * 2 + 1 : 9);
       };
-      if (!coarse && !reduce) window.addEventListener("pointermove", onPointer, { passive: true });
+      const onClick = (e: MouseEvent) => {
+        if (hovered < 0 || overUi(e.target)) return;
+        // Go through a real link click so the site's page-transition curtain plays
+        const a = document.createElement("a");
+        a.href = hotspots[hovered].href;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      if (!coarse && !reduce) {
+        window.addEventListener("pointermove", onPointer, { passive: true });
+        window.addEventListener("click", onClick);
+      }
 
       let scrollP = 0;
       let scrollS = 0;
@@ -434,11 +459,30 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
         camera.position.multiplyScalar(1 + (1 - ci) * 0.18);
         camera.lookAt(target.x, target.y + scrollS * 1.2, target.z);
 
+        // Hover: lift the card under the pointer and brighten its label
+        let hit = -1;
+        if (ndc.x < 2 && it > 2) {
+          raycaster.setFromCamera(ndc, camera);
+          for (let i = 0; i < hotspots.length && hit < 0; i++) if (raycaster.intersectObject(hotspots[i].obj, true).length) hit = i;
+        }
+        if (hit !== hovered) {
+          hovered = hit;
+          document.body.style.cursor = hit >= 0 ? "pointer" : "";
+        }
+        // Without a hover, a slow tour spotlights one service at a time
+        const active = hovered >= 0 ? hovered : it > 3.2 && !reduce ? Math.floor((time - introAt) / 3.4) % hotspots.length : -1;
+        hotspots.forEach((h, i) => {
+          hoverLift[i] += ((i === active ? 1 : 0) - hoverLift[i]) * 0.07;
+          if (h.label !== undefined) labels[h.label].mat.opacity = hoverLift[i];
+        });
+
         floaters.forEach((f) => {
           const k = reduce ? 1 : easeBack((it - f.delay) / 1.1);
-          f.obj.scale.setScalar(Math.max(0.0001, k * f.size));
+          const hi = hotspots.findIndex((h) => h.obj === f.obj);
+          const lift = hi >= 0 ? hoverLift[hi] : 0;
+          f.obj.scale.setScalar(Math.max(0.0001, k * f.size * (1 + lift * 0.05)));
           const bob = reduce ? 0 : Math.sin(time * f.speed + f.phase) * f.amp;
-          f.obj.position.y = f.base.y + bob + (1 - k) * -0.8 + scrollS * f.depth * 2.4;
+          f.obj.position.y = f.base.y + bob + (1 - k) * -0.8 + scrollS * f.depth * 2.4 + lift * 0.3;
           if (f.spin && !reduce) f.obj.rotation.y += f.spin * 0.01;
           const coin = f.obj.getObjectByName("coin");
           if (coin && !reduce) coin.rotation.z = time * 0.6;
@@ -488,6 +532,8 @@ export default function HeroScene({ ready, triggerRef, onFail, brand }: Props) {
         io.disconnect();
         st?.kill();
         window.removeEventListener("pointermove", onPointer);
+        window.removeEventListener("click", onClick);
+        document.body.style.cursor = "";
         document.removeEventListener("visibilitychange", onVis);
         scene.traverse((o) => {
           const mesh = o as THREE.Mesh;

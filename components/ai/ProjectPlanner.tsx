@@ -7,6 +7,9 @@ import { analyzeProject, inr, type Estimate } from "@/lib/ai/estimator";
 import { applyEstimateToDraft } from "@/lib/ai/prefill";
 import { useSmoothScroll, useToast } from "@/components/layout/Providers";
 import { cn } from "@/lib/utils";
+import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
+import { detectFeatures, semanticReady } from "@/lib/ai/semantic";
+import { useSemanticStatus } from "@/components/ai/useSemantic";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const EXAMPLES = [
@@ -27,6 +30,29 @@ export function ProjectPlanner() {
   const toast = useToast();
   const { scrollTo } = useSmoothScroll();
   const timers = useRef<number[]>([]);
+  const [engaged, setEngaged] = useState(false);
+  const ai = useSemanticStatus(engaged); // the model starts loading once the visitor engages
+  const [live, setLive] = useState<string[]>([]);
+  const [aiIds, setAiIds] = useState<Set<string>>(new Set());
+
+  // Live understanding: as the visitor types, show which features the model picked up
+  useEffect(() => {
+    const desc = text.trim();
+    if (ai !== "ready" || desc.split(/\s+/).length < 4 || moderate(desc).flagged) {
+      setLive([]);
+      return;
+    }
+    let cancelled = false;
+    const t = window.setTimeout(async () => {
+      const ids = await detectFeatures(desc);
+      if (cancelled) return;
+      setLive(analyzeProject(desc, ids).features.filter((f) => f.id !== "forms").map((f) => f.label));
+    }, 650);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [text, ai]);
 
   // Typewriter placeholder cycling through examples
   useEffect(() => {
@@ -56,23 +82,31 @@ export function ProjectPlanner() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const run = () => {
+  const run = async () => {
     const desc = text.trim();
     if (desc.length < 12) {
       toast("Describe your project in a few more words", "error");
       return;
     }
+    if (moderate(desc).flagged) {
+      toast(FORM_MODERATION_MESSAGE, "error");
+      return;
+    }
+    setEngaged(true);
     timers.current.forEach(clearTimeout);
     setResult(null);
     setApplied(false);
     setStage(0);
     STAGES.forEach((_, i) => timers.current.push(window.setTimeout(() => setStage(i), i * 380)));
-    timers.current.push(
-      window.setTimeout(() => {
-        setResult(analyzeProject(desc));
-        setStage(-1);
-      }, STAGES.length * 380 + 150)
-    );
+    // Understand the description with the on-device model (waits briefly if it is still loading)
+    const minDelay = new Promise((r) => timers.current.push(window.setTimeout(r, STAGES.length * 380 + 150)));
+    const ids = (await semanticReady(2500)) ? await detectFeatures(desc).catch(() => []) : [];
+    await minDelay;
+    const est = analyzeProject(desc, ids);
+    const keywordOnly = new Set(analyzeProject(desc).features.map((f) => f.id));
+    setAiIds(new Set(est.features.map((f) => f.id).filter((id) => !keywordOnly.has(id))));
+    setResult(est);
+    setStage(-1);
   };
 
   const apply = () => {
@@ -98,6 +132,16 @@ export function ProjectPlanner() {
           Describe your idea. Get an instant scope &amp; estimate.
         </h2>
         <p className="mt-2 max-w-lg text-sm text-lav/65">Runs privately in your browser. Apply the result to pre-fill the form below.</p>
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lav/10 px-3 py-1 text-[0.7rem] text-lav/70" aria-live="polite">
+          <span className={cn("size-1.5 rounded-full", ai === "ready" ? "bg-gold-soft" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40")} aria-hidden />
+          {ai === "ready"
+            ? "On-device AI ready — understands plain language"
+            : ai === "loading"
+              ? "Loading on-device AI (one-time, ~25 MB)…"
+              : ai === "unavailable"
+                ? "Smart keyword engine (this browser can't run the AI model)"
+                : "On-device AI loads when you start typing"}
+        </p>
 
         <div className="mt-6 rounded-2xl bg-lav/10 p-1.5 ring-1 ring-lav/15 focus-within:ring-2 focus-within:ring-peri">
           <label htmlFor="planner-input" className="sr-only">
@@ -109,6 +153,7 @@ export function ProjectPlanner() {
             value={text}
             data-lenis-prevent
             onChange={(e) => setText(e.target.value)}
+            onFocus={() => setEngaged(true)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
             }}
@@ -133,6 +178,19 @@ export function ProjectPlanner() {
             </button>
           </div>
         </div>
+
+        <AnimatePresence>
+          {live.length > 0 && stage < 0 && !result && (
+            <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap items-center gap-1.5 text-xs" aria-live="polite">
+              <span className="text-lav/55">Understood so far:</span>
+              {live.map((f) => (
+                <span key={f} className="rounded-full bg-gold-soft/15 px-2.5 py-1 text-gold-soft ring-1 ring-gold-soft/25">
+                  {f}
+                </span>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div aria-live="polite">
           <AnimatePresence mode="wait">
@@ -172,14 +230,23 @@ export function ProjectPlanner() {
                   <div>
                     <p className="eyebrow text-[0.62rem] text-lav/50">Detected features</p>
                     <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {(result.features.length ? result.features.map((f) => f.label) : ["Core website essentials"]).map((f, i) => (
-                        <motion.li key={f} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + i * 0.05 }} className="rounded-full bg-peri/30 px-2.5 py-1 text-xs">
-                          {f}
+                      {(result.features.length ? result.features : [{ id: "core", label: "Core website essentials" }]).map((f, i) => (
+                        <motion.li
+                          key={f.id}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.2 + i * 0.05 }}
+                          title={aiIds.has(f.id) ? "Understood by the on-device AI from your wording" : undefined}
+                          className={cn("rounded-full px-2.5 py-1 text-xs", aiIds.has(f.id) ? "bg-gold-soft/20 text-gold-soft ring-1 ring-gold-soft/30" : "bg-peri/30")}
+                        >
+                          {aiIds.has(f.id) && <span aria-hidden>✦ </span>}
+                          {f.label}
                         </motion.li>
                       ))}
                     </ul>
                   </div>
                 </div>
+                {aiIds.size > 0 && <p className="mt-3 text-[0.7rem] text-gold-soft/80">✦ understood from your wording by the on-device AI</p>}
                 {result.notes.length > 0 && <p className="mt-4 text-xs leading-relaxed text-lav/55">{result.notes.join(" ")}</p>}
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button type="button" onClick={apply} className="inline-flex items-center gap-2 rounded-full bg-lav px-5 py-2.5 text-sm font-medium text-deep hover:bg-paper">
