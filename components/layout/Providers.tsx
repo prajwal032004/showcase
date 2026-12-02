@@ -65,12 +65,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
       anchors: { offset: -96 },
     });
     instance.on("scroll", ScrollTrigger.update);
+    // Keep pinned sections' start/end positions correct if the page grows after load
+    let lastH = document.documentElement.scrollHeight;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h;
+      clearTimeout(t);
+      t = setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    ro.observe(document.body);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     const raf = (time: number) => instance.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
     setLenis(instance);
     return () => {
       gsap.ticker.remove(raf);
+      ro.disconnect();
+      clearTimeout(t);
       instance.destroy();
       setLenis(null);
     };

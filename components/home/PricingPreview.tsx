@@ -23,7 +23,7 @@ export function PricingPreview() {
               <p className="mt-2 font-mono text-xs tracking-[0.2em] text-ink/40">{pricing.currency} · STARTING PRICE</p>
               <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink/70">{pricing.summary}</p>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/50">
-                Final pricing depends on scope. Larger sites, e-commerce, custom functionality and third-party costs are quoted separately.
+                Final pricing depends on scope. Larger sites, extra pages, integrations and third-party costs are quoted separately. We build static websites only.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <ButtonLink href="/contact" size="lg" icon>

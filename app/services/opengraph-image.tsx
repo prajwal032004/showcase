@@ -13,7 +13,7 @@ export default function Image() {
       "worth remembering."
     ],
     "accent": 2,
-    "subtitle": "Design, development, landing pages, e-commerce and revamps — with an itemised ₹15,000 starter package.",
+    "subtitle": "Static websites: design, development, landing pages and revamps — with an itemised ₹15,000 starter package.",
     "variant": "services"
   });
 }

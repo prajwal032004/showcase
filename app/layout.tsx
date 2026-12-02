@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site, absoluteUrl } from "@/lib/site";
@@ -64,16 +63,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/** Runs before paint: skip the intro loader on repeat visits / reduced motion. */
-const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('crafto-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='seen'}}catch(e){document.documentElement.dataset.intro='seen'}`;
+/**
+ * Runs before first paint (inline, first thing in <head>). The intro loader plays on every full
+ * page load; only visitors who prefer reduced motion skip it. `data-intro-skip` is permanent for
+ * that page view so the loader can never flash while React takes over.
+ */
+const introScript = `try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='seen';d.dataset.introSkip='1'}}catch(e){var h=document.documentElement;h.dataset.intro='seen';h.dataset.introSkip='1'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <Script id="intro-gate" strategy="beforeInteractive">
-          {introScript}
-        </Script>
+        <script id="intro-gate" dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
           <style>{`[data-loader]{display:none!important}body{overflow:visible!important}[data-part]{translate:none!important}main>div{opacity:1!important}`}</style>
         </noscript>

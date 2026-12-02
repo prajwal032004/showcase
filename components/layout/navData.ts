@@ -22,7 +22,7 @@ export const navMenus: NavMenu[] = [
         title: "On this page",
         links: [
           { label: "The studio", href: "/#statement", desc: "Why your website matters" },
-          { label: "What we do", href: "/#what-we-do", desc: "Four core services" },
+          { label: "What we do", href: "/#what-we-do", desc: "Six static-website services" },
           { label: "Selected work", href: "/#work", desc: "Live & concept projects" },
         ],
       },
@@ -39,7 +39,7 @@ export const navMenus: NavMenu[] = [
   {
     href: "/about",
     label: "About",
-    intro: "Small team. Big ideas. Meet the people and principles behind the studio.",
+    intro: "Two founders, one standard: craftsmanship. Meet the people and principles behind Crafto.",
     feature: "founders",
     columns: [
       {
@@ -52,7 +52,7 @@ export const navMenus: NavMenu[] = [
       {
         title: "How we think",
         links: [
-          { label: "Our philosophy", href: "/about#philosophy", desc: "What we believe" },
+          { label: "What we believe", href: "/about#principles", desc: "Six principles" },
           { label: "What makes us different", href: "/about#different", desc: "No middlemen" },
         ],
       },
@@ -61,7 +61,7 @@ export const navMenus: NavMenu[] = [
   {
     href: "/services",
     label: "Services",
-    intro: "Everything you need to launch a website worth remembering.",
+    intro: "Fast, secure static websites — everything you need to launch a site worth remembering.",
     feature: "pricing",
     columns: [
       {

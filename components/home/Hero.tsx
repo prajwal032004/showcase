@@ -5,12 +5,13 @@ import { useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect, useMediaQuery } from "@/lib/hooks";
+import { HeroDeck } from "@/components/home/HeroDeck";
 import { hero, site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { LogoMark } from "@/components/ui/Logo";
 import { useIntro, useSmoothScroll } from "@/components/layout/Providers";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
+const HeroSculpture = dynamic(() => import("@/components/three/HeroSculpture"), { ssr: false });
 
 export function Hero() {
   const { ready } = useIntro();
@@ -18,7 +19,7 @@ export function Hero() {
   const section = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
-  // The 3D world is desktop-only: on phones/tablets the hero is pure typography (and the Three.js chunk never loads).
+  // Desktop: liquid silk + the 3D sculpture. Phones & tablets: a swipeable deck (no WebGL downloaded).
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   // Text entrance once the intro finishes
@@ -62,21 +63,24 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,#FDF6E1_55%,#FEF9EC_100%)]"
     >
-      {/* 3D world */}
-      {isDesktop && (
-        <div className="absolute inset-0 -z-10 hidden lg:block">
-          {webglFailed ? <SceneFallback /> : <HeroScene ready={ready} triggerRef={section} onFail={() => setWebglFailed(true)} brand={site.wordmark} />}
-        </div>
+      {isDesktop ? (
+        <>
+          {/* Liquid silk (WebGL shader) — ripples follow the cursor */}
+          <div className="absolute inset-0 -z-10">
+            {webglFailed ? <SceneFallback /> : <HeroScene ready={ready} triggerRef={section} onFail={() => setWebglFailed(true)} />}
+          </div>
+          {/* The 3D sculpture and what clients get, orbiting on the right */}
+          {!webglFailed && (
+            <div className="pointer-events-none absolute inset-0 z-10">
+              <HeroSculpture ready={ready} triggerRef={section} />
+            </div>
+          )}
+        </>
+      ) : (
+        <MobileBackdrop />
       )}
-      {/* Phones & tablets: an oversized floating mark (the 3D world is desktop-only) */}
-      <div className="pointer-events-none absolute bottom-[11%] right-[6%] -z-10 w-[40%] max-w-[20rem] sm:bottom-[12%] sm:right-[7%] sm:w-[34%] lg:hidden" aria-hidden>
-        <div className="absolute -inset-[30%] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.32),rgba(253,246,225,0)_65%)] blur-xl" />
-        <div className="animate-float relative">
-          <LogoMark className="w-full" />
-        </div>
-      </div>
-      {/* Legibility veil */}
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(253,246,225,1)_0%,rgba(253,246,225,.9)_48%,rgba(253,246,225,0)_62%)] lg:bg-[linear-gradient(100deg,rgba(253,246,225,.96)_0%,rgba(253,246,225,.78)_38%,rgba(253,246,225,0)_64%)]" />
+      {/* Light legibility veil behind the headline */}
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(253,246,225,.72)_0%,rgba(253,246,225,.45)_45%,rgba(253,246,225,0)_70%)] lg:bg-[linear-gradient(100deg,rgba(253,246,225,.7)_0%,rgba(253,246,225,.35)_36%,rgba(253,246,225,0)_58%)]" />
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
@@ -123,6 +127,10 @@ export function Hero() {
               </ButtonLink>
             </div>
           </div>
+          {/* Phones & tablets: what we deliver, as a swipeable deck */}
+          <div data-hero-fade className="mt-12 lg:hidden">
+            <HeroDeck />
+          </div>
         </div>
 
         <div data-hero-fade className="mt-auto flex items-end justify-between pt-6 md:pr-20 lg:pr-24 lg:pt-14">
@@ -147,18 +155,22 @@ export function Hero() {
 }
 
 function SceneFallback() {
+  // Shown only if WebGL is unavailable: a still, satin-like ivory gradient
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute -right-10 bottom-0 flex items-end gap-3 opacity-90 md:right-10">
-        {[180, 260, 340, 420, 300].map((h, i) => (
-          <div
-            key={i}
-            className="w-24 rounded-md bg-gradient-to-b from-paper to-[#E9E2CB] shadow-[0_30px_60px_-30px_rgba(34,57,111,.5)] md:w-32"
-            style={{ height: h }}
-          />
-        ))}
-      </div>
-      <div className="animate-float absolute bottom-[360px] right-24 h-40 w-64 rounded-xl bg-gradient-to-br from-peri to-deep shadow-2xl md:right-64" />
+    <div
+      className="absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_40%,rgba(226,194,118,.28),transparent_70%),linear-gradient(115deg,#FDF6E1_0%,#F3E7C6_40%,#FDF6E1_60%,#EADDBA_100%)]"
+      aria-hidden
+    />
+  );
+}
+
+/** Phones & tablets backdrop: slow-drifting ivory, gold and royal light — pure CSS, no WebGL. */
+function MobileBackdrop() {
+  return (
+    <div className="absolute inset-0 -z-10 overflow-hidden bg-[linear-gradient(170deg,#FEF9EC_0%,#FDF6E1_45%,#F3E7C6_100%)] lg:hidden" aria-hidden>
+      <div className="animate-drift absolute -right-24 top-[38%] size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.4),transparent_68%)] will-change-transform" />
+      <div className="animate-drift-slow absolute -left-32 bottom-[-6rem] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(34,57,111,.14),transparent_68%)] will-change-transform" />
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgba(13,28,66,.025)_0_1px,transparent_1px_14px)]" />
     </div>
   );
 }

@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/hooks";
 import { site } from "@/lib/site";
 import { SectionLabel } from "@/components/ui/Section";
-import statementImage from "@/public/images/craftsmanship-4k.webp";
+import { Dial } from "@/components/home/Dial";
 
 const LINES = [
   { text: "The", accent: false },
@@ -17,135 +16,126 @@ const LINES = [
 const PILLARS = [
   ["Hand-crafted design", "Every layout drawn for your brand, never a reskinned template."],
   ["Hand-built code", "Fast, accessible and responsive on every screen."],
-  ["Delivered as promised", "Clear scope, honest timelines, no surprises."],
+  ["Delivered on time", "Clear scope, honest timelines, no surprises."],
 ];
 
 /**
- * The brand promise as a full-bleed statement over a 4K render of the Crafto
- * mark. The image eases out of a slight zoom as the section scrolls past; on
- * desktop it also drifts against the cursor under a soft gold "torch" light.
+ * The brand promise, told through a hand-built watch dial (CSS + SVG, no images):
+ * precision, patience and finish — and it follows your cursor.
  */
 export function BrandPromise() {
   const root = useRef<HTMLElement>(null);
+
+  // A soft light follows the cursor across the stone
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--sx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--sy", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+  };
 
   useIsoLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          "[data-promise-img]",
-          { scale: 1.14, yPercent: -4 },
-          { scale: 1, yPercent: 4, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
-        );
         const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 62%", once: true } });
-        tl.from("[data-promise-line]", { yPercent: 115, rotate: 2, duration: 1.4, ease: "expo.out", stagger: 0.1 }).from(
-          "[data-promise-fade]",
-          { y: 28, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 },
-          "-=1.0"
-        );
-      });
-      // Desktop only: the scene drifts against the cursor and a gold light follows it
-      mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
-        const el = root.current;
-        if (!el) return;
-        const xTo = gsap.quickTo("[data-promise-tilt]", "x", { duration: 1.4, ease: "power3" });
-        const yTo = gsap.quickTo("[data-promise-tilt]", "y", { duration: 1.4, ease: "power3" });
-        const onMove = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width;
-          const ny = (e.clientY - r.top) / r.height;
-          xTo((0.5 - nx) * 36);
-          yTo((0.5 - ny) * 22);
-          el.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
-          el.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
-        };
-        const onLeave = () => {
-          xTo(0);
-          yTo(0);
-        };
-        el.addEventListener("pointermove", onMove);
-        el.addEventListener("pointerleave", onLeave);
-        return () => {
-          el.removeEventListener("pointermove", onMove);
-          el.removeEventListener("pointerleave", onLeave);
-        };
+        tl.from("[data-promise-dial]", { scale: 0.86, rotate: -18, opacity: 0, duration: 1.8, ease: "expo.out" })
+          .from("[data-promise-line]", { yPercent: 115, rotate: 2, duration: 1.4, ease: "expo.out", stagger: 0.1 }, 0.15)
+          .from("[data-promise-fade]", { y: 28, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.5);
       });
     }, root);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      ref={root}
-      id="promise"
-      aria-labelledby="promise-title"
-      className="grain panel relative isolate my-3 flex min-h-[100svh] flex-col bg-night text-lav lg:min-h-[min(100svh,62vw)]"
-    >
-      {/* 4K render — full-bleed on desktop; on phones/tablets it fills the top of the panel, framed on the sculpture */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-[58svh] overflow-hidden md:h-[64svh] lg:inset-0 lg:h-auto" aria-hidden>
-        {/* Slightly oversized so cursor drift never reveals an edge */}
-        <div data-promise-tilt className="absolute -inset-[2.5%] will-change-transform">
-          <div data-promise-img className="absolute inset-0 will-change-transform">
-            <Image
-              src={statementImage}
-              alt=""
-              fill
-              sizes="100vw"
-              quality={90}
-              placeholder="blur"
-              className="object-cover object-[76%_50%] md:object-[70%_50%] lg:object-center"
-            />
+    <section ref={root} onPointerMove={onMove} id="promise" aria-labelledby="promise-title" className="panel relative isolate my-3 overflow-hidden bg-[#141416] text-lav lg:h-[calc(100svh-1.5rem)] lg:min-h-[40rem]">
+      <Slate />
+
+      <div className="container-x grid min-h-[100svh] items-center gap-12 py-20 sm:py-24 lg:h-full lg:min-h-0 lg:grid-cols-12 lg:gap-8 lg:py-12">
+        {/* The dial */}
+        <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-6">
+          <div data-promise-dial className="w-[min(84vw,30rem)] sm:w-[min(70vw,34rem)] lg:w-[min(40vw,72svh,46rem)]">
+            <Dial />
           </div>
-        </div>
-        {/* Slow light sweep across the scene */}
-        <div className="animate-sweep absolute inset-y-0 -left-1/2 w-1/2 bg-[linear-gradient(100deg,transparent_20%,rgba(253,246,225,.07)_50%,transparent_80%)] mix-blend-screen" />
-        {/* Gold torch light that follows the cursor (desktop) */}
-        <div className="absolute inset-0 hidden bg-[radial-gradient(38rem_circle_at_var(--mx,72%)_var(--my,45%),rgba(226,194,118,.13),transparent_62%)] mix-blend-screen lg:block" />
-        {/* Legibility veils: bottom-up on phones/tablets, left-to-right on desktop */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(1,7,54,.25)_0%,rgba(1,7,54,0)_30%,rgba(1,7,54,.15)_60%,#010736_100%)] lg:bg-[linear-gradient(90deg,#010736_0%,rgba(1,7,54,.9)_24%,rgba(1,7,54,.4)_44%,rgba(1,7,54,0)_58%)]" />
-        <div className="absolute inset-x-0 bottom-0 hidden h-1/4 bg-gradient-to-t from-night/80 to-transparent lg:block" />
-        {/* Keep the promise points legible over the bright plinth */}
-        <div className="absolute inset-0 hidden bg-[radial-gradient(62%_58%_at_0%_100%,rgba(1,7,54,.94)_0%,rgba(1,7,54,.6)_55%,transparent_100%)] lg:block" />
-      </div>
-
-      <div className="container-x flex flex-1 flex-col justify-end pb-12 pt-[40svh] sm:pb-16 md:pt-[46svh] lg:justify-center lg:py-28">
-        <div data-promise-fade>
-          <SectionLabel light>Our promise</SectionLabel>
+          <p data-promise-fade className="eyebrow mt-8 text-center text-lav/45 lg:mt-6">
+            <span className="hidden lg:inline">Live local time · move your cursor to catch the light</span>
+            <span className="lg:hidden">Live local time · touch to catch the light</span>
+          </p>
         </div>
 
-        <h2
-          id="promise-title"
-          aria-label={site.tagline}
-          className="mt-6 font-display text-[clamp(2.6rem,12.4vw,6.5rem)] font-light leading-[0.92] tracking-[-0.045em] sm:mt-8 md:text-[clamp(5rem,11vw,8.5rem)] lg:text-[clamp(5rem,7.4vw,12rem)]"
-        >
-          {LINES.map((l) => (
-            <span key={l.text} className="mask-line" aria-hidden>
-              <span
-                data-promise-line
-                className={`block origin-bottom-left ${l.accent ? "animate-shimmer bg-[linear-gradient(100deg,var(--color-lav)_10%,var(--color-gold-soft)_35%,var(--color-lav)_55%,var(--color-gold-soft)_80%,var(--color-lav)_100%)] bg-[length:200%_100%] bg-clip-text pr-[0.08em] font-extralight italic text-transparent" : ""}`}
-              >
-                {l.text}
+        {/* The promise */}
+        <div className="order-2 lg:order-1 lg:col-span-6">
+          <div data-promise-fade>
+            <SectionLabel light>Our promise</SectionLabel>
+          </div>
+          <h2
+            id="promise-title"
+            aria-label={site.tagline}
+            className="mt-6 font-display text-[clamp(2.6rem,12.4vw,6.5rem)] font-light leading-[0.92] tracking-[-0.045em] sm:mt-8 md:text-[clamp(5rem,11vw,8.5rem)] lg:text-[min(6.4vw,13svh)]"
+          >
+            {LINES.map((l) => (
+              <span key={l.text} className="mask-line" aria-hidden>
+                <span
+                  data-promise-line
+                  className={`block origin-bottom-left ${l.accent ? "animate-shimmer bg-[linear-gradient(100deg,var(--color-lav)_10%,var(--color-gold-soft)_35%,var(--color-lav)_55%,var(--color-gold-soft)_80%,var(--color-lav)_100%)] bg-[length:200%_100%] bg-clip-text pr-[0.08em] font-extralight italic text-transparent" : ""}`}
+                >
+                  {l.text}
+                </span>
               </span>
-            </span>
-          ))}
-        </h2>
-
-        <p data-promise-fade className="mt-6 max-w-md text-base leading-relaxed text-lav/75 sm:mt-8 sm:text-lg lg:max-w-lg">
-          Every pixel considered. Every line of code built by hand. Every launch delivered the way we said it would be — that&apos;s the {site.domain} standard.
-        </p>
-
-        <ul data-promise-fade className="mt-10 grid gap-5 border-t border-lav/15 pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-6 lg:max-w-[50rem]">
-          {PILLARS.map(([t, d], i) => (
-            <li key={t} className="flex gap-4 sm:block">
-              <span className="eyebrow shrink-0 pt-1 tabular-nums text-gold-soft sm:block sm:pt-0">0{i + 1}</span>
-              <div className="sm:mt-3">
-                <h3 className="text-base font-medium tracking-[-0.01em] text-lav sm:text-lg">{t}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-lav/60 sm:text-[0.95rem]">{d}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </h2>
+          <p data-promise-fade className="mt-6 max-w-md text-base leading-relaxed text-lav/75 sm:mt-8 sm:text-lg lg:max-w-lg">
+            Precision you can feel. Every pixel considered, every line of code built by hand, every launch delivered when we said it would be — that&apos;s the {site.domain} standard.
+          </p>
+          <ul data-promise-fade className="mt-10 grid gap-5 border-t border-lav/15 pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-6">
+            {PILLARS.map(([t, d], i) => (
+              <li key={t} className="flex gap-4 sm:block">
+                <span className="eyebrow shrink-0 pt-1 tabular-nums text-gold-soft sm:block sm:pt-0">0{i + 1}</span>
+                <div className="sm:mt-3">
+                  <h3 className="text-base font-medium tracking-[-0.01em] text-lav sm:text-lg">{t}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-lav/60 sm:text-[0.95rem]">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
+
+/**
+ * Black slate, generated in-house: fractal noise lit like real rock (ridges and cracks catch
+ * the light), fine mineral flecks, a warm gold halo behind the dial, and a soft light that
+ * follows the cursor. Pure SVG + CSS — no photographs.
+ */
+function Slate() {
+  return (
+    <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+      <svg className="absolute inset-0 size-full will-change-transform" preserveAspectRatio="none">
+        <defs>
+          <filter id="slateRock" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            {/* broad cleft planes + fine grain */}
+            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.011" numOctaves="7" seed="11" result="rock" />
+            <feDiffuseLighting in="rock" surfaceScale="7" diffuseConstant="1.15" lightingColor="#9a9ba2" result="lit">
+              <feDistantLight azimuth="235" elevation="42" />
+            </feDiffuseLighting>
+            <feColorMatrix in="lit" type="matrix" values="0.36 0 0 0 0.015  0 0.36 0 0 0.015  0 0 0.38 0 0.02  0 0 0 1 0" />
+          </filter>
+          <filter id="slateFlecks" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="4" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.86  0 0 0 16 -13.4" />
+          </filter>
+        </defs>
+        <rect width="100%" height="100%" filter="url(#slateRock)" />
+        <rect width="100%" height="100%" filter="url(#slateFlecks)" opacity="0.55" />
+      </svg>
+      {/* Warm gold halo behind the dial (top on phones, right on desktop) */}
+      <div className="absolute left-1/2 top-[22%] size-[46rem] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.32)_0%,rgba(201,162,78,.12)_30%,transparent_62%)] lg:left-auto lg:right-[-8%] lg:top-1/2 lg:translate-x-0 lg:size-[62rem]" />
+      {/* Light that follows the cursor */}
+      <div className="absolute inset-0 bg-[radial-gradient(34rem_circle_at_var(--sx,70%)_var(--sy,40%),rgba(255,236,190,.09),transparent_60%)] mix-blend-screen" />
+      {/* Deepen the edges so the type stays crisp */}
+      <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_8%_100%,rgba(8,8,10,.55),transparent_55%),linear-gradient(180deg,rgba(8,8,10,.25),transparent_25%,transparent_80%,rgba(8,8,10,.4))]" />
+    </div>
+  );
+}
+

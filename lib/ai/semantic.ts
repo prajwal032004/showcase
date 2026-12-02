@@ -128,7 +128,7 @@ export const FEATURE_PROTOTYPES: Record<string, { examples: string[]; threshold:
   blog: { threshold: 0.5, examples: ["a blog where we publish articles", "we want to update the content ourselves", "post news and updates on the site"] },
   i18n: { threshold: 0.44, examples: ["the website should be available in multiple languages", "translate the site into Hindi and English", "a regional language version of the site"] },
   gallery: { threshold: 0.5, examples: ["show a gallery of our photos", "display our past work and projects", "a portfolio of images and videos"] },
-  accounts: { threshold: 0.56, examples: ["users can sign up and log in to their account", "a members area with a personal dashboard", "customers have profiles and saved data"] },
+  accounts: { threshold: 0.66, examples: ["users can sign up and log in to their account", "a members area with a personal dashboard", "customers have profiles and saved data"] },
   motion: { threshold: 0.5, examples: ["premium animations and interactive 3D effects", "a very modern site with smooth motion"] },
   maps: { threshold: 0.52, examples: ["show our location on a map", "list our branches with directions"] },
   integrations: { threshold: 0.5, examples: ["connect the website to WhatsApp", "integrate with our CRM or newsletter", "send form entries to Google Sheets"] },

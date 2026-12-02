@@ -76,6 +76,7 @@ export const services: Service[] = [
     intro:
       "Your website is often the first place people check before trusting you. We build sites that present your business clearly and professionally.",
     visual: "business",
+    featured: true,
     points: [
       { title: "Company websites", text: "Clear positioning, team, services and contact for established businesses." },
       { title: "Service websites", text: "Service pages that explain what you do, who it is for and how to start." },
@@ -85,26 +86,8 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "e-commerce",
-    index: "05",
-    title: "E-commerce Websites",
-    short: "Storefronts that make products desirable and buying feel simple on every device.",
-    intro:
-      "We design shopping experiences that showcase products well and make checkout feel straightforward — on a platform suited to your needs.",
-    visual: "commerce",
-    featured: true,
-    points: [
-      { title: "Storefront design", text: "Home, collection and category pages that invite browsing." },
-      { title: "Product pages", text: "Imagery, details, variants and trust cues arranged to help people decide." },
-      { title: "Shopping experience", text: "Cart and checkout flows planned to minimise drop-off." },
-      { title: "Responsive commerce", text: "Mobile-first shopping, because that is where most people buy." },
-      { title: "Integration options", text: "Payment gateways, inventory, shipping or platforms like Shopify can be discussed." },
-    ],
-    note: "Payment gateways, e-commerce platform subscriptions, transaction fees, advanced integrations and advanced integrations are paid or scoped separately. We do not build custom backends — stores run on established platforms such as Shopify.",
-  },
-  {
     slug: "website-revamp",
-    index: "06",
+    index: "05",
     title: "Website Revamp",
     short: "Give an outdated website a sharper look, clearer structure and better performance.",
     intro:
@@ -122,7 +105,7 @@ export const services: Service[] = [
   },
   {
     slug: "consultation",
-    index: "07",
+    index: "06",
     title: "Consultation",
     short: "Expert advice on your website, domain and digital presence — offline or online.",
     intro:
@@ -135,7 +118,7 @@ export const services: Service[] = [
       { title: "Website audit", text: "An honest review of your current site's design, speed, SEO and mobile experience." },
       { title: "Project planning", text: "Pages, features, timeline and budget mapped into a clear written plan." },
       { title: "Domain & email guidance", text: "Choosing the right name, buying it safely and setting up business email." },
-      { title: "Platform advice", text: "Which tools fit your needs — from simple sites to Shopify stores or booking services." },
+      { title: "Tools & integrations", text: "Which third-party tools (bookings, forms, WhatsApp) work best alongside your static site." },
     ],
     note: "Consultation fees, if any, are confirmed before the session and adjusted against your project if you go ahead with us.",
   },
@@ -227,7 +210,7 @@ export const faqs = [
   },
   {
     q: "What is the starting price?",
-    a: "₹15,000 INR. This covers a defined starting package (see 'What's included' above). Larger sites, e-commerce, custom functionality and third-party costs are quoted separately.",
+    a: "₹15,000 INR. This covers a defined starting package (see 'What's included' above). Larger sites, extra pages, integrations and third-party costs are quoted separately.",
   },
   {
     q: "How long does a website take?",

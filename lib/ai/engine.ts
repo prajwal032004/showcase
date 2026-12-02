@@ -193,7 +193,7 @@ const INTENTS: Intent[] = [
             chips: ["What's included?", "How long will it take?"],
           }
         : {
-            text: `Our websites start at **${pricing.startingPriceLabel} ${pricing.currency}**. That covers a professionally designed site of up to ~5 core pages, responsive layouts, basic SEO, a contact form and deployment help.\n\nFinal pricing depends on scope — e-commerce, bookings or multiple languages are quoted separately, and we don't provide backend services. Want me to estimate yours?\n\nHere's how ${pricing.startingPriceLabel} breaks down:\n${pricing.breakdown.map((b) => `• ${b.label}: ₹${b.amount.toLocaleString("en-IN")}`).join("\n")}`,
+            text: `Our websites start at **${pricing.startingPriceLabel} ${pricing.currency}**. That covers a professionally designed site of up to ~5 core pages, responsive layouts, basic SEO, a contact form and deployment help.\n\nFinal pricing depends on scope — extra pages, bookings or multiple languages are quoted separately. We build static websites only (no online stores), and we don't provide backend services. Want me to estimate yours?\n\nHere's how ${pricing.startingPriceLabel} breaks down:\n${pricing.breakdown.map((b) => `• ${b.label}: ₹${b.amount.toLocaleString("en-IN")}`).join("\n")}`,
             actions: [{ kind: "navigate", label: "See pricing details", href: "/services#pricing" }],
             chips: ["Estimate my project", "What's included?", "What's not included?"],
           },
@@ -223,7 +223,7 @@ const INTENTS: Intent[] = [
     reply: (ctx) => ({
       text: ctx.lastEstimate
         ? `For the project you described, a typical timeline is **${ctx.lastEstimate.weeks[0]}–${ctx.lastEstimate.weeks[1]} weeks**, depending on how quickly content and feedback come in.`
-        : `A focused starter website usually takes **2–4 weeks**. Landing pages can be quicker (around 1–2 weeks); e-commerce or custom features take longer. The biggest factor is usually how quickly content and feedback arrive.`,
+        : `A focused starter website usually takes **2–4 weeks**. Landing pages can be quicker (around 1–2 weeks); larger sites or extra integrations take a little longer. The biggest factor is usually how quickly content and feedback arrive.`,
       chips: ctx.lastEstimate ? ["Send this to the team", "Pricing"] : ["Estimate my project", "What's your process?"],
     }),
   },
@@ -234,13 +234,22 @@ const INTENTS: Intent[] = [
     reply: () => ({
       text: `We offer:\n${services.map((s) => `• **${s.title}** — ${s.short}`).join("\n")}`,
       actions: [{ kind: "navigate", label: "Explore services", href: "/services" }],
-      chips: ["E-commerce", "Landing pages", "Website revamp", "Pricing"],
+      chips: ["Business websites", "Landing pages", "Website revamp", "Pricing"],
     }),
   },
   { id: "svc-design", keys: { design: 3, ui: 2, ux: 2, figma: 2, layout: 1 }, examples: ["website design", "do you do ui ux design"], reply: () => svcReply("website-design") },
   { id: "svc-dev", keys: { development: 3, develop: 3, code: 2, coding: 2, developer: 2 }, examples: ["website development", "do you code websites"], reply: () => svcReply("website-development") },
   { id: "svc-landing", keys: { landing: 5 }, examples: ["landing page", "do you make landing pages"], reply: () => svcReply("landing-pages") },
-  { id: "svc-ecom", keys: { ecommerce: 5, online: 1 }, examples: ["ecommerce website", "online store", "can you build a shop"], reply: () => svcReply("e-commerce") },
+  {
+    id: "svc-ecom",
+    keys: { ecommerce: 5, online: 1 },
+    examples: ["ecommerce website", "online store", "can you build a shop"],
+    reply: () => ({
+      text: "We build **static websites only** — fast, secure and low-maintenance — so we don't build online stores, carts or payment checkouts.\n\nWhat we can do for products:\n• A beautiful product **showcase or catalogue site** with enquiry or WhatsApp buttons\n• Link out to your existing store or marketplace listing\n• A launch landing page that drives orders to your sales channel",
+      actions: [{ kind: "navigate", label: "Business websites", href: "/services#business-websites" }],
+      chips: ["Product catalogue for my brand", "What's included?", "Estimate my project"],
+    }),
+  },
   { id: "svc-revamp", keys: { revamp: 5, existing: 2, old: 2 }, examples: ["redesign my website", "revamp old site"], reply: () => svcReply("website-revamp") },
   { id: "svc-business", keys: { business: 3, company: 2, corporate: 2, small: 1 }, examples: ["business website", "company website"], reply: () => svcReply("business-websites") },
   {
@@ -300,7 +309,7 @@ const INTENTS: Intent[] = [
   { id: "revisions", keys: { revisions: 5 }, examples: ["how many revisions", "can i request changes"], reply: () => ({ text: "Revisions are included within the agreed scope — the number of rounds is stated in your proposal. We collect consolidated, structured feedback at each milestone so changes are efficient. We don't promise unlimited revisions, but we do promise to listen.", chips: ["What's your process?"] }) },
   { id: "payment", keys: { payment: 5 }, examples: ["how do payments work", "do you take advance", "payment terms"], reply: () => ({ text: "Typically an advance confirms the project slot, with the balance due at agreed milestones or before launch. Exact terms are written into your proposal before work starts.", actions: [{ kind: "navigate", label: "Read terms", href: "/terms-and-conditions" }], chips: ["Pricing"] }) },
   { id: "international", keys: { international: 5, india: 1 }, examples: ["do you work with clients outside india", "can you work with international clients"], reply: () => ({ text: faqs.find((f) => f.q.includes("outside India"))!.a, chips: ["Contact the team", "Pricing"] }) },
-  { id: "stack", keys: { stack: 5 }, examples: ["what technology do you use", "do you use wordpress", "react or wordpress"], reply: () => ({ text: "We usually build with modern, well-supported tools — Next.js, React, TypeScript and Tailwind CSS — with motion via GSAP/Framer Motion and 3D via Three.js where it adds value. For stores we can work with platforms like Shopify. We recommend whatever best fits your goals and budget.", chips: ["Estimate my project", "Show me your work"] }) },
+  { id: "stack", keys: { stack: 5 }, examples: ["what technology do you use", "do you use wordpress", "react or wordpress"], reply: () => ({ text: "We usually build with modern, well-supported tools — Next.js, React, TypeScript and Tailwind CSS — with motion via GSAP/Framer Motion and 3D via Three.js where it adds value. Every site we deliver is a static website — fast, secure and cheap to host. We recommend whatever best fits your goals and budget.", chips: ["Estimate my project", "Show me your work"] }) },
   {
     id: "contact",
     keys: { contact: 5, start: 2, project: 1, hire: 3 },
@@ -326,7 +335,7 @@ const INTENTS: Intent[] = [
     examples: ["estimate my project", "can you estimate my website", "i have a project idea", "calculate cost of my website"],
     reply: () => ({
       text: "Happy to! Describe your project in a sentence or two — what the business does, what the site should do and any features you need (e.g. *“A website for my bakery with an online menu, WhatsApp orders and a gallery”*).",
-      chips: ["Online store for my clothing brand", "Landing page for a SaaS launch", "Redesign my clinic website with bookings"],
+      chips: ["Product catalogue for my clothing brand", "Landing page for a SaaS launch", "Redesign my clinic website with bookings"],
     }),
   },
   { id: "thanks", keys: { thanks: 5 }, examples: ["thank you", "thanks a lot", "great"], reply: () => ({ text: "You're welcome! Anything else I can help with?", chips: ["Estimate my project", "Contact the team"] }) },
@@ -460,8 +469,8 @@ export function respond(input: string, ctx: Context, hint?: Hint): { reply: BotR
         next.awaiting = "description";
         return {
           reply: {
-            text: "Sounds exciting! To give you a useful estimate, tell me a bit more — what does the business do, and which features matter most (e.g. online store, bookings, blog, multiple languages, WhatsApp)?",
-            chips: ["A café website with menu and reservations", "Portfolio for a photographer", "Online store with payments"],
+            text: "Sounds exciting! To give you a useful estimate, tell me a bit more — what does the business do, and which features matter most (e.g. product showcase, bookings, blog, multiple languages, WhatsApp)?",
+            chips: ["A café website with menu and reservations", "Portfolio for a photographer", "Business site with WhatsApp enquiries"],
           },
           ctx: next,
         };

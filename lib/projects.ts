@@ -10,7 +10,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export const categories = ["All", "Business", "SaaS", "E-commerce", "Portfolio", "Landing Pages", "Creative"] as const;
+export const categories = ["All", "Business", "SaaS", "Fashion", "Portfolio", "Landing Pages", "Creative"] as const;
 export type Category = (typeof categories)[number];
 
 export type MockLayout = "fashion" | "saas" | "coffee" | "estate" | "portfolio" | "startup";
@@ -79,21 +79,21 @@ export const projects: Project[] = [
   {
     slug: "maison-aurelle",
     title: "Maison Aurelle",
-    category: "E-commerce",
+    category: "Fashion",
     industry: "Luxury Fashion",
-    type: "E-commerce storefront",
+    type: "Fashion lookbook website",
     year: "2026",
     concept: true,
-    summary: "An editorial storefront concept for a quiet-luxury fashion label.",
+    summary: "An editorial lookbook concept for a quiet-luxury fashion label.",
     description:
-      "A concept storefront where products are presented like a printed lookbook. Generous whitespace, slow reveals and an unhurried checkout journey reflect the label's quiet-luxury positioning.",
+      "A static lookbook site where collections are presented like a printed lookbook. Generous whitespace, slow reveals and an unhurried enquire-on-WhatsApp journey reflect the label's quiet-luxury positioning.",
     designNotes: [
       "Editorial serif headlines paired with a restrained grotesk",
       "Product imagery framed like magazine spreads",
       "A muted ivory and ink palette with one warm accent",
     ],
-    features: ["Lookbook-style collections", "Quick-view product drawer", "Size guide modal", "Mobile-first checkout flow"],
-    technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "Shopify (concept)"],
+    features: ["Lookbook-style collections", "Quick-view product drawer", "Size guide modal", "Enquire-on-WhatsApp flow"],
+    technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "Static export"],
     theme: { layout: "fashion", bg: "#F3EEE7", ink: "#1E1B18", accent: "#B4835B", soft: "#E2D7CA", headline: "Quiet Luxury", brand: "AURELLE" },
     featured: true,
   },

@@ -17,7 +17,7 @@ export const site = {
   promise: "What We Promise, We Deliver.",
   craft: "Your Vision. Our Craft.",
   description:
-    "Crafto is an independent web design & development studio crafting custom, high-performance websites that help brands stand out, build trust and turn visitors into customers.",
+    "Crafto is an independent web design & development studio crafting custom, high-performance static websites — fast, secure and low-maintenance — that help brands stand out, build trust and turn visitors into customers.",
   /** Resolved in next.config.ts (NEXT_PUBLIC_SITE_URL → Vercel domain → localhost) */
   url: (process.env.SITE_URL_RESOLVED || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** Set NEXT_PUBLIC_STUDIO_EMAIL — the contact form opens Gmail addressed to this inbox */
@@ -77,13 +77,14 @@ export const pricing = {
     "Hosting plans and server costs",
     "Paid themes, plugins, fonts or stock assets",
     "Paid third-party integrations and platform fees",
+    "Online stores, carts and payment checkouts (we build static websites)",
     "Backend development of any kind (servers, databases, logins, dashboards, APIs)",
     "Additional pages or features beyond the agreed scope",
   ],
   fineprint:
-    "Exact deliverables, page count, integrations and scope are confirmed in writing before work begins. Hosting, domain and paid third-party services are paid directly by you. We are a design & frontend studio — we do not provide backend services.",
+    "Exact deliverables, page count, integrations and scope are confirmed in writing before work begins. Hosting, domain and paid third-party services are paid directly by you. We build static websites — we do not build online stores or backend services.",
   noBackend:
-    "We focus on design and frontend development. We do not build or maintain backends — no custom servers, databases, user logins, admin dashboards or APIs. Where a site needs this kind of functionality, we can recommend trusted third-party tools (for example Shopify for stores or a booking service for appointments) and integrate them on the frontend.",
+    "We build static websites — fast, secure, affordable to host and easy to maintain. We don't build online stores, carts or payment checkouts, user logins, databases, admin dashboards or custom backends. Where a site needs something like bookings, forms or chat, we connect trusted third-party tools to your static site.",
   /** Dummy breakdown — edit amounts freely; they should add up to startingPrice. */
   breakdown: [
     {
@@ -165,7 +166,7 @@ export const hero = {
     { text: "crafted", accent: true },
     { text: "to stand out.", accent: false },
   ],
-  sub: "Crafto designs and builds thoughtful, high-performance websites that help businesses stand out, build trust and turn visitors into customers.",
+  sub: "Crafto designs and builds fast, secure static websites that help businesses stand out, build trust and turn visitors into customers.",
 } as const;
 
 export function absoluteUrl(path = "/") {

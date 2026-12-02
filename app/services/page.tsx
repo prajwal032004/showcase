@@ -18,7 +18,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 export const metadata: Metadata = pageMetadata({
   title: "Web Design Services & Pricing — From ₹15,000",
   description:
-    "Website design, development, landing pages, e-commerce and revamps. See the itemised ₹15,000 starter package, our 7-step process and FAQs.",
+    "Fast, secure static websites: design, development, landing pages, business sites and revamps. See the itemised ₹15,000 starter package, our process and FAQs.",
   path: "/services",
 });
 
@@ -70,7 +70,7 @@ export default function ServicesPage() {
       <section aria-labelledby="svc-list-title" className="bg-paper py-24 sm:py-32">
         <div className="container-x">
           <SectionLabel index="01">What we do</SectionLabel>
-          <SplitReveal id="svc-list-title" as="h2" text="Seven ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
+          <SplitReveal id="svc-list-title" as="h2" text="Six ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
 
           <div className="mt-20 space-y-24 sm:space-y-32">
             {services.map((s, i) => (
@@ -175,7 +175,7 @@ export default function ServicesPage() {
                 <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-lav/70">
                   <li>{pricing.fineprint}</li>
                   <li>Revisions are included within the agreed scope. Additional rounds or new features are quoted transparently.</li>
-                  <li>Larger websites, e-commerce and custom functionality are quoted based on your requirements.</li>
+                  <li>Larger websites, extra pages and integrations are quoted based on your requirements. We build static websites — no online stores or backends.</li>
                 </ul>
               </div>
             </div>

@@ -13,13 +13,13 @@ import { budgets, timelines } from "@/lib/inquiry";
 type Feature = { id: string; label: string; re: RegExp; cost: number; days: number; weight: number; note?: string };
 
 const FEATURES: Feature[] = [
-  { id: "shop", label: "Online store & product catalogue", re: /\b(e-?commerce|shop|store|sell(ing)?|products?|cart|checkout|shopify|woocommerce|inventory|catalog(ue)?)\b/, cost: 25000, days: 10, weight: 30 },
-  { id: "payments", label: "Online payments", re: /\b(payments?|razorpay|stripe|upi|paypal|pay online|gateway)\b/, cost: 8000, days: 3, weight: 12, note: "Gateway fees are charged by the provider." },
+  { id: "shop", label: "Product showcase / catalogue (static, with enquiry buttons)", re: /\b(e-?commerce|shop|store|sell(ing)?|products?|cart|checkout|shopify|woocommerce|inventory|catalog(ue)?)\b/, cost: 6000, days: 3, weight: 10, note: "We build static websites — no carts or online payments. Products are showcased with enquiry, WhatsApp or link-out buttons." },
+  { id: "payments", label: "Link to your payment page", re: /\b(payments?|razorpay|stripe|upi|paypal|pay online|gateway)\b/, cost: 0, days: 0, weight: 2, note: "Online payments need a store or backend, which we don't build — we can link to a payment page from your provider." },
   { id: "booking", label: "Bookings / appointments", re: /\b(book(ing)?s?|appointments?|reservations?|schedul(e|ing)|calendar|slots?)\b/, cost: 8000, days: 4, weight: 14 },
   { id: "blog", label: "Blog / editable content (CMS)", re: /\b(blog|articles?|news|cms|posts?|update (the )?(content|site) (myself|ourselves)|edit (it )?myself)\b/, cost: 6000, days: 3, weight: 10 },
   { id: "i18n", label: "Multiple languages", re: /\b(multi-?lingual|languages?|hindi|kannada|marathi|tamil|telugu|arabic|french|translations?)\b/, cost: 7000, days: 3, weight: 12 },
   { id: "gallery", label: "Gallery / portfolio showcase", re: /\b(gallery|photos?|images?|portfolio|lookbook|videos?)\b/, cost: 3000, days: 1, weight: 5 },
-  { id: "accounts", label: "User accounts / dashboard", re: /\b(log ?in|sign ?up|accounts?|members?(hip)?|dashboard|portal|user profiles?|admin panel)\b/, cost: 30000, days: 12, weight: 35, note: "Logins and dashboards need a backend, which we do not provide — we can suggest third-party tools or a frontend-only alternative." },
+  { id: "accounts", label: "Member logins (via a third-party tool)", re: /\b(log ?in|sign ?up|user accounts?|member (login|area|portal)|members? area|dashboard|user profiles?|admin panel)\b/, cost: 2000, days: 1, weight: 6, note: "We build static websites, so we don't build logins, dashboards or databases ourselves — we connect a trusted third-party tool (e.g. a booking or membership service) to your site." },
   { id: "motion", label: "Premium animations / 3D", re: /\b(animations?|animated|3d|three\.?js|interactive|parallax|motion)\b/, cost: 6000, days: 3, weight: 10 },
   { id: "maps", label: "Maps & locations", re: /\b(maps?|locations?|branches|directions|store locator)\b/, cost: 1500, days: 1, weight: 3 },
   { id: "integrations", label: "Third-party integrations", re: /\b(crm|api|whatsapp|newsletter|mailchimp|hubspot|zoho|integrat(e|ion)s?|google sheets?)\b/, cost: 5000, days: 2, weight: 10 },
@@ -86,13 +86,13 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   let type = "Business website";
   if (/\b(landing page|single page|one page|one-page|campaign|launch page|waitlist)\b/.test(t)) type = "Landing page";
   if (/\b(portfolio|photographer|artist|personal (brand|website)|resume|cv)\b/.test(t)) type = "Portfolio";
-  if (/\b(e-?commerce|online store|shop|sell (my |our )?products|shopify|woocommerce)\b/.test(t) || sem.has("shop")) type = "E-commerce";
   if (/\b(redesign|revamp|outdated|old website|existing (website|site)|refresh|rebuild)\b/.test(t)) type = "Website redesign";
-  if (/\b(web ?app|saas platform|dashboard|portal|log ?in|sign ?up|user accounts?)\b/.test(t)) type = "Web application";
+  // Only an explicit web-app request counts — logins/dashboards alone are handled with a third-party tool
+  if (/\b(web ?app(lication)?|saas platform)\b/.test(t)) type = "Web application";
 
   const industry = INDUSTRIES.find((i) => i.re.test(t));
   const features = FEATURES.filter(
-    (f) => (f.re.test(t) || sem.has(f.id)) && !(f.id === "shop" && type !== "E-commerce" && !sem.has("shop") && !/\b(sell|cart|checkout|products)\b/.test(t))
+    (f) => (f.re.test(t) || sem.has(f.id)) && !(f.id === "shop" && !sem.has("shop") && !/\b(sell|cart|checkout|products?|catalog(ue)?|shop|store|e-?commerce)\b/.test(t))
   );
 
   // Pages
@@ -101,7 +101,7 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   const extra = industry && type !== "Landing page" ? industry.pages : [];
   const featurePages: string[] = [];
   if (features.some((f) => f.id === "blog")) featurePages.push("Blog");
-  if (features.some((f) => f.id === "shop")) featurePages.push("Shop", "Product pages", "Cart & checkout");
+  if (features.some((f) => f.id === "shop")) featurePages.push("Products", "Product details");
   const pages = Array.from(new Set([...core, ...extra, ...featurePages]));
   let pageCount = pageMatch ? Math.max(1, parseInt(pageMatch[3] || pageMatch[1], 10)) : pages.length;
   if (type === "Landing page" && !pageMatch) pageCount = 1;
@@ -134,7 +134,6 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
 
   const notes: string[] = [];
   features.forEach((f) => f.note && notes.push(f.note));
-  if (type === "E-commerce") notes.push("Platform subscriptions (e.g. Shopify) and transaction fees are paid separately.");
   notes.push("Hosting and domain are not included in the estimate.");
 
   const featureText = features.filter((f) => f.id !== "forms").map((f) => f.label.toLowerCase());

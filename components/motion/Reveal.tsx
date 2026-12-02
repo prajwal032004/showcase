@@ -117,7 +117,7 @@ export function SplitReveal({
 }
 
 /** Words light up one by one as you scroll (scrubbed). */
-export function ScrubText({ text, className, highlight = [] }: { text: string; className?: string; highlight?: string[] }) {
+export function ScrubText({ text, className, highlight = [], highlightClass = "text-deep italic" }: { text: string; className?: string; highlight?: string[]; highlightClass?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   useIsoLayoutEffect(() => {
     const el = ref.current;
@@ -142,7 +142,7 @@ export function ScrubText({ text, className, highlight = [] }: { text: string; c
   return (
     <p ref={ref} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} data-w className={cn("inline-block", highlight.includes(clean(w)) && "text-deep italic")}>
+        <span key={i} data-w className={cn("inline-block", highlight.includes(clean(w)) && highlightClass)}>
           {w}
           {" "}
         </span>

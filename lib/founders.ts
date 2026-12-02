@@ -17,6 +17,7 @@ export const founders: Founder[] = [
   {
     name: "Prajwal A Bhandagi",
     initials: "PB",
+    photo: "/team/prajwal.webp",
     role: "[Co-founder · Role placeholder]",
     bio: "[Short biography placeholder — add a few sentences about your background, what you focus on in projects and what you enjoy building.]",
     skills: ["[Skill / expertise]", "[Skill / expertise]", "[Skill / expertise]", "[Skill / expertise]"],
@@ -29,6 +30,7 @@ export const founders: Founder[] = [
   {
     name: "Pratik P Gaonkar",
     initials: "PG",
+    photo: "/team/pratik.webp",
     role: "[Co-founder · Role placeholder]",
     bio: "[Short biography placeholder — add a few sentences about your background, what you focus on in projects and what you enjoy building.]",
     skills: ["[Skill / expertise]", "[Skill / expertise]", "[Skill / expertise]", "[Skill / expertise]"],

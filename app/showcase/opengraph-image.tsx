@@ -13,7 +13,7 @@ export default function Image() {
       "perform."
     ],
     "accent": 1,
-    "subtitle": "Live client work and design concepts across business, SaaS, e-commerce and creative brands.",
+    "subtitle": "Live client work and design concepts across business, SaaS, fashion and creative brands.",
     "variant": "showcase"
   });
 }

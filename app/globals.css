@@ -28,6 +28,8 @@
 
 :root {
   --header-h: 4.5rem;
+  /* space reserved at the top of pinned (full-screen) sections so the navbar never covers content */
+  --nav-safe: 7.5rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   color-scheme: light;
 }
@@ -181,6 +183,18 @@
   animation: float-y 6s ease-in-out infinite;
 }
 
+/* Slow drifting light (mobile hero backdrop) */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8%, 6%, 0) scale(1.12); }
+}
+@utility animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+@utility animate-drift-slow {
+  animation: drift 22s ease-in-out infinite reverse;
+}
+
 /* Light sweep across imagery */
 @keyframes sweep {
   0% { transform: translate3d(0, 0, 0); }
@@ -198,8 +212,9 @@
   animation: shimmer 7s linear infinite;
 }
 
-/* ─────────────────────────  LOADER (first-visit only)  ───────────────────────── */
-html[data-intro="seen"] [data-loader] {
+/* ─────────────────────────  LOADER (every full page load)  ───────────────────────── */
+html[data-intro="seen"] [data-loader],
+html[data-intro-skip] [data-loader] {
   display: none !important;
 }
 html:not([data-intro="seen"]) body {

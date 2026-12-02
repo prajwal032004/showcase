@@ -7,14 +7,32 @@ import { DesktopMockup, MobileMockup } from "./SiteMockup";
 import { openProjectPreview } from "./previewBus";
 import { cn } from "@/lib/utils";
 
-export function ProjectCard({ project, index, className, size = "md" }: { project: Project; index?: number; className?: string; size?: "md" | "lg" }) {
+export function ProjectCard({
+  project,
+  index,
+  className,
+  size = "md",
+  tone = "light",
+}: {
+  project: Project;
+  index?: number;
+  className?: string;
+  size?: "md" | "lg";
+  /** "dark" for midnight backgrounds (home: Selected work) */
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   return (
     <article data-project-slug={project.slug} className={cn("group relative flex flex-col", className)} aria-labelledby={`p-${project.slug}`}>
       <div
         className="relative overflow-hidden rounded-3xl p-[6%] pb-[8%] transition-[background-color] duration-700"
-        style={{ background: `linear-gradient(150deg, ${project.theme.soft}55, #BFC6D666 60%, #8A96B455)` }}
+        style={{
+          background: dark
+            ? `linear-gradient(150deg, ${project.theme.soft}40, rgba(34,57,111,.55) 58%, rgba(1,7,54,.7))`
+            : `linear-gradient(150deg, ${project.theme.soft}55, #BFC6D666 60%, #8A96B455)`,
+        }}
       >
-        <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
+        <div className={cn("pointer-events-none absolute inset-0 grid-lines", dark ? "opacity-20" : "opacity-40")} />
         <button
           type="button"
           onClick={() => openProjectPreview(project.slug)}
@@ -44,17 +62,17 @@ export function ProjectCard({ project, index, className, size = "md" }: { projec
 
       <div className="mt-5 flex items-start justify-between gap-6">
         <div className="min-w-0">
-          <p className="eyebrow text-ink/45">
-            {typeof index === "number" && <span className="mr-3 text-deep">{String(index + 1).padStart(2, "0")}</span>}
+          <p className={cn("eyebrow", dark ? "text-lav/45" : "text-ink/45")}>
+            {typeof index === "number" && <span className={cn("mr-3", dark ? "text-gold-soft" : "text-deep")}>{String(index + 1).padStart(2, "0")}</span>}
             {project.industry} · {project.type}
           </p>
           <h3 id={`p-${project.slug}`} className={cn("mt-2 font-display font-normal tracking-[-0.035em]", size === "lg" ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl")}>
             {project.title}
           </h3>
-          <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-ink/60">{project.summary}</p>
+          <p className={cn("mt-2 max-w-md text-[0.95rem] leading-relaxed", dark ? "text-lav/60" : "text-ink/60")}>{project.summary}</p>
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies">
             {project.technologies.slice(0, 3).map((t) => (
-              <li key={t} className="rounded-full border border-ink/10 px-2.5 py-0.5 text-[0.72rem] text-ink/55">
+              <li key={t} className={cn("rounded-full border px-2.5 py-0.5 text-[0.72rem]", dark ? "border-lav/15 text-lav/55" : "border-ink/10 text-ink/55")}>
                 {t}
               </li>
             ))}
@@ -63,7 +81,7 @@ export function ProjectCard({ project, index, className, size = "md" }: { projec
         <div className="flex shrink-0 flex-col items-end gap-2">
           <Link
             href={`/showcase/${project.slug}`}
-            className="group/v inline-flex items-center gap-2 rounded-full bg-deep px-4 py-2.5 text-sm text-lav transition-colors hover:bg-ink"
+            className={cn("group/v inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm transition-colors", dark ? "bg-gold-soft text-ink hover:bg-lav" : "bg-deep text-lav hover:bg-ink")}
           >
             View project
             <ArrowUpRight className="size-4 transition-transform group-hover/v:rotate-45" aria-hidden />
@@ -71,7 +89,7 @@ export function ProjectCard({ project, index, className, size = "md" }: { projec
           <button
             type="button"
             onClick={() => openProjectPreview(project.slug)}
-            className="rounded-full px-3 py-1.5 text-sm text-ink/60 underline-offset-4 hover:text-ink hover:underline"
+            className={cn("rounded-full px-3 py-1.5 text-sm underline-offset-4 hover:underline", dark ? "text-lav/60 hover:text-lav" : "text-ink/60 hover:text-ink")}
           >
             Preview
           </button>

@@ -29,7 +29,7 @@ export default function TermsPage() {
       "services",
       "Services",
       <p>
-        We provide website design, website development, landing pages, business websites, e-commerce websites, website revamps and related services, as
+        We provide website design, website development, landing pages, business websites, website revamps and related services (static websites only), as
         described on our <Link href="/services">Services page</Link> and confirmed in each Project Agreement.
       </p>
     ),
@@ -125,7 +125,7 @@ export default function TermsPage() {
       "third-party",
       "Third-party tools",
       <p>
-        Websites may rely on third-party services (hosting, domain registrars, payment gateways, e-commerce platforms, form or email services). These are
+        Websites may rely on third-party services (hosting, domain registrars, booking, form or email services). These are
         governed by their providers’ terms and pricing. We are not responsible for their outages, changes or fees.
       </p>
     ),
