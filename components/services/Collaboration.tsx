@@ -67,7 +67,7 @@ export function Collaboration() {
   const step = collaboration[active];
 
   return (
-    <section id="collaboration" aria-labelledby="collab-title" className="overflow-x-clip bg-lav py-24 sm:py-32">
+    <section id="collaboration" aria-labelledby="collab-title" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-12">
         {/* Sticky journey panel */}
         <div className="lg:col-span-5">
@@ -155,7 +155,7 @@ export function Collaboration() {
               <span
                 className={cn(
                   "absolute left-0 top-6 grid size-9 place-items-center rounded-full border font-mono text-xs transition-all duration-500 sm:size-11",
-                  i <= active ? "border-deep bg-deep text-lav shadow-[0_0_0_6px_rgba(34,57,111,.12)]" : "border-ink/15 bg-lav text-ink/45"
+                  i <= active ? "border-deep bg-deep text-lav shadow-[0_0_0_6px_rgb(var(--rgb-deep)/.12)]" : "border-ink/15 bg-lav text-ink/45"
                 )}
               >
                 {c.step}
@@ -164,7 +164,7 @@ export function Collaboration() {
                 data-collab-card
                 className={cn(
                   "grid gap-5 rounded-3xl p-6 ring-1 transition-[background-color,box-shadow,transform] duration-500 sm:p-7 md:grid-cols-[1fr_13rem] md:gap-8",
-                  i === active ? "bg-paper ring-ink/[0.08] shadow-[0_30px_60px_-40px_rgba(13,28,66,.5)] lg:-translate-y-1" : "bg-paper/40 ring-ink/[0.06]"
+                  i === active ? "bg-paper ring-ink/[0.08] shadow-[0_30px_60px_-40px_rgb(var(--rgb-ink)/.5)] lg:-translate-y-1" : "bg-paper/40 ring-ink/[0.06]"
                 )}
               >
                 <div>

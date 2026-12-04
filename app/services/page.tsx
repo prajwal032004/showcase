@@ -67,7 +67,7 @@ export default function ServicesPage() {
       </PageHero>
 
       {/* Service details */}
-      <section aria-labelledby="svc-list-title" className="bg-paper py-24 sm:py-32">
+      <section aria-labelledby="svc-list-title" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="container-x">
           <SectionLabel index="01">What we do</SectionLabel>
           <SplitReveal id="svc-list-title" as="h2" text="Six ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
@@ -77,7 +77,7 @@ export default function ServicesPage() {
               <article key={s.slug} id={s.slug} className="group grid scroll-mt-28 gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-16" aria-labelledby={`${s.slug}-t`}>
                 <div className="lg:col-span-5">
                   <div className="lg:sticky lg:top-28">
-                    <span className="font-display text-7xl font-extralight tracking-[-0.06em] text-deep sm:text-8xl">{s.index}</span>
+                    <span className="font-display text-7xl font-extralight tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(154,118,40,.7)] sm:text-8xl">{s.index}</span>
                     <h3 id={`${s.slug}-t`} className="mt-4 font-display text-4xl font-light tracking-[-0.04em] sm:text-5xl">
                       {s.title}
                     </h3>
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                 <div className="lg:col-span-7">
                   <Reveal as="ul" className="grid gap-px overflow-hidden rounded-3xl bg-ink/[0.08] sm:grid-cols-2" stagger={0.05}>
                     {s.points.map((p) => (
-                      <li key={p.title} className="bg-paper p-6 transition-colors duration-500 hover:bg-lav sm:p-7">
+                      <li key={p.title} className="bg-paper p-6 transition-colors duration-500 hover:bg-lav sm:p-7 sm:[&:last-child:nth-child(odd)]:col-span-2">
                         <span className="grid size-8 place-items-center rounded-full bg-deep/10 text-deep">
                           <Check className="size-4" aria-hidden />
                         </span>
@@ -118,8 +118,9 @@ export default function ServicesPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" aria-labelledby="pricing-title" className="grain panel relative scroll-mt-20 bg-deep py-24 text-lav sm:py-32">
-        <div className="pointer-events-none absolute -left-40 top-0 size-[40rem] rounded-full bg-peri/30 blur-[120px]" aria-hidden />
+      <section id="pricing" aria-labelledby="pricing-title" className="grain panel relative isolate my-3 scroll-mt-20 bg-night py-24 text-lav sm:py-32">
+        <div className="pointer-events-none absolute -left-40 top-0 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.8),transparent_62%)]" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.14),transparent_65%)]" aria-hidden />
         <div className="container-x relative">
           <SectionLabel index="02" light>
             Pricing
@@ -188,7 +189,7 @@ export default function ServicesPage() {
       <Collaboration />
 
       {/* FAQ */}
-      <section id="faq" aria-labelledby="faq-title" className="bg-paper py-24 sm:py-32">
+      <section id="faq" aria-labelledby="faq-title" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel index="04">FAQ</SectionLabel>

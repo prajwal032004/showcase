@@ -1,42 +1,56 @@
+import { MessagesSquare, PenTool, Sparkles, Smartphone, Gauge, ReceiptText } from "lucide-react";
 import { reasons } from "@/lib/services";
 import { SectionLabel } from "@/components/ui/Section";
 import { SplitReveal, Reveal } from "@/components/motion/Reveal";
 
+const ICONS = [MessagesSquare, PenTool, Sparkles, Smartphone, Gauge, ReceiptText];
+
+/** Why Crafto — six reasons as gold-accented cards on midnight, closed by a slim promise strip. */
 export function WhyUs() {
   return (
-    <section id="why-us" aria-labelledby="why-title" className="grain panel relative bg-deep py-24 text-lav sm:py-32">
-      <div className="pointer-events-none absolute -right-40 -top-40 size-[40rem] rounded-full bg-peri/30 blur-[120px]" aria-hidden />
-      <div className="container-x relative grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <section id="why-us" aria-labelledby="why-title" className="panel relative isolate my-3 overflow-hidden bg-night py-24 text-lav sm:py-28">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <div className="absolute -right-40 -top-40 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.75),transparent_62%)]" />
+        <div className="absolute -bottom-40 left-[-10%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.12),transparent_65%)]" />
+      </div>
+      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
           <SectionLabel index="05" light>
-            Why work with us
+            Why Crafto
           </SectionLabel>
           <SplitReveal id="why-title" as="h2" text="A studio that feels like part of your team." className="display-md mt-6" />
           <p className="mt-6 max-w-md leading-relaxed text-lav/70">
             Small by design. You work directly with the people crafting your website — with honest advice, clear scope and genuine care for the result.
           </p>
         </div>
-        <Reveal as="ul" className="lg:col-span-7" stagger={0.06}>
-          {reasons.map((r, i) => (
-            <li key={r.title} className="group grid grid-cols-[3rem_1fr] gap-4 border-t border-lav/15 py-6 last:border-b sm:grid-cols-[4rem_1fr_1.3fr] sm:items-baseline">
-              <span className="font-mono text-xs text-gold-soft">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-xl font-normal tracking-[-0.02em] transition-transform duration-500 group-hover:translate-x-2 sm:text-2xl">{r.title}</h3>
-              <p className="col-start-2 text-[0.95rem] leading-relaxed text-lav/65 sm:col-start-3">{r.text}</p>
-            </li>
-          ))}
+        <Reveal as="ul" className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3" stagger={0.06}>
+          {reasons.slice(0, 6).map((r, i) => {
+            const Icon = ICONS[i];
+            return (
+              <li
+                key={r.title}
+                className="group relative overflow-hidden rounded-[1.5rem] bg-lav/[0.04] p-6 ring-1 ring-gold-soft/15 transition-[transform,background-color,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:bg-lav/[0.07] hover:ring-gold-soft/40"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid size-11 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3CF,#C9A24E_60%,#8A6A22)] text-night shadow-[0_10px_24px_-12px_rgba(226,194,118,.7)]">
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span className="font-mono text-xs text-gold-soft/80">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-6 font-display text-xl font-light tracking-[-0.02em]">{r.title}</h3>
+                <p className="mt-2 text-[0.92rem] leading-relaxed text-lav/60">{r.text}</p>
+              </li>
+            );
+          })}
         </Reveal>
       </div>
-      <div className="container-x relative mt-20 sm:mt-28">
-        <Reveal className="flex flex-col gap-6 border-t border-lav/15 pt-10 sm:flex-row sm:items-end sm:justify-between">
-          <p className="font-display text-[clamp(2.2rem,5.6vw,6.5rem)] font-light leading-[0.95] tracking-[-0.045em]">
-            What we promise,
-            <br />
-            we <span className="font-extralight italic text-gold-soft">deliver.</span>
-          </p>
-          <p className="max-w-xs text-[0.95rem] leading-relaxed text-lav/65 sm:pb-3">
-            Clear scope, honest timelines and a finished site that matches what we agreed. No surprises.
-          </p>
-        </Reveal>
+      <div className="container-x mt-16">
+        <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-full border border-gold-soft/20 px-6 py-4 text-center font-display text-lg font-light text-lav/80 sm:text-xl">
+          Clear scope <span className="size-1.5 rounded-full bg-gold-soft" aria-hidden /> Honest timelines <span className="size-1.5 rounded-full bg-gold-soft" aria-hidden />
+          <span>
+            Delivered <span className="font-extralight italic text-gold-soft">as agreed.</span>
+          </span>
+        </p>
       </div>
     </section>
   );

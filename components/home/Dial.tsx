@@ -48,11 +48,11 @@ function realAngles(d = new Date()) {
 export function Dial({ className }: { className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLDivElement>(null);
-  const hourRef = useRef<SVGGElement>(null);
-  const minRef = useRef<SVGGElement>(null);
-  const secRef = useRef<SVGGElement>(null);
-  const shadowH = useRef<SVGGElement>(null);
-  const shadowM = useRef<SVGGElement>(null);
+  const hourRef = useRef<SVGSVGElement>(null);
+  const minRef = useRef<SVGSVGElement>(null);
+  const secRef = useRef<SVGSVGElement>(null);
+  const shadowH = useRef<SVGSVGElement>(null);
+  const shadowM = useRef<SVGSVGElement>(null);
   const dateRef = useRef<SVGTextElement>(null);
 
   const guilloche = useMemo(() => ({ outer: rosette(205, 30, 12, 30), inner: rosette(108, 16, 8, 18, 240) }), []);
@@ -84,10 +84,19 @@ export function Dial({ className }: { className?: string }) {
     window.addEventListener("pointerdown", onMove, { passive: true });
     section.addEventListener("pointerleave", onLeave);
 
-    const set = (g: SVGGElement | null, a: number) => g?.setAttribute("transform", `rotate(${a.toFixed(2)} 500 500)`);
+    // Hands are separate GPU layers: rotating them never repaints the engraved dial
+    const set = (el: SVGSVGElement | null, a: number) => {
+      if (el) el.style.transform = `rotate(${a.toFixed(2)}deg)`;
+    };
+    // Only touch CSS variables when they really change (avoids repainting the sunburst every frame)
+    const last: Record<string, number> = {};
+    const setVar = (name: string, v: number, unit: string, eps: number) => {
+      if (last[name] !== undefined && Math.abs(last[name] - v) < eps) return;
+      last[name] = v;
+      pl.style.setProperty(name, `${v.toFixed(2)}${unit}`);
+    };
     let raf = 0,
-      visible = true,
-      t0 = performance.now();
+      visible = true;
 
     const frame = () => {
       raf = 0;
@@ -117,15 +126,14 @@ export function Dial({ className }: { className?: string }) {
       const k = 0.08;
       cur.rx += ((active ? -ny * 11 : 0) - cur.rx) * k;
       cur.ry += ((active ? nx * 13 : 0) - cur.ry) * k;
-      const idleLight = 200 + ((now - t0) / 1000) * 9;
-      cur.la += shortest(cur.la, active ? cursorAngle : idleLight) * 0.07;
+      cur.la += shortest(cur.la, active ? cursorAngle : 220) * 0.07;
       cur.gx += ((active ? 50 - nx * 32 : 38) - cur.gx) * k;
       cur.gy += ((active ? 50 - ny * 32 : 26) - cur.gy) * k;
-      pl.style.setProperty("--rx", `${cur.rx.toFixed(2)}deg`);
-      pl.style.setProperty("--ry", `${cur.ry.toFixed(2)}deg`);
-      pl.style.setProperty("--la", `${cur.la.toFixed(1)}deg`);
-      pl.style.setProperty("--gx", `${cur.gx.toFixed(1)}%`);
-      pl.style.setProperty("--gy", `${cur.gy.toFixed(1)}%`);
+      setVar("--rx", cur.rx, "deg", 0.05);
+      setVar("--ry", cur.ry, "deg", 0.05);
+      setVar("--la", cur.la, "deg", 0.3);
+      setVar("--gx", cur.gx, "%", 0.2);
+      setVar("--gy", cur.gy, "%", 0.2);
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
@@ -149,20 +157,15 @@ export function Dial({ className }: { className?: string }) {
     };
   }, []);
 
-  const hands = (shadow = false) => (
-    <>
-      {/* Hour — faceted dauphine hand */}
-      <g ref={shadow ? shadowH : hourRef}>
-        <polygon points="500,540 476,500 500,268" fill={shadow ? "#000" : "url(#handLight)"} />
-        <polygon points="500,540 524,500 500,268" fill={shadow ? "#000" : "url(#handDark)"} />
-      </g>
-      {/* Minute */}
-      <g ref={shadow ? shadowM : minRef}>
-        <polygon points="500,556 482,500 500,150" fill={shadow ? "#000" : "url(#handLight)"} />
-        <polygon points="500,556 518,500 500,150" fill={shadow ? "#000" : "url(#handDark)"} />
-      </g>
-    </>
+  /** One hand as its own full-size SVG layer, rotated around the dial centre with CSS. */
+  const handLayer = (ref: React.RefObject<SVGSVGElement | null>, points: [string, string], shadow = false) => (
+    <svg ref={ref} viewBox="0 0 1000 1000" className="absolute inset-0 size-full will-change-transform" style={{ transformOrigin: "50% 50%" }}>
+      <polygon points={points[0]} fill={shadow ? "#000" : "url(#handLight)"} />
+      <polygon points={points[1]} fill={shadow ? "#000" : "url(#handDark)"} />
+    </svg>
   );
+  const HOUR: [string, string] = ["500,540 476,500 500,268", "500,540 524,500 500,268"];
+  const MINUTE: [string, string] = ["500,556 482,500 500,150", "500,556 518,500 500,150"];
 
   return (
     <div ref={wrap} className={cn("relative isolate aspect-square select-none [perspective:1400px]", className)} aria-hidden>
@@ -184,6 +187,14 @@ export function Dial({ className }: { className?: string }) {
           <div className="absolute inset-0 bg-[conic-gradient(from_calc(var(--la,200deg)-50deg),transparent_0deg,rgba(255,236,190,.32)_45deg,transparent_95deg,transparent_180deg,rgba(255,236,190,.22)_225deg,transparent_275deg)] mix-blend-screen" />
           <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_35%,rgba(5,5,7,.6)_100%)]" />
 
+          {/* slowly turning outer guilloché — its own composited layer */}
+          <svg viewBox="0 0 1000 1000" className="absolute inset-0 size-full animate-[spin_240s_linear_infinite] will-change-transform" aria-hidden>
+            <g fill="none" stroke="#E2C276" strokeWidth="0.9" opacity="0.42">
+              {guilloche.outer.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </g>
+          </svg>
           <svg viewBox="0 0 1000 1000" className="absolute inset-0 size-full">
             <defs>
               <linearGradient id="handLight" x1="0" x2="1">
@@ -218,18 +229,10 @@ export function Dial({ className }: { className?: string }) {
               <filter id="markRaise" x="-30%" y="-30%" width="160%" height="160%">
                 <feDropShadow dx=".8" dy="1.4" stdDeviation=".9" floodColor="#000" floodOpacity=".65" />
               </filter>
-              <filter id="handShadow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="7" />
-              </filter>
               <path id="chapterRing" d="M500,500 m-452,0 a452,452 0 1,1 904,0 a452,452 0 1,1 -904,0" />
             </defs>
 
-            {/* Guilloché engraving */}
-            <g fill="none" stroke="#E2C276" strokeWidth="0.9" opacity="0.42" className="origin-center animate-[spin_240s_linear_infinite]">
-              {guilloche.outer.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
-            </g>
+            {/* Guilloché engraving (the outer band turns on its own layer, below) */}
             <g fill="none" stroke="#E2C276" strokeWidth="0.7" opacity="0.32">
               {guilloche.inner.map((d, i) => (
                 <path key={i} d={d} />
@@ -244,7 +247,7 @@ export function Dial({ className }: { className?: string }) {
                 y1={i % 5 ? 80 : 74}
                 x2="500"
                 y2={i % 5 ? 96 : 100}
-                stroke={i % 5 ? "rgba(253,246,225,.45)" : "#E2C276"}
+                stroke={i % 5 ? "rgb(var(--rgb-lav)/.45)" : "#E2C276"}
                 strokeWidth={i % 5 ? 2 : 4}
                 transform={`rotate(${i * 6} 500 500)`}
               />
@@ -265,8 +268,8 @@ export function Dial({ className }: { className?: string }) {
             ))}
 
             {/* Date window at three o'clock */}
-            <rect x="762" y="474" width="76" height="52" rx="6" fill="#FDF6E1" stroke="url(#indexGold)" strokeWidth="5" />
-            <text ref={dateRef} x="800" y="511" textAnchor="middle" fill="#0D1C42" fontSize="30" fontWeight="600" fontFamily="var(--font-display), sans-serif">
+            <rect x="762" y="474" width="76" height="52" rx="6" style={{ fill: "var(--color-lav)" }} stroke="url(#indexGold)" strokeWidth="5" />
+            <text ref={dateRef} x="800" y="511" textAnchor="middle" style={{ fill: "var(--color-ink)" }} fontSize="30" fontWeight="600" fontFamily="var(--font-display), sans-serif">
               {""}
             </text>
 
@@ -285,23 +288,28 @@ export function Dial({ className }: { className?: string }) {
               <path d={MARK.top} fill="none" stroke="#FFF6DC" strokeOpacity=".55" strokeWidth=".35" transform="translate(0 -.2)" />
               <circle {...MARK.dot} fill="url(#capGold)" />
             </g>
-            <text x="500" y="424" textAnchor="middle" fill="#FDF6E1" fontSize="19" letterSpacing="11" fontFamily="var(--font-display), sans-serif" fontWeight="500">
+            <text x="500" y="424" textAnchor="middle" style={{ fill: "var(--color-lav)" }} fontSize="19" letterSpacing="11" fontFamily="var(--font-display), sans-serif" fontWeight="500">
               CRAFTO
             </text>
-            <text x="500" y="676" textAnchor="middle" fill="rgba(253,246,225,.6)" fontSize="15" letterSpacing="7" fontFamily="var(--font-mono), monospace">
+            <text x="500" y="676" textAnchor="middle" fill="rgb(var(--rgb-lav)/.6)" fontSize="15" letterSpacing="7" fontFamily="var(--font-mono), monospace">
               HAND-CRAFTED · INDIA
             </text>
 
-            {/* Hands: shadow first, then gold */}
-            <g filter="url(#handShadow)" opacity="0.45" transform="translate(9 14)">
-              {hands(true)}
-            </g>
-            {hands()}
-            <g ref={secRef}>
-              <line x1="500" y1="590" x2="500" y2="118" stroke="#E2C276" strokeWidth="3.5" strokeLinecap="round" />
-              <circle cx="500" cy="572" r="13" fill="#E2C276" />
-              <circle cx="500" cy="150" r="7" fill="#FDF6E1" />
-            </g>
+          </svg>
+
+          {/* Hands — each a GPU layer: shadows (offset down-right, blurred), then gold, then seconds */}
+          <div className="absolute inset-0 opacity-45 blur-[0.35rem]" style={{ transform: "translate(0.9%, 1.4%)" }}>
+            {handLayer(shadowH, HOUR, true)}
+            {handLayer(shadowM, MINUTE, true)}
+          </div>
+          {handLayer(hourRef, HOUR)}
+          {handLayer(minRef, MINUTE)}
+          <svg ref={secRef} viewBox="0 0 1000 1000" className="absolute inset-0 size-full will-change-transform" style={{ transformOrigin: "50% 50%" }}>
+            <line x1="500" y1="590" x2="500" y2="118" stroke="#E2C276" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="500" cy="572" r="13" fill="#E2C276" />
+            <circle cx="500" cy="150" r="7" style={{ fill: "var(--color-lav)" }} />
+          </svg>
+          <svg viewBox="0 0 1000 1000" className="absolute inset-0 size-full">
             <circle cx="500" cy="500" r="20" fill="url(#capGold)" />
             <circle cx="500" cy="500" r="6" fill="#141416" />
           </svg>

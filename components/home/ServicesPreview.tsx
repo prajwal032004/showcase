@@ -22,8 +22,8 @@ const LAYOUT: Record<string, { span: string; tone: "navy" | "ivory" | "gold" | "
 };
 
 const TONE = {
-  navy: "bg-[linear-gradient(155deg,#22396F,#0D1C42_62%,#010736)] text-lav ring-gold-soft/20",
-  night: "bg-[linear-gradient(160deg,#0D1C42,#010736)] text-lav ring-gold-soft/15",
+  navy: "bg-[linear-gradient(155deg,var(--color-deep),var(--color-ink)_62%,var(--color-night))] text-lav ring-gold-soft/20",
+  night: "bg-[linear-gradient(160deg,var(--color-ink),var(--color-night))] text-lav ring-gold-soft/15",
   ivory: "bg-paper text-ink ring-gold/30",
   gold: "bg-[linear-gradient(150deg,#FBF1D6,#F1DFAF)] text-ink ring-gold/40",
 };
@@ -39,7 +39,7 @@ export function ServicesPreview() {
   };
 
   return (
-    <section id="what-we-do" aria-labelledby="services-title" className="relative bg-lav py-24 sm:py-32">
+    <section id="what-we-do" aria-labelledby="services-title" className="panel relative my-3 bg-paper py-20 ring-1 ring-inset ring-gold/15 sm:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -63,7 +63,7 @@ export function ServicesPreview() {
                   href={`/services#${s.slug}`}
                   data-tile
                   className={cn(
-                    "group relative isolate flex flex-col overflow-hidden rounded-[2rem] p-6 ring-1 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_40px_80px_-40px_rgba(13,28,66,.55)] sm:p-8",
+                    "group relative isolate flex flex-col overflow-hidden rounded-[2rem] p-6 ring-1 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_40px_80px_-40px_rgb(var(--rgb-ink)/.55)] sm:p-8",
                     TONE[l.tone],
                     l.span
                   )}
@@ -117,9 +117,9 @@ export function ServicesPreview() {
 const E = "transition-transform duration-700 ease-[var(--ease-out-expo)]";
 const GOLD = "#C9A24E",
   GOLD_SOFT = "#E2C276",
-  CREAM = "#FDF6E1",
-  NAVY = "#0D1C42",
-  ROYAL = "#22396F";
+  CREAM = "var(--color-lav)",
+  NAVY = "var(--color-ink)",
+  ROYAL = "var(--color-deep)";
 
 function Scene({ slug }: { slug: string }) {
   switch (slug) {
@@ -143,7 +143,7 @@ function DesignScene() {
   return (
     <svg viewBox="0 0 520 330" className="h-auto w-full max-w-[44rem]" aria-hidden>
       {/* faint layout grid */}
-      <g stroke="rgba(253,246,225,.06)">
+      <g stroke="rgb(var(--rgb-lav)/.06)">
         {Array.from({ length: 13 }, (_, i) => (
           <line key={i} x1={i * 40 + 20} y1="0" x2={i * 40 + 20} y2="330" />
         ))}
@@ -159,31 +159,31 @@ function DesignScene() {
         ))}
         <rect x="94" y="92" width="150" height="16" rx="8" fill={NAVY} />
         <rect x="94" y="116" width="112" height="16" rx="8" fill={NAVY} />
-        <rect x="94" y="142" width="128" height="7" rx="3.5" fill="rgba(13,28,66,.2)" />
-        <rect x="94" y="156" width="96" height="7" rx="3.5" fill="rgba(13,28,66,.2)" />
+        <rect x="94" y="142" width="128" height="7" rx="3.5" fill="rgb(var(--rgb-ink)/.2)" />
+        <rect x="94" y="156" width="96" height="7" rx="3.5" fill="rgb(var(--rgb-ink)/.2)" />
         <rect x="94" y="180" width="90" height="28" rx="14" fill={GOLD} className="transition-[fill] duration-500 group-hover:fill-[#B8913F]" />
         <rect x="262" y="88" width="118" height="122" rx="12" fill={ROYAL} />
         {/* the C. mark as hero art */}
         <g transform="translate(296 124) scale(1.1)">
           <path d="M31.04 16A13 13 0 0 0 9.96 31.18" fill="none" stroke={CREAM} strokeWidth="9.5" />
-          <path d="M10.63 32.09A13 13 0 0 0 31.04 32" fill="none" stroke="#BFC6D6" strokeWidth="9.5" />
+          <path d="M10.63 32.09A13 13 0 0 0 31.04 32" fill="none" style={{ stroke: "var(--color-mist)" }} strokeWidth="9.5" />
           <circle cx="40.4" cy="37.15" r="4.6" fill={GOLD_SOFT} />
         </g>
         {[0, 1, 2].map((i) => (
-          <rect key={i} x={94 + i * 98} y="226" width="88" height="28" rx="8" fill="rgba(13,28,66,.07)" />
+          <rect key={i} x={94 + i * 98} y="226" width="88" height="28" rx="8" fill="rgb(var(--rgb-ink)/.07)" />
         ))}
       </g>
       </g>
       {/* brand palette */}
       <g className={`${E} group-hover:[transform:translate(8px,-10px)]`}>
-        <rect x="380" y="186" width="122" height="62" rx="14" fill="rgba(253,246,225,.1)" stroke="rgba(226,194,118,.35)" />
+        <rect x="380" y="186" width="122" height="62" rx="14" fill="rgb(var(--rgb-lav)/.1)" stroke="rgba(226,194,118,.35)" />
         {[NAVY, ROYAL, GOLD, CREAM].map((c, i) => (
-          <circle key={c} cx={402 + i * 26} cy="217" r="10" fill={c} stroke="rgba(253,246,225,.4)" />
+          <circle key={c} cx={402 + i * 26} cy="217" r="10" fill={c} stroke="rgb(var(--rgb-lav)/.4)" />
         ))}
       </g>
       {/* type specimen */}
       <g className={`${E} group-hover:[transform:translate(-10px,8px)]`}>
-        <rect x="14" y="196" width="96" height="96" rx="16" fill="rgba(253,246,225,.08)" stroke="rgba(226,194,118,.35)" />
+        <rect x="14" y="196" width="96" height="96" rx="16" fill="rgb(var(--rgb-lav)/.08)" stroke="rgba(226,194,118,.35)" />
         <text x="62" y="258" textAnchor="middle" fontSize="44" fontWeight="300" fill={CREAM} fontFamily="var(--font-display), sans-serif">
           Aa
         </text>
@@ -201,21 +201,21 @@ function DesignScene() {
 /** Code editor with syntax colours, a gold </> and a 100 score; the caret types on hover. */
 function DevScene() {
   const rows = [
-    [0, [[GOLD_SOFT, 70], ["#7D9AE0", 90]]],
-    [1, [["#8A96B4", 50], [CREAM, 110]]],
-    [2, [["#7D9AE0", 60], [GOLD_SOFT, 70], [CREAM, 40]]],
+    [0, [[GOLD_SOFT, 70], ["var(--color-peri)", 90]]],
+    [1, [["var(--color-muted)", 50], [CREAM, 110]]],
+    [2, [["var(--color-peri)", 60], [GOLD_SOFT, 70], [CREAM, 40]]],
     [3, [[CREAM, 120]]],
-    [2, [["#7D9AE0", 80], [GOLD_SOFT, 50]]],
-    [1, [["#8A96B4", 60]]],
+    [2, [["var(--color-peri)", 80], [GOLD_SOFT, 50]]],
+    [1, [["var(--color-muted)", 60]]],
   ] as const;
   return (
     <svg viewBox="0 0 400 220" className="h-full max-h-[13rem] w-full" aria-hidden>
-      <rect x="10" y="10" width="300" height="200" rx="14" fill="rgba(253,246,225,.05)" stroke="rgba(226,194,118,.25)" />
+      <rect x="10" y="10" width="300" height="200" rx="14" fill="rgb(var(--rgb-lav)/.05)" stroke="rgba(226,194,118,.25)" />
       {rows.map(([indent, segs], r) => {
         let x = 46 + indent * 18;
         return (
           <g key={r} className={`${E} group-hover:[transform:translateX(4px)]`} style={{ transitionDelay: `${r * 40}ms` }}>
-            <text x="24" y={48 + r * 26} fontSize="10" fill="rgba(253,246,225,.3)" fontFamily="var(--font-mono), monospace">
+            <text x="24" y={48 + r * 26} fontSize="10" fill="rgb(var(--rgb-lav)/.3)" fontFamily="var(--font-mono), monospace">
               {r + 1}
             </text>
             {segs.map(([c, w], k) => {
@@ -234,7 +234,7 @@ function DevScene() {
         </text>
       </g>
       <g className={`${E} group-hover:[transform:translateY(-6px)]`}>
-        <circle cx="352" cy="166" r="34" fill="none" stroke="rgba(253,246,225,.12)" strokeWidth="6" />
+        <circle cx="352" cy="166" r="34" fill="none" stroke="rgb(var(--rgb-lav)/.12)" strokeWidth="6" />
         <circle cx="352" cy="166" r="34" fill="none" stroke={GOLD_SOFT} strokeWidth="6" strokeLinecap="round" pathLength={100} strokeDasharray="100" className="[stroke-dashoffset:30] transition-[stroke-dashoffset] duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:[stroke-dashoffset:0]" transform="rotate(-90 352 166)" />
         <text x="352" y="173" textAnchor="middle" fontSize="20" fill={CREAM} fontFamily="var(--font-display), sans-serif">
           100
@@ -251,17 +251,17 @@ function LandingScene() {
       <rect x="20" y="14" width="240" height="192" rx="16" fill="#F6EBCB" />
       <rect x="44" y="44" width="150" height="14" rx="7" fill={NAVY} />
       <rect x="44" y="66" width="110" height="14" rx="7" fill={NAVY} />
-      <rect x="44" y="92" width="130" height="6" rx="3" fill="rgba(13,28,66,.2)" />
+      <rect x="44" y="92" width="130" height="6" rx="3" fill="rgb(var(--rgb-ink)/.2)" />
       <rect x="44" y="124" width="104" height="34" rx="17" fill={ROYAL} />
       <text x="96" y="146" textAnchor="middle" fontSize="12" fill={CREAM} fontFamily="var(--font-body), sans-serif">
         Get started
       </text>
       <circle cx="96" cy="141" r="20" fill="none" stroke={GOLD} strokeWidth="2" className="origin-[96px_141px] scale-50 opacity-0 transition-[transform,opacity] duration-[900ms] ease-out group-hover:scale-[2.2] group-hover:opacity-60" />
       {/* conversion chart */}
-      <rect x="276" y="44" width="110" height="140" rx="14" fill="#FFFCF3" stroke="rgba(201,162,78,.4)" />
+      <rect x="276" y="44" width="110" height="140" rx="14" style={{ fill: "var(--color-paper)" }} stroke="rgba(201,162,78,.4)" />
       <path d="M290 160 L312 146 L332 150 L352 118 L372 92" fill="none" stroke={GOLD} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" pathLength={100} strokeDasharray="100" className="[stroke-dashoffset:55] transition-[stroke-dashoffset] duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:[stroke-dashoffset:0]" />
       <circle cx="372" cy="92" r="5" fill={GOLD} className="opacity-0 transition-opacity delay-500 duration-300 group-hover:opacity-100" />
-      <text x="290" y="70" fontSize="11" fill="rgba(13,28,66,.55)" fontFamily="var(--font-mono), monospace">
+      <text x="290" y="70" fontSize="11" fill="rgb(var(--rgb-ink)/.55)" fontFamily="var(--font-mono), monospace">
         CONVERSIONS
       </text>
     </svg>
@@ -272,17 +272,17 @@ function LandingScene() {
 function BusinessScene() {
   return (
     <svg viewBox="0 0 360 200" className="h-full max-h-[12rem] w-full" aria-hidden>
-      <rect x="16" y="14" width="232" height="172" rx="14" fill="#FFFCF3" stroke="rgba(201,162,78,.4)" />
+      <rect x="16" y="14" width="232" height="172" rx="14" style={{ fill: "var(--color-paper)" }} stroke="rgba(201,162,78,.4)" />
       <rect x="34" y="34" width="120" height="12" rx="6" fill={NAVY} />
       <rect x="34" y="54" width="86" height="12" rx="6" fill={NAVY} />
-      <rect x="34" y="76" width="110" height="6" rx="3" fill="rgba(13,28,66,.2)" />
+      <rect x="34" y="76" width="110" height="6" rx="3" fill="rgb(var(--rgb-ink)/.2)" />
       {[0, 1, 2].map((i) => (
         <g key={i} className={`${E} group-hover:[transform:translateY(-6px)]`} style={{ transitionDelay: `${i * 70}ms` }}>
           <rect x={34 + i * 70} y="100" width="60" height="52" rx="10" fill={i === 1 ? ROYAL : "#F6EBCB"} />
           <text x={64 + i * 70} y="130" textAnchor="middle" fontSize="15" fontWeight="600" fill={i === 1 ? CREAM : NAVY} fontFamily="var(--font-display), sans-serif">
             {["12+", "4.9", "100"][i]}
           </text>
-          <text x={64 + i * 70} y="144" textAnchor="middle" fontSize="7" letterSpacing="1" fill={i === 1 ? "rgba(253,246,225,.7)" : "rgba(13,28,66,.5)"} fontFamily="var(--font-mono), monospace">
+          <text x={64 + i * 70} y="144" textAnchor="middle" fontSize="7" letterSpacing="1" fill={i === 1 ? "rgb(var(--rgb-lav)/.7)" : "rgb(var(--rgb-ink)/.5)"} fontFamily="var(--font-mono), monospace">
             {["YEARS", "RATING", "SPEED"][i]}
           </text>
         </g>
@@ -292,8 +292,8 @@ function BusinessScene() {
       <g className={`${E} group-hover:[transform:translate(-6px,-4px)]`}>
         <rect x="222" y="40" width="124" height="74" rx="12" fill={NAVY} />
         <text x="236" y="64" fontSize="18" fill={GOLD_SOFT} fontFamily="var(--font-display), serif">“</text>
-        <rect x="236" y="70" width="92" height="6" rx="3" fill="rgba(253,246,225,.5)" />
-        <rect x="236" y="82" width="70" height="6" rx="3" fill="rgba(253,246,225,.3)" />
+        <rect x="236" y="70" width="92" height="6" rx="3" fill="rgb(var(--rgb-lav)/.5)" />
+        <rect x="236" y="82" width="70" height="6" rx="3" fill="rgb(var(--rgb-lav)/.3)" />
         <text x="236" y="102" fontSize="9" fill={GOLD_SOFT} fontFamily="var(--font-body), sans-serif">★★★★★</text>
       </g>
       {/* WhatsApp-style enquiry bubble */}
@@ -331,10 +331,10 @@ function RevampScene() {
         <circle cx="266" cy="100" r="22" fill={GOLD_SOFT} />
       </g>
       <line x1="200" y1="0" x2="120" y2="200" stroke={GOLD_SOFT} strokeWidth="3" className="transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:[transform:translateX(-90px)]" />
-      <text x="18" y="194" fontSize="10" fill="rgba(13,28,66,.5)" fontFamily="var(--font-mono), monospace">
+      <text x="18" y="194" fontSize="10" fill="rgb(var(--rgb-ink)/.5)" fontFamily="var(--font-mono), monospace">
         BEFORE
       </text>
-      <text x="342" y="194" textAnchor="end" fontSize="10" fill="rgba(253,246,225,.7)" fontFamily="var(--font-mono), monospace">
+      <text x="342" y="194" textAnchor="end" fontSize="10" fill="rgb(var(--rgb-lav)/.7)" fontFamily="var(--font-mono), monospace">
         AFTER
       </text>
     </svg>
@@ -346,8 +346,8 @@ function ConsultScene() {
   return (
     <svg viewBox="0 0 380 200" className="h-full max-h-[12rem] w-full" aria-hidden>
       <g className={`${E} group-hover:[transform:translateY(-4px)]`}>
-        <rect x="10" y="22" width="190" height="46" rx="20" fill="rgba(253,246,225,.1)" />
-        <text x="30" y="50" fontSize="14" fill="rgba(253,246,225,.85)" fontFamily="var(--font-body), sans-serif">
+        <rect x="10" y="22" width="190" height="46" rx="20" fill="rgb(var(--rgb-lav)/.1)" />
+        <text x="30" y="50" fontSize="14" fill="rgb(var(--rgb-lav)/.85)" fontFamily="var(--font-body), sans-serif">
           Can we meet in person?
         </text>
       </g>

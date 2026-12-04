@@ -91,14 +91,14 @@ export const pricing = {
       id: "consult",
       label: "Discovery & consultation",
       amount: 1000,
-      color: "#BFC6D6",
+      color: "#F1D58E",
       details: ["Kick-off call to understand your business and goals", "Sitemap and page plan", "Written scope and timeline"],
     },
     {
       id: "domain",
       label: "Domain consultation & GoDaddy guidance",
       amount: 1500,
-      color: "#8A96B4",
+      color: "#E2C276",
       provider: "GoDaddy",
       details: [
         "Help choosing a short, brandable name and the right extension (.com / .in)",
@@ -111,14 +111,14 @@ export const pricing = {
       id: "email",
       label: "Business email setup & handover",
       amount: 2000,
-      color: "#5B7DC4",
+      color: "#C9A24E",
       details: ["Professional address on your domain (e.g. hello@yourbrand.com)", "DNS records configured (MX, SPF, DKIM) for reliable delivery", "Mailbox handed over with login guidance for phone and desktop"],
     },
     {
       id: "design",
       label: "UI/UX design (up to ~5 pages)",
       amount: 4000,
-      color: "#3A5591",
+      color: "#9A7628",
       details: ["Layout and content hierarchy for each page", "Visual design matched to your brand", "Mobile, tablet and desktop layouts"],
     },
     {
@@ -132,7 +132,7 @@ export const pricing = {
       id: "seo",
       label: "Basic SEO setup",
       amount: 1000,
-      color: "#1A2D5C",
+      color: "#010736",
       details: ["Page titles, descriptions and social previews", "Sitemap and robots", "Google Search Console submission"],
     },
     {

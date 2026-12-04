@@ -21,7 +21,7 @@ export default function WorkParticles({ velocity }: { velocity: React.RefObject<
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.setAttribute("aria-hidden", "true");

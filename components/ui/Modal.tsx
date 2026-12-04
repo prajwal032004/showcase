@@ -78,7 +78,7 @@ export function Modal({
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-lav shadow-[0_40px_120px_-30px_rgba(1,7,54,.7)] sm:max-w-6xl sm:rounded-2xl",
+              "relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-lav shadow-[0_40px_120px_-30px_rgb(var(--rgb-night)/.7)] sm:max-w-6xl sm:rounded-2xl",
               className
             )}
           >

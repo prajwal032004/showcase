@@ -28,7 +28,7 @@ export function AboutHero() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="about-title" className="relative isolate overflow-hidden bg-lav pb-20 pt-36 sm:pb-28 sm:pt-44 lg:min-h-[100svh] lg:pb-16">
+    <section ref={root} aria-labelledby="about-title" className="panel relative isolate mt-2 overflow-hidden bg-paper pb-20 pt-36 ring-1 ring-inset ring-gold/15 sm:pb-28 sm:pt-44 lg:min-h-[calc(100svh-0.5rem)] lg:pb-16">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute -right-40 top-10 size-[52rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.28),transparent_62%)]" />
         <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_80%_40%,black,transparent_70%)]" />
@@ -49,8 +49,8 @@ export function AboutHero() {
               <stop offset="1" stopColor="#8A6A22" />
             </radialGradient>
           </defs>
-          <path d={MARK.top} fill="none" stroke="#22396F" strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
-          <path d={MARK.bottom} fill="none" stroke="#0D1C42" strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
+          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
+          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
           <path d={MARK.top} fill="none" stroke="url(#ahGold)" strokeWidth=".35" data-ah-draw pathLength={1} strokeDasharray="1" />
           <path d={MARK.bottom} fill="none" stroke="url(#ahGold)" strokeWidth=".35" data-ah-draw pathLength={1} strokeDasharray="1" />
           <circle {...MARK.dot} fill="url(#ahDot)" data-ah-dot style={{ transformOrigin: `${MARK.dot.cx}px ${MARK.dot.cy}px` }} />

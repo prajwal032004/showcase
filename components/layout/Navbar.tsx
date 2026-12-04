@@ -23,7 +23,7 @@ const CONTACT_TILES: { icon: typeof Sparkles; title: string; text: string; href?
   { icon: ArrowUpRight, title: "Start a project", text: "Guided inquiry, ready-made email", href: "/contact", dark: true },
   { icon: Sparkles, title: "AI project planner", text: "Instant scope & estimate", href: "/contact#planner-title" },
   { icon: MessageSquareText, title: "Ask the assistant", text: "Pricing, process, anything", chat: true },
-  { icon: CalendarClock, title: "Book a call", text: "Share a few times that suit you", href: "/contact" },
+  { icon: CalendarClock, title: "Book a consultation", text: "Offline or online", href: "/contact?type=Consultation" },
 ];
 
 export function Navbar() {
@@ -130,7 +130,7 @@ export function Navbar() {
             className={cn(
               "relative z-[2] flex h-14 items-center justify-between rounded-full pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 sm:h-16 sm:pl-6",
               solid
-                ? "border border-ink/[0.07] bg-lav/90 shadow-[0_12px_40px_-24px_rgba(13,28,66,.45)] backdrop-blur-md"
+                ? "border border-ink/[0.07] bg-lav/90 shadow-[0_12px_40px_-24px_rgb(var(--rgb-ink)/.45)] backdrop-blur-md"
                 : "border border-transparent bg-transparent"
             )}
           >
@@ -224,7 +224,7 @@ export function Navbar() {
                 transition={{ duration: 0.35, ease: EASE }}
                 className="absolute inset-x-0 top-full hidden pt-2 lg:block"
               >
-                <div className="overflow-hidden rounded-[2rem] bg-paper/95 shadow-[0_40px_100px_-40px_rgba(13,28,66,.55)] ring-1 ring-ink/[0.07] backdrop-blur-xl">
+                <div className="overflow-hidden rounded-[2rem] bg-paper/95 shadow-[0_40px_100px_-40px_rgb(var(--rgb-ink)/.55)] ring-1 ring-ink/[0.07] backdrop-blur-xl">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={current.href}
@@ -436,8 +436,17 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
             <ul className="mt-4 space-y-3">
               {founders.map((f) => (
                 <li key={f.name} className="flex items-center gap-3">
-                  <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-peri to-deep font-display text-sm text-lav">{f.initials}</span>
-                  <span className="font-medium text-ink">{f.name}</span>
+                  <span className="relative size-12 shrink-0 rounded-full bg-[conic-gradient(from_200deg,#8a6a22,#f6e3ae,#b8913f,#fff3cf,#9a7628,#e2c276,#8a6a22)] p-[2px] shadow-[0_10px_22px_-12px_rgb(var(--rgb-ink)/.6)]">
+                    {f.photo ? (
+                      <Image src={f.photo} alt={`Portrait of ${f.name}`} width={96} height={96} className="size-full rounded-full object-cover object-top" />
+                    ) : (
+                      <span className="grid size-full place-items-center rounded-full bg-gradient-to-br from-deep to-night font-display text-sm text-lav">{f.initials}</span>
+                    )}
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block font-medium text-ink">{f.name}</span>
+                    <span className="text-xs text-gold-deep">Co-founder</span>
+                  </span>
                 </li>
               ))}
             </ul>

@@ -143,7 +143,8 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
       onFail?.();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25) * (small ? 0.6 : 1));
+    // Silk is smooth, so it renders at ~60% resolution and upscales invisibly — a large GPU saving
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1) * 0.6);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.setAttribute("aria-hidden", "true");

@@ -6,7 +6,7 @@ const T = "transition-all duration-700 ease-[var(--ease-out-expo)]";
 /** Minimal, CSS-only illustrations. Animate on parent `.group` hover. */
 export function ServiceVisual({ kind, className, dark = false }: { kind: V; className?: string; dark?: boolean }) {
   const line = dark ? "bg-lav/20" : "bg-ink/10";
-  const card = dark ? "bg-lav/10 ring-1 ring-lav/15" : "bg-paper ring-1 ring-ink/[0.06] shadow-[0_18px_40px_-24px_rgba(13,28,66,.45)]";
+  const card = dark ? "bg-lav/10 ring-1 ring-lav/15" : "bg-paper ring-1 ring-ink/[0.06] shadow-[0_18px_40px_-24px_rgb(var(--rgb-ink)/.45)]";
   return (
     <div aria-hidden className={cn("relative aspect-[4/3] w-full overflow-hidden", className)}>
       {kind === "design" && (
@@ -56,7 +56,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
       {kind === "commerce" && (
         <>
           <div className={cn("absolute left-[16%] top-[14%] h-[70%] w-[38%] rounded-md p-2.5", card, T, "group-hover:-translate-y-2")}>
-            <div className="h-[62%] rounded bg-[radial-gradient(circle_at_40%_35%,#c9d4ff,#5B7DC4_45%,#22396F)]" />
+            <div className="h-[62%] rounded bg-[radial-gradient(circle_at_40%_35%,var(--color-mist),var(--color-peri)_45%,var(--color-deep))]" />
             <div className={cn("mt-2 h-2 w-2/3 rounded-full", line)} />
             <div className="mt-2 h-4 w-full rounded-full bg-deep" />
           </div>

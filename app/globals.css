@@ -287,8 +287,41 @@ body::-webkit-scrollbar {
 }
 
 /* Rounded, inset "panel" sections */
+/* RGB channels of the brand tokens, for translucent shadows/glows: rgb(var(--rgb-ink)/.4) */
+:root {
+  --rgb-ink: 13 28 66;
+  --rgb-deep: 34 57 111;
+  --rgb-night: 1 7 54;
+  --rgb-lav: 253 246 225;
+  --rgb-peri: 91 125 196;
+}
+
+/* ── Phone palette: forest & sage with gold ─────────────────────────────
+   Phones get their own palette — deep forest green, soft sage and the same
+   gold. Every surface, text colour, shadow and logo stroke follows these
+   tokens, so the whole site re-skins below 768px; tablets & desktop keep
+   midnight, navy and cream. */
+@media (max-width: 767.98px) {
+  :root {
+    --color-deep: #1F5A3F; /* forest — primary, buttons, logo arc */
+    --color-peri: #7DB592; /* light green — accents on dark */
+    --color-muted: #8AA796; /* sage grey */
+    --color-mist: #C9D8CB; /* pale sage */
+    --color-lav: #EAF3E5; /* light sage — page background, text on dark */
+    --color-paper: #F6FAF2; /* panel surface */
+    --color-ink: #0F2E21; /* dark green — body text, logo arc */
+    --color-night: #071C13; /* deepest green — dark sections */
+    --color-gold-deep: #8A6820; /* a touch deeper for contrast on sage */
+    --rgb-ink: 15 46 33;
+    --rgb-deep: 31 90 63;
+    --rgb-night: 7 28 19;
+    --rgb-lav: 234 243 229;
+    --rgb-peri: 125 181 146;
+  }
+}
+
 @utility panel {
   margin-inline: clamp(0.5rem, 1.2vw, 1rem);
   border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  overflow: hidden;
+  overflow: clip;
 }

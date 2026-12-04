@@ -11,8 +11,8 @@ export function LogoMark({ className, mono = false }: { className?: string; mono
   const c = MARK_COLORS[mono ? "dark" : "light"];
   return (
     <svg viewBox={MARK.viewBox} className={className} aria-hidden="true" focusable="false">
-      <path d={MARK.top} fill="none" stroke={mono ? "currentColor" : c.top} strokeWidth={MARK.stroke} />
-      <path d={MARK.bottom} fill="none" stroke={mono ? "currentColor" : c.bottom} strokeOpacity={mono ? 0.62 : 1} strokeWidth={MARK.stroke} />
+      <path d={MARK.top} fill="none" style={{ stroke: mono ? "currentColor" : "var(--color-deep)" }} strokeWidth={MARK.stroke} />
+      <path d={MARK.bottom} fill="none" style={{ stroke: mono ? "currentColor" : "var(--color-ink)" }} strokeOpacity={mono ? 0.62 : 1} strokeWidth={MARK.stroke} />
       <circle {...MARK.dot} fill={c.dot} />
     </svg>
   );

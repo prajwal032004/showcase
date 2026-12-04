@@ -287,7 +287,7 @@ export function ContextMenu() {
           exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           style={{ left: pos.x, top: pos.y, transformOrigin: "top left" }}
-          className="fixed z-[250] w-64 overflow-hidden rounded-2xl border border-ink/[0.08] bg-paper/95 p-1.5 text-sm text-ink shadow-[0_24px_60px_-20px_rgba(13,28,66,.45),0_2px_6px_-2px_rgba(13,28,66,.12)] backdrop-blur-xl"
+          className="fixed z-[250] w-64 overflow-hidden rounded-2xl border border-ink/[0.08] bg-paper/95 p-1.5 text-sm text-ink shadow-[0_24px_60px_-20px_rgb(var(--rgb-ink)/.45),0_2px_6px_-2px_rgb(var(--rgb-ink)/.12)] backdrop-blur-xl"
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="flex items-center gap-2 px-2.5 pb-2 pt-1.5">

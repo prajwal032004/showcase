@@ -82,7 +82,7 @@ export function RouteTransition() {
         <motion.div
           key={i}
           className="h-full flex-1"
-          style={{ marginLeft: i ? -1 : 0, background: i % 2 ? "#22396F" : "#2A4479" }}
+          style={{ marginLeft: i ? -1 : 0, background: i % 2 ? "var(--color-deep)" : "var(--color-deep)" }}
           initial={false}
           animate={{ y }}
           transition={phase === "idle" ? { duration: 0 } : { duration: phase === "cover" ? 0.5 : 0.75, ease: CURTAIN, delay: i * 0.05 }}

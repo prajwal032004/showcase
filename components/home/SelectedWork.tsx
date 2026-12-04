@@ -47,9 +47,9 @@ function LogoProgress({ refs, className }: { refs: ReturnType<typeof useLogoProg
         </linearGradient>
       </defs>
       {/* faint track */}
-      <path d={MARK.top} fill="none" stroke="rgba(253,246,225,.1)" strokeWidth={MARK.stroke} />
-      <path d={MARK.bottom} fill="none" stroke="rgba(253,246,225,.1)" strokeWidth={MARK.stroke} />
-      <circle {...MARK.dot} fill="none" stroke="rgba(253,246,225,.14)" strokeWidth=".6" />
+      <path d={MARK.top} fill="none" stroke="rgb(var(--rgb-lav)/.1)" strokeWidth={MARK.stroke} />
+      <path d={MARK.bottom} fill="none" stroke="rgb(var(--rgb-lav)/.1)" strokeWidth={MARK.stroke} />
+      <circle {...MARK.dot} fill="none" stroke="rgb(var(--rgb-lav)/.14)" strokeWidth=".6" />
       {/* progress, in logo order */}
       <path ref={refs.top} d={MARK.top} fill="none" stroke={`url(#${gid})`} strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1 }} />
       <path ref={refs.bottom} d={MARK.bottom} fill="none" stroke={`url(#${gid})`} strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1 }} />
@@ -159,9 +159,9 @@ export function SelectedWork() {
     >
       {/* Atmosphere */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_40%,rgba(34,57,111,.6),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_40%,rgb(var(--rgb-deep)/.6),transparent_70%)]" />
         <div className="absolute -left-40 bottom-[-20%] size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.12),transparent_65%)]" />
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(253,246,225,.025)_0_1px,transparent_1px_120px)]" />
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgb(var(--rgb-lav)/.025)_0_1px,transparent_1px_120px)]" />
       </div>
       {isDesktop && <WorkParticles velocity={velocity} />}
 
@@ -224,7 +224,7 @@ export function SelectedWork() {
           <svg viewBox={MARK.viewBox} className="size-14" aria-hidden>
             <path d={MARK.top} fill="none" stroke="#E2C276" strokeWidth={MARK.stroke} />
             <path d={MARK.bottom} fill="none" stroke="#B8913F" strokeWidth={MARK.stroke} />
-            <circle {...MARK.dot} fill="#FDF6E1" />
+            <circle {...MARK.dot} style={{ fill: "var(--color-lav)" }} />
           </svg>
           <p className="mt-6 font-display text-3xl font-light tracking-[-0.04em] text-lav lg:text-4xl">More in the showcase.</p>
           <ButtonLink href="/showcase" icon variant="light" className="mt-6 self-start">

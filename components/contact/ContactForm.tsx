@@ -406,7 +406,7 @@ function Field({ name, label, value, onChange, onBlur, error, required, optional
   const valid = !error && value.trim().length > 0;
   const cls = cn(
     "peer w-full rounded-2xl border bg-paper px-4 text-[0.98rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-ink/35",
-    "focus:border-deep focus:shadow-[0_0_0_4px_rgba(34,57,111,.12)]",
+    "focus:border-deep focus:shadow-[0_0_0_4px_rgb(var(--rgb-deep)/.12)]",
     error ? "border-[#b4405a]/70" : "border-ink/12 hover:border-ink/25",
     multiline ? "py-3.5 leading-relaxed" : "h-13"
   );
@@ -510,7 +510,7 @@ function ChoiceGroup({
               key={o}
               className={cn(
                 "relative cursor-pointer select-none rounded-full border px-4 py-2.5 text-sm transition-all duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-peri",
-                checked ? "border-deep bg-deep text-lav shadow-[0_8px_20px_-10px_rgba(34,57,111,.8)]" : "border-ink/12 bg-paper text-ink/75 hover:border-deep/40 hover:text-ink",
+                checked ? "border-deep bg-deep text-lav shadow-[0_8px_20px_-10px_rgb(var(--rgb-deep)/.8)]" : "border-ink/12 bg-paper text-ink/75 hover:border-deep/40 hover:text-ink",
                 error && !checked && "border-[#b4405a]/40"
               )}
             >

@@ -30,7 +30,7 @@ export default function ContactPage() {
         intro="Tell us what you're building, what you need and where you'd like to go. We'll take it from there."
         className="pb-12 sm:pb-16"
       />
-      <section aria-label="Contact form and details" className="bg-lav pb-28 sm:pb-36">
+      <section aria-label="Contact form and details" className="panel relative my-3 bg-paper pb-24 pt-14 ring-1 ring-inset ring-gold/15 sm:pb-32 sm:pt-16">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7 xl:col-span-8">
             <ProjectPlanner />
@@ -40,7 +40,7 @@ export default function ContactPage() {
           </div>
           <aside className="lg:col-span-5 xl:col-span-4" aria-label="Other ways to reach us">
             <div className="space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-[2rem] bg-deep p-8 text-lav">
+              <div className="rounded-[2rem] bg-night p-8 text-lav ring-1 ring-gold-soft/20">
                 <p className="eyebrow text-lav/55">Email us directly</p>
                 <CopyEmail />
                 <p className="mt-6 text-sm leading-relaxed text-lav/65">{site.location}</p>

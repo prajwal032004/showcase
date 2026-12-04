@@ -63,7 +63,7 @@ export function PreviewModal() {
             </div>
           </div>
 
-          <div className="relative mt-8 grid min-h-[min(60vh,560px)] place-items-center overflow-hidden rounded-xl bg-[linear-gradient(150deg,#BFC6D655,#FDF6E1)] p-4 sm:p-10">
+          <div className="relative mt-8 grid min-h-[min(60vh,560px)] place-items-center overflow-hidden rounded-xl bg-[linear-gradient(150deg,#BFC6D655,var(--color-lav))] p-4 sm:p-10">
             <div className="grid-lines absolute inset-0 opacity-50" />
             <AnimatePresence mode="wait">
               <motion.div

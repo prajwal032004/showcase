@@ -12,6 +12,10 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /** Transparent, line-by-line breakdown of the starting price (values live in lib/site.ts). */
+/** Brand hexes (kept as hex in lib/site.ts for OG images) → theme variables, so phones get the green palette. */
+const TONE_VARS: Record<string, string> = { "#22396F": "var(--color-deep)", "#010736": "var(--color-night)", "#0D1C42": "var(--color-ink)" };
+const tone = (c: string) => TONE_VARS[c.toUpperCase()] ?? c;
+
 export function PriceBreakdown() {
   const items = pricing.breakdown;
   const total = items.reduce((s, i) => s + i.amount, 0);
@@ -20,7 +24,7 @@ export function PriceBreakdown() {
   const focus = hover ?? open;
 
   return (
-    <section id="breakdown" aria-labelledby="breakdown-title" className="scroll-mt-24 bg-lav py-24 sm:py-32">
+    <section id="breakdown" aria-labelledby="breakdown-title" className="panel relative my-3 scroll-mt-24 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -48,9 +52,9 @@ export function PriceBreakdown() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.9, ease: EASE, delay: i * 0.06 }}
                   className="relative h-full origin-left transition-opacity duration-300"
-                  style={{ width: `${(it.amount / total) * 100}%`, background: it.color, opacity: focus && focus !== it.id ? 0.35 : 1 }}
+                  style={{ width: `${(it.amount / total) * 100}%`, background: tone(it.color), opacity: focus && focus !== it.id ? 0.35 : 1 }}
                 >
-                  <span className="absolute inset-0 grid place-items-center font-mono text-[0.65rem] font-medium text-white [text-shadow:0_1px_2px_rgba(1,7,54,.6)]">
+                  <span className="absolute inset-0 grid place-items-center font-mono text-[0.65rem] font-medium text-white [text-shadow:0_1px_2px_rgb(var(--rgb-night)/.6)]">
                     {Math.round((it.amount / total) * 100)}%
                   </span>
                 </motion.button>
@@ -75,7 +79,7 @@ export function PriceBreakdown() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-lav/60 sm:px-6"
                     >
-                      <span className="size-3 shrink-0 rounded-full" style={{ background: it.color }} aria-hidden />
+                      <span className="size-3 shrink-0 rounded-full" style={{ background: tone(it.color) }} aria-hidden />
                       <span className="flex-1">
                         <span className="font-medium text-ink">{it.label}</span>
                         {"provider" in it && it.provider && (
@@ -100,7 +104,7 @@ export function PriceBreakdown() {
                             <ul className="space-y-1.5 text-[0.95rem] text-ink/65">
                               {it.details.map((d) => (
                                 <li key={d} className="flex gap-2">
-                                  <span className="text-peri">—</span>
+                                  <span className="text-gold">—</span>
                                   {d}
                                 </li>
                               ))}

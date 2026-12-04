@@ -1,7 +1,7 @@
 import { site } from "./site";
 import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
 
-export const projectTypes = ["Business website", "Landing page", "Portfolio", "Website redesign", "Web application", "Consultation", "Other"] as const;
+export const projectTypes = ["Business website", "Landing page", "Portfolio", "Website redesign", "Consultation", "Other"] as const;
 export const budgets = ["₹15,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "₹1,00,000+", "Need guidance"] as const;
 export const timelines = ["ASAP", "Within 2 weeks", "Within a month", "1–3 months", "Flexible"] as const;
 

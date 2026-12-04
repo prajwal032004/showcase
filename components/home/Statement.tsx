@@ -37,10 +37,10 @@ function StrategyIcon() {
       {[0, 90, 180, 270].map((a) => {
         const [x0, y0] = pt(46, a);
         const [x1, y1] = pt(56, a);
-        return <line key={a} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#0D1C42" strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />;
+        return <line key={a} x1={x0} y1={y0} x2={x1} y2={y1} style={{ stroke: "var(--color-ink)" }} strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />;
       })}
-      <path d={TOP(30)} fill="none" stroke="#22396F" strokeWidth="11" />
-      <path d={BOT(30)} fill="none" stroke="#0D1C42" strokeWidth="11" />
+      <path d={TOP(30)} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth="11" />
+      <path d={BOT(30)} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth="11" />
       <line x1="60" y1="52" x2="60" y2="68" stroke="#C9A24E" strokeOpacity=".0" strokeWidth="1" className="transition-[stroke-opacity] duration-500 group-hover:[stroke-opacity:.8]" />
       <line x1="52" y1="60" x2="68" y2="60" stroke="#C9A24E" strokeOpacity=".0" strokeWidth="1" className="transition-[stroke-opacity] duration-500 group-hover:[stroke-opacity:.8]" />
       <g
@@ -61,10 +61,10 @@ function CraftIcon() {
     <svg viewBox="0 0 120 120" className="size-full overflow-visible" aria-hidden>
       <line x1={sx0} y1={sy0} x2={sx1} y2={sy1} stroke="#E2C276" strokeWidth="3" strokeLinecap="round" className="opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
       <g className={`${T} group-hover:[transform:translate(-4px,-5px)]`}>
-        <path d={TOP(31)} fill="none" stroke="#22396F" strokeWidth="12" />
+        <path d={TOP(31)} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth="12" />
       </g>
       <g className={`${T} group-hover:[transform:translate(3px,6px)]`}>
-        <path d={BOT(31)} fill="none" stroke="#0D1C42" strokeWidth="12" />
+        <path d={BOT(31)} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth="12" />
         <circle cx={pt(46, -36)[0]} cy={pt(46, -36)[1]} r="7" fill="url(#iconGold)" />
       </g>
       {[
@@ -94,9 +94,9 @@ function PerformIcon() {
         const a = 218 - i * 25.6;
         const [x0, y0] = pt(46, a);
         const [x1, y1] = pt(i % 5 ? 50 : 53, a);
-        return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#0D1C42" strokeOpacity=".35" strokeWidth={i % 5 ? 1.2 : 2} strokeLinecap="round" />;
+        return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} style={{ stroke: "var(--color-ink)" }} strokeOpacity=".35" strokeWidth={i % 5 ? 1.2 : 2} strokeLinecap="round" />;
       })}
-      <path d={full} fill="none" stroke="#0D1C42" strokeOpacity=".1" strokeWidth="9" />
+      <path d={full} fill="none" style={{ stroke: "var(--color-ink)" }} strokeOpacity=".1" strokeWidth="9" />
       <path
         d={full}
         fill="none"
@@ -107,7 +107,7 @@ function PerformIcon() {
         className="[stroke-dashoffset:72] transition-[stroke-dashoffset] duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:[stroke-dashoffset:0]"
       />
       <g className="origin-center rotate-[-110deg] transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:rotate-[105deg]" style={{ transformBox: "view-box", transformOrigin: "60px 60px" }}>
-        <path d="M58.6 60 L60 26 L61.4 60Z" fill="#0D1C42" />
+        <path d="M58.6 60 L60 26 L61.4 60Z" style={{ fill: "var(--color-ink)" }} />
       </g>
       <circle cx="60" cy="60" r="7" fill="url(#iconGold)" />
     </svg>
@@ -146,7 +146,7 @@ export function Statement() {
   }, []);
 
   return (
-    <section ref={root} id="statement" aria-labelledby="statement-title" className="relative isolate overflow-hidden bg-lav pb-20 pt-28 sm:pb-28 sm:pt-40">
+    <section ref={root} id="statement" aria-labelledby="statement-title" className="panel relative isolate my-3 overflow-hidden bg-paper pb-20 pt-24 ring-1 ring-inset ring-gold/15 sm:pb-28 sm:pt-32">
       {/* Shared gradients for the icons */}
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
@@ -170,7 +170,7 @@ export function Statement() {
             {[MARK.top, MARK.bottom].map((d, i) => (
               <g key={i}>
                 <path d={d} fill="none" stroke="#C9A24E" strokeOpacity=".45" strokeWidth={MARK.stroke} />
-                <path d={d} fill="none" stroke="#FDF6E1" strokeWidth={MARK.stroke - 0.35} />
+                <path d={d} fill="none" style={{ stroke: "var(--color-lav)" }} strokeWidth={MARK.stroke - 0.35} />
               </g>
             ))}
             <circle {...MARK.dot} fill="none" stroke="#C9A24E" strokeOpacity=".5" strokeWidth=".18" />
@@ -195,8 +195,8 @@ export function Statement() {
             />
             <p className="mt-8 flex items-center gap-3 text-sm text-ink/55">
               <svg viewBox={MARK.viewBox} className="size-5" aria-hidden>
-                <path d={MARK.top} fill="none" stroke="#22396F" strokeWidth={MARK.stroke} />
-                <path d={MARK.bottom} fill="none" stroke="#0D1C42" strokeWidth={MARK.stroke} />
+                <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} />
+                <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} />
                 <circle {...MARK.dot} fill="#C9A24E" />
               </svg>
               Crafto Studio · design &amp; development, made by hand
@@ -209,7 +209,7 @@ export function Statement() {
           {PILLARS.map(({ t, d, Icon }, i) => (
             <article
               key={t}
-              className="group relative overflow-hidden rounded-[1.75rem] bg-paper p-7 ring-1 ring-gold/25 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-34px_rgba(13,28,66,.4)] sm:p-8"
+              className="group relative overflow-hidden rounded-[1.75rem] bg-paper p-7 ring-1 ring-gold/25 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-34px_rgb(var(--rgb-ink)/.4)] sm:p-8"
             >
               {/* guilloché corner ornament */}
               <svg viewBox="0 0 100 100" className="pointer-events-none absolute -right-10 -top-10 size-44 opacity-[0.16] transition-[opacity,transform] duration-700 group-hover:rotate-12 group-hover:opacity-30" aria-hidden>
@@ -222,7 +222,7 @@ export function Statement() {
               <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-gold/0 transition-[box-shadow] duration-500 group-hover:ring-gold/50" />
 
               <div className="flex items-start justify-between">
-                <div className="relative size-24 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFFCF3,#F3E7C6)] p-3 shadow-[inset_0_0_0_1px_rgba(201,162,78,.35),0_14px_30px_-18px_rgba(13,28,66,.35)] sm:size-28">
+                <div className="relative size-24 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--color-paper),#F3E7C6)] p-3 shadow-[inset_0_0_0_1px_rgba(201,162,78,.35),0_14px_30px_-18px_rgb(var(--rgb-ink)/.35)] sm:size-28">
                   <Icon />
                 </div>
                 <span className="font-mono text-xs tracking-[0.2em] text-gold-deep">0{i + 1}</span>
@@ -244,7 +244,7 @@ export function Statement() {
         <Marquee
           reverse
           duration={46}
-          className="font-display text-[clamp(1.8rem,3vw,4.2rem)] font-extralight italic tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(13,28,66,.35)]"
+          className="font-display text-[clamp(1.8rem,3vw,4.2rem)] font-extralight italic tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgb(var(--rgb-ink)/.35)]"
           items={["Hand-crafted", "Static & secure", "Fast", "Responsive", "SEO-ready", "Delivered on time"]}
         />
       </div>

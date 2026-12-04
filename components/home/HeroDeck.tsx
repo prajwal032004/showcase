@@ -73,8 +73,8 @@ export function HeroDeck() {
             >
               <article
                 className={cn(
-                  "relative overflow-hidden rounded-[1.75rem] p-5 shadow-[0_30px_60px_-28px_rgba(13,28,66,.55)] ring-1 sm:p-6",
-                  c.dark ? "bg-[linear-gradient(150deg,#22396F,#0D1C42_60%,#010736)] text-lav ring-gold-soft/30" : "bg-paper text-ink ring-gold/40"
+                  "relative overflow-hidden rounded-[1.75rem] p-5 shadow-[0_30px_60px_-28px_rgb(var(--rgb-ink)/.55)] ring-1 sm:p-6",
+                  c.dark ? "bg-[linear-gradient(150deg,var(--color-deep),var(--color-ink)_60%,var(--color-night))] text-lav ring-gold-soft/30" : "bg-paper text-ink ring-gold/40"
                 )}
               >
                 <div className="pointer-events-none absolute -right-12 -top-16 size-44 rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.35),transparent_65%)]" />
@@ -131,7 +131,7 @@ function Art({ kind, dark }: { kind: Card["art"]; dark: boolean }) {
           <div className="h-1.5 w-24 rounded-full bg-ink/15" />
           <div className="mt-2 h-5 w-16 rounded-full bg-gold" />
         </div>
-        <div className="absolute bottom-3 right-4 top-8 w-[38%] rounded-xl bg-[linear-gradient(140deg,#22396F,#0D1C42)]">
+        <div className="absolute bottom-3 right-4 top-8 w-[38%] rounded-xl bg-[linear-gradient(140deg,var(--color-deep),var(--color-ink))]">
           <span className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-soft" />
         </div>
       </div>
@@ -149,10 +149,10 @@ function Art({ kind, dark }: { kind: Card["art"]; dark: boolean }) {
     );
   if (kind === "landing")
     return (
-      <div className={cn(box, "flex flex-col items-center justify-center bg-[linear-gradient(160deg,#F6EBCB,#FDF6E1)] ring-1 ring-ink/5")}>
+      <div className={cn(box, "flex flex-col items-center justify-center bg-[linear-gradient(160deg,#F6EBCB,var(--color-lav))] ring-1 ring-ink/5")}>
         <div className="h-3 w-36 rounded-full bg-ink/80" />
         <div className="mt-2 h-1.5 w-28 rounded-full bg-ink/15" />
-        <div className="mt-3 h-6 w-24 rounded-full bg-deep shadow-[0_8px_20px_-8px_rgba(34,57,111,.8)]" />
+        <div className="mt-3 h-6 w-24 rounded-full bg-deep shadow-[0_8px_20px_-8px_rgb(var(--rgb-deep)/.8)]" />
       </div>
     );
   if (kind === "mobile")

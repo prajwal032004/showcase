@@ -123,7 +123,7 @@ export function Footer() {
       </div>
 
       <div aria-hidden className="pointer-events-none relative -mb-[0.18em] select-none overflow-hidden">
-        <p className="whitespace-nowrap text-center font-display text-[25vw] font-extralight leading-[0.8] tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(253,246,225,.16)]">
+        <p className="whitespace-nowrap text-center font-display text-[25vw] font-extralight leading-[0.8] tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgb(var(--rgb-lav)/.16)]">
           {site.wordmark}
         </p>
       </div>

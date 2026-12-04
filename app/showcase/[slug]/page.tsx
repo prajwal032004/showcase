@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article data-project-slug={p.slug}>
-      <header className="relative overflow-hidden bg-lav pb-16 pt-32 sm:pt-40">
+      <header className="panel relative mt-2 bg-paper pb-16 pt-32 ring-1 ring-inset ring-gold/15 sm:pt-40">
         <div className="container-x">
           <Link href="/showcase" className="group inline-flex items-center gap-2 text-sm text-ink/60 hover:text-deep">
             <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden /> Back to showcase
@@ -65,9 +65,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
-      <section aria-label="Desktop and mobile preview" className="bg-lav pb-24">
+      <section aria-label="Desktop and mobile preview" className="pb-16 pt-10 sm:pb-24">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-[2rem] p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, #BFC6D6 55%, #8A96B4)` }}>
+          <div className="relative overflow-hidden rounded-[2rem] p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, var(--color-mist) 55%, var(--color-muted))` }}>
             <div className="grid-lines absolute inset-0 opacity-40" aria-hidden />
             <div className="relative">
               <DesktopMockup project={p} />
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </section>
 
       {p.media?.gallery?.length ? (
-        <section aria-label="More screens" className="bg-lav pb-24">
+        <section aria-label="More screens" className="pb-16 sm:pb-24">
           <div className="container-x grid gap-6 md:grid-cols-2">
             {p.media.gallery.map((src, i) => (
               <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-3xl ring-1 ring-ink/[0.06]" data-ctx-image>
@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : null}
 
-      <section aria-labelledby="overview" className="bg-paper py-24 sm:py-32">
+      <section aria-labelledby="overview" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="01">Overview</SectionLabel>

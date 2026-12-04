@@ -5,8 +5,9 @@ import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/hooks";
 import { SectionLabel } from "./Section";
 import { cn } from "@/lib/utils";
+import { MARK } from "@/lib/brand";
 
-/** Editorial page header with masked line reveal and floating architectural blocks. */
+/** Editorial page header (framed panel) with masked line reveal and the Crafto mark split into floating pieces. */
 export function PageHero({
   label,
   title,
@@ -17,7 +18,7 @@ export function PageHero({
 }: {
   label: string;
   title: string[];
-  /** index of the line rendered in italic indigo */
+  /** index of the line rendered in italic gold */
   accent?: number;
   intro?: string;
   children?: React.ReactNode;
@@ -41,13 +42,27 @@ export function PageHero({
   }, []);
 
   return (
-    <section ref={root} className={cn("relative overflow-hidden bg-lav pb-20 pt-36 sm:pb-28 sm:pt-44", className)}>
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" aria-hidden />
-      <div className="pointer-events-none absolute right-[4%] top-28 hidden h-[60%] w-[34%] lg:block" aria-hidden>
-        <div data-ph-block className="absolute right-0 top-[10%] h-20 w-[78%] rounded-md bg-deep shadow-[0_30px_60px_-30px_rgba(34,57,111,.8)]" />
-        <div data-ph-block className="absolute right-0 top-[34%] h-20 w-[54%] rounded-md bg-peri shadow-[0_30px_60px_-30px_rgba(91,125,196,.8)]" />
-        <div data-ph-block className="absolute right-0 top-[58%] h-20 w-[30%] rounded-md bg-muted" />
-        <div data-ph-block className="absolute right-[38%] top-[60%] size-16 rounded-full bg-deep" />
+    <section ref={root} className={cn("panel relative isolate mt-2 overflow-hidden bg-paper pb-20 pt-36 ring-1 ring-inset ring-gold/15 sm:pb-28 sm:pt-44", className)}>
+      <div className="grid-lines pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" aria-hidden />
+      <div className="pointer-events-none absolute -right-24 top-0 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.25),transparent_62%)]" aria-hidden />
+      {/* The mark, split into its pieces — each drifts at its own parallax speed */}
+      <div className="pointer-events-none absolute right-[5%] top-1/2 hidden aspect-square w-[min(30vw,26rem)] -translate-y-[42%] lg:block" aria-hidden>
+        <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible drop-shadow-[0_30px_40px_rgb(var(--rgb-ink)/.25)]">
+          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} />
+        </svg>
+        <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible drop-shadow-[0_30px_40px_rgb(var(--rgb-night)/.3)]">
+          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} />
+        </svg>
+        <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible">
+          <defs>
+            <radialGradient id="ph-sphere" cx="35%" cy="30%" r="75%">
+              <stop offset="0" stopColor="#FFF3CF" />
+              <stop offset=".55" stopColor="#C9A24E" />
+              <stop offset="1" stopColor="#7A5A1C" />
+            </radialGradient>
+          </defs>
+          <circle {...MARK.dot} fill="url(#ph-sphere)" />
+        </svg>
       </div>
       <div className="container-x relative">
         <div data-ph-fade>
@@ -56,7 +71,7 @@ export function PageHero({
         <h1 className="display-xl mt-8 max-w-[92rem] text-[clamp(2.6rem,5.4vw,9.5rem)]!">
           {title.map((l, i) => (
             <span key={i} className="mask-line">
-              <span data-ph-line className={cn("block origin-bottom-left", i === accent && "font-extralight italic text-deep")}>
+              <span data-ph-line className={cn("block origin-bottom-left", i === accent && "font-extralight italic text-gold-deep")}>
                 {l}
               </span>
             </span>

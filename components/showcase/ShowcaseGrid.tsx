@@ -44,13 +44,13 @@ export function ShowcaseGrid() {
   };
 
   return (
-    <section aria-labelledby="grid-title" className="bg-lav pb-28 sm:pb-36">
+    <section aria-labelledby="grid-title" className="panel relative my-3 bg-paper pb-24 pt-14 ring-1 ring-inset ring-gold/15 sm:pb-32 sm:pt-16">
       <h2 id="grid-title" className="sr-only">
         Projects
       </h2>
       <div className="container-x">
         <div className="sticky top-20 z-20 mb-12 sm:top-24">
-          <div className="flex flex-col gap-3 rounded-[1.75rem] bg-paper/90 p-2 shadow-[0_18px_50px_-28px_rgba(13,28,66,.5)] ring-1 ring-ink/[0.06] backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 rounded-[1.75rem] bg-paper/90 p-2 shadow-[0_18px_50px_-28px_rgb(var(--rgb-ink)/.5)] ring-1 ring-ink/[0.06] backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
             <div role="toolbar" aria-label="Filter projects by category" className="no-scrollbar flex gap-1 overflow-x-auto">
               {categories.map((c) => {
                 const on = active === c;

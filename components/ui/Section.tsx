@@ -20,7 +20,7 @@ export function Marquee({ items, className, duration = 38, reverse = false }: { 
           <svg viewBox={MARK.viewBox} className="size-[0.55em] opacity-60" aria-hidden>
             <path d={MARK.top} fill="none" stroke="currentColor" strokeWidth={MARK.stroke} />
             <path d={MARK.bottom} fill="none" stroke="currentColor" strokeOpacity={0.6} strokeWidth={MARK.stroke} />
-            <circle {...MARK.dot} fill="var(--color-gold)" />
+            <circle {...MARK.dot} style={{ fill: "var(--color-gold)" }} />
           </svg>
         </span>
       ))}

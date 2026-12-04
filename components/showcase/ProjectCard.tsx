@@ -28,7 +28,7 @@ export function ProjectCard({
         className="relative overflow-hidden rounded-3xl p-[6%] pb-[8%] transition-[background-color] duration-700"
         style={{
           background: dark
-            ? `linear-gradient(150deg, ${project.theme.soft}40, rgba(34,57,111,.55) 58%, rgba(1,7,54,.7))`
+            ? `linear-gradient(150deg, ${project.theme.soft}40, rgb(var(--rgb-deep)/.55) 58%, rgb(var(--rgb-night)/.7))`
             : `linear-gradient(150deg, ${project.theme.soft}55, #BFC6D666 60%, #8A96B455)`,
         }}
       >

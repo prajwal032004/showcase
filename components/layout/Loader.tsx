@@ -121,9 +121,9 @@ export function Loader() {
               transition={{ duration: 1.15, ease: CURTAIN, delay: 0.12 }}
               aria-hidden
             >
-              <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_44%,rgba(34,57,111,.6),transparent_72%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_44%,rgb(var(--rgb-deep)/.6),transparent_72%)]" />
               <div className="absolute inset-0 bg-[radial-gradient(30%_25%_at_50%_42%,rgba(226,194,118,.12),transparent_70%)]" />
-              <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgba(253,246,225,.018)_0_1px,transparent_1px_10px)]" />
+              <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(var(--rgb-lav)/.018)_0_1px,transparent_1px_10px)]" />
             </motion.div>
           ))}
 

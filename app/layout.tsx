@@ -58,7 +58,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: site.themeColor,
+  // Phones use the forest palette, larger screens the navy one
+  themeColor: [
+    { media: "(max-width: 767.98px)", color: "#071C13" },
+    { color: site.themeColor },
+  ],
   width: "device-width",
   initialScale: 1,
 };

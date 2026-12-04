@@ -68,7 +68,7 @@ export function ChatLauncher() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.97 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-[15rem] rounded-2xl rounded-br-md bg-paper px-4 py-3 text-left text-sm text-ink/80 shadow-[0_20px_50px_-20px_rgba(13,28,66,.5)] ring-1 ring-ink/[0.06]"
+              className="max-w-[15rem] rounded-2xl rounded-br-md bg-paper px-4 py-3 text-left text-sm text-ink/80 shadow-[0_20px_50px_-20px_rgb(var(--rgb-ink)/.5)] ring-1 ring-ink/[0.06]"
             >
               <span className="font-medium text-ink">Planning a website?</span> Describe it and get an instant estimate.
             </motion.button>
@@ -84,9 +84,9 @@ export function ChatLauncher() {
           transition={{ duration: 0.6, ease: [0.34, 1.4, 0.64, 1], delay: 0.8 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.94 }}
-          className="group relative grid size-14 place-items-center rounded-full bg-deep text-lav shadow-[0_16px_40px_-12px_rgba(34,57,111,.9)]"
+          className="group relative grid size-14 place-items-center rounded-full bg-deep text-lav shadow-[0_16px_40px_-12px_rgb(var(--rgb-deep)/.9)]"
         >
-          <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#5B7DC4,#22396F,#BFC6D6,#5B7DC4)] opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70" aria-hidden />
+          <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,var(--color-peri),var(--color-deep),var(--color-mist),var(--color-peri))] opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70" aria-hidden />
           <span className="absolute inset-0 rounded-full bg-deep" aria-hidden />
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

@@ -22,7 +22,7 @@ export default function ShowcasePage() {
         intro="Explore the digital experiences, concepts and designs that define our approach."
       >
         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper/70 px-4 py-2 text-sm text-ink/65">
-          <span className="size-1.5 rounded-full bg-peri" />
+          <span className="size-1.5 rounded-full bg-gold" />
           The projects below are design concepts. Client work will be added as it launches.
         </p>
       </PageHero>

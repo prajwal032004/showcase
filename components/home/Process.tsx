@@ -149,7 +149,7 @@ export function Process() {
   const step = process[active];
 
   return (
-    <section ref={section} id="process" aria-labelledby="process-title" className="relative isolate overflow-hidden bg-lav py-24 sm:py-32 lg:flex lg:h-[100svh] lg:items-center lg:pb-6 lg:pt-[var(--nav-safe)]">
+    <section ref={section} id="process" aria-labelledby="process-title" className="panel relative isolate overflow-hidden bg-paper py-20 ring-1 ring-inset ring-gold/15 sm:py-28 lg:flex lg:h-[100svh] lg:items-center lg:pb-6 lg:pt-[var(--nav-safe)]">
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
           <radialGradient id="procDot" cx=".35" cy=".3" r=".8">
@@ -227,8 +227,8 @@ export function Process() {
               <path d={MARK.bottom} fill="none" stroke="#EFE3C2" strokeWidth={MARK.stroke} />
               <circle {...MARK.dot} fill="#EFE3C2" />
               {/* the logo builds itself in logo order: royal top piece, navy lower piece… */}
-              <path ref={topRail} d={MARK.top} fill="none" stroke="#22396F" strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1, opacity: 0 }} />
-              <path ref={botRail} d={MARK.bottom} fill="none" stroke="#0D1C42" strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1, opacity: 0 }} />
+              <path ref={topRail} d={MARK.top} fill="none" strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ stroke: "var(--color-deep)", strokeDashoffset: 1, opacity: 0 }} />
+              <path ref={botRail} d={MARK.bottom} fill="none" strokeWidth={MARK.stroke} pathLength={1} strokeDasharray="1" style={{ stroke: "var(--color-ink)", strokeDashoffset: 1, opacity: 0 }} />
               {/* …with a fine gold seam tracing the centre as it goes */}
               <path ref={topSeam} d={MARK.top} fill="none" stroke="url(#procGold)" strokeWidth=".45" strokeLinecap="round" pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1, opacity: 0 }} />
               <path ref={botSeam} d={MARK.bottom} fill="none" stroke="url(#procGold)" strokeWidth=".45" strokeLinecap="round" pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: 1, opacity: 0 }} />
@@ -242,7 +242,7 @@ export function Process() {
               {/* step nodes */}
               {NODES.slice(0, 3).map(([x, y], i) => (
                 <g key={i}>
-                  <circle cx={x} cy={y} r="1.8" fill={active >= i ? "url(#procDot)" : "#FDF6E1"} stroke={active >= i ? "#FFF3CF" : "#C9A24E"} strokeWidth=".35" style={{ transition: "fill .5s, stroke .5s" }} />
+                  <circle cx={x} cy={y} r="1.8" fill={active >= i ? "url(#procDot)" : "var(--color-lav)"} stroke={active >= i ? "#FFF3CF" : "#C9A24E"} strokeWidth=".35" style={{ transition: "fill .5s, stroke .5s" }} />
                   {active === i && <circle cx={x} cy={y} r="1.8" fill="none" stroke="#E2C276" strokeWidth=".3" className="animate-ping origin-center [transform-box:fill-box]" />}
                 </g>
               ))}
@@ -268,7 +268,7 @@ export function Process() {
             ))}
 
             {/* the step icon, inside the C */}
-            <div className="absolute grid size-[24%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper shadow-[0_24px_50px_-26px_rgba(13,28,66,.45),inset_0_0_0_1px_rgba(201,162,78,.35)]" style={{ left: `${(20.8 / 48) * 100}%`, top: "50%" }}>
+            <div className="absolute grid size-[24%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper shadow-[0_24px_50px_-26px_rgb(var(--rgb-ink)/.45),inset_0_0_0_1px_rgba(201,162,78,.35)]" style={{ left: `${(20.8 / 48) * 100}%`, top: "50%" }}>
               <AnimatePresence mode="wait">
                 <motion.div key={active} className="size-[58%]" initial={{ opacity: 0, scale: 0.7, rotate: -20 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.8, rotate: 15 }} transition={{ duration: 0.55, ease: EASE }}>
                   <StepIcon i={active} className="size-full" />

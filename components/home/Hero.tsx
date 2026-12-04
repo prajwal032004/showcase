@@ -61,7 +61,7 @@ export function Hero() {
     <section
       ref={section}
       aria-labelledby="hero-title"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,#FDF6E1_55%,#FEF9EC_100%)]"
+      className="panel relative isolate mt-2 min-h-[calc(100svh-0.5rem)] overflow-hidden bg-[radial-gradient(120%_80%_at_70%_100%,#EAE3CC_0%,var(--color-lav)_55%,#FEF9EC_100%)] ring-1 ring-inset ring-gold/15"
     >
       {isDesktop ? (
         <>
@@ -80,7 +80,7 @@ export function Hero() {
         <MobileBackdrop />
       )}
       {/* Light legibility veil behind the headline */}
-      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(253,246,225,.72)_0%,rgba(253,246,225,.45)_45%,rgba(253,246,225,0)_70%)] lg:bg-[linear-gradient(100deg,rgba(253,246,225,.7)_0%,rgba(253,246,225,.35)_36%,rgba(253,246,225,0)_58%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgb(var(--rgb-lav)/.72)_0%,rgb(var(--rgb-lav)/.45)_45%,rgb(var(--rgb-lav)/0)_70%)] lg:bg-[linear-gradient(100deg,rgb(var(--rgb-lav)/.7)_0%,rgb(var(--rgb-lav)/.35)_36%,rgb(var(--rgb-lav)/0)_58%)]" />
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
@@ -158,7 +158,7 @@ function SceneFallback() {
   // Shown only if WebGL is unavailable: a still, satin-like ivory gradient
   return (
     <div
-      className="absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_40%,rgba(226,194,118,.28),transparent_70%),linear-gradient(115deg,#FDF6E1_0%,#F3E7C6_40%,#FDF6E1_60%,#EADDBA_100%)]"
+      className="absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_40%,rgba(226,194,118,.28),transparent_70%),linear-gradient(115deg,var(--color-lav)_0%,#F3E7C6_40%,var(--color-lav)_60%,#EADDBA_100%)]"
       aria-hidden
     />
   );
@@ -167,10 +167,10 @@ function SceneFallback() {
 /** Phones & tablets backdrop: slow-drifting ivory, gold and royal light — pure CSS, no WebGL. */
 function MobileBackdrop() {
   return (
-    <div className="absolute inset-0 -z-10 overflow-hidden bg-[linear-gradient(170deg,#FEF9EC_0%,#FDF6E1_45%,#F3E7C6_100%)] lg:hidden" aria-hidden>
+    <div className="absolute inset-0 -z-10 overflow-hidden bg-[linear-gradient(170deg,#FEF9EC_0%,var(--color-lav)_45%,#F3E7C6_100%)] lg:hidden" aria-hidden>
       <div className="animate-drift absolute -right-24 top-[38%] size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.4),transparent_68%)] will-change-transform" />
-      <div className="animate-drift-slow absolute -left-32 bottom-[-6rem] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(34,57,111,.14),transparent_68%)] will-change-transform" />
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgba(13,28,66,.025)_0_1px,transparent_1px_14px)]" />
+      <div className="animate-drift-slow absolute -left-32 bottom-[-6rem] size-[30rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.14),transparent_68%)] will-change-transform" />
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(var(--rgb-ink)/.025)_0_1px,transparent_1px_14px)]" />
     </div>
   );
 }

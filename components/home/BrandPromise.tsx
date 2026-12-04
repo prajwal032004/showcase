@@ -104,31 +104,14 @@ export function BrandPromise() {
 }
 
 /**
- * Black slate, generated in-house: fractal noise lit like real rock (ridges and cracks catch
- * the light), fine mineral flecks, a warm gold halo behind the dial, and a soft light that
- * follows the cursor. Pure SVG + CSS — no photographs.
+ * Black slate, generated in-house from fractal noise lit like real rock (pre-rendered once to
+ * /images/slate.webp), a warm gold halo behind the dial, and a soft light that follows the cursor.
  */
 function Slate() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-      <svg className="absolute inset-0 size-full will-change-transform" preserveAspectRatio="none">
-        <defs>
-          <filter id="slateRock" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-            {/* broad cleft planes + fine grain */}
-            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.011" numOctaves="7" seed="11" result="rock" />
-            <feDiffuseLighting in="rock" surfaceScale="7" diffuseConstant="1.15" lightingColor="#9a9ba2" result="lit">
-              <feDistantLight azimuth="235" elevation="42" />
-            </feDiffuseLighting>
-            <feColorMatrix in="lit" type="matrix" values="0.36 0 0 0 0.015  0 0.36 0 0 0.015  0 0 0.38 0 0.02  0 0 0 1 0" />
-          </filter>
-          <filter id="slateFlecks" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="4" result="n" />
-            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.86  0 0 0 16 -13.4" />
-          </filter>
-        </defs>
-        <rect width="100%" height="100%" filter="url(#slateRock)" />
-        <rect width="100%" height="100%" filter="url(#slateFlecks)" opacity="0.55" />
-      </svg>
+      {/* Pre-rendered slate texture (generated from fractal noise lit like rock) — a static image, so it costs nothing per frame */}
+      <div className="absolute inset-0 bg-[#141416] bg-[url(/images/slate.webp)] bg-cover bg-center" />
       {/* Warm gold halo behind the dial (top on phones, right on desktop) */}
       <div className="absolute left-1/2 top-[22%] size-[46rem] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.32)_0%,rgba(201,162,78,.12)_30%,transparent_62%)] lg:left-auto lg:right-[-8%] lg:top-1/2 lg:translate-x-0 lg:size-[62rem]" />
       {/* Light that follows the cursor */}

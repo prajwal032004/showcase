@@ -10,9 +10,9 @@ export function LegalLayout({
   sections: { id: string; title: string; body: React.ReactNode }[];
 }) {
   return (
-    <div className="bg-lav pb-28 pt-36 sm:pt-44">
+    <div className="panel relative mb-3 mt-2 bg-paper pb-28 pt-36 ring-1 ring-inset ring-gold/15 sm:pt-44">
       <div className="container-x">
-        <p className="eyebrow text-ink/50">Legal</p>
+        <p className="eyebrow text-gold-deep">Legal</p>
         <h1 className="display-lg mt-6">{title}</h1>
         <p className="mt-6 text-sm text-ink/55">
           Effective date: {site.legal.effectiveDate} · Last updated: {site.legal.effectiveDate}

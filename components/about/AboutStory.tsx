@@ -72,7 +72,7 @@ export function AboutStory() {
   const names = founders.map((f) => f.name.split(" ")[0]).join(" & ");
 
   return (
-    <section ref={root} id="story" aria-labelledby="story-title" className="relative isolate overflow-hidden bg-lav py-24 sm:py-32">
+    <section ref={root} id="story" aria-labelledby="story-title" className="panel relative isolate my-3 overflow-hidden bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute left-[-10%] top-[10%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.22),transparent_62%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(201,162,78,.5),transparent)]" />
@@ -97,10 +97,10 @@ export function AboutStory() {
                 </g>
                 <path id="sealRing" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none" />
               </svg>
-              <div className="absolute inset-[30%] grid place-items-center rounded-full bg-paper shadow-[0_18px_40px_-20px_rgba(13,28,66,.45),inset_0_0_0_1px_rgba(201,162,78,.5)]">
+              <div className="absolute inset-[30%] grid place-items-center rounded-full bg-paper shadow-[0_18px_40px_-20px_rgb(var(--rgb-ink)/.45),inset_0_0_0_1px_rgba(201,162,78,.5)]">
                 <svg viewBox={MARK.viewBox} className="w-[62%]" aria-hidden>
-                  <path d={MARK.top} fill="none" stroke="#22396F" strokeWidth={MARK.stroke} />
-                  <path d={MARK.bottom} fill="none" stroke="#0D1C42" strokeWidth={MARK.stroke} />
+                  <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} />
+                  <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} />
                   <circle {...MARK.dot} fill="#C9A24E" />
                 </svg>
               </div>
@@ -155,7 +155,7 @@ export function AboutStory() {
               {CHAPTERS.map((c) => (
                 <li key={c.k} data-chapter className="relative">
                   <span className="relative z-10 grid size-11 place-items-center rounded-full bg-paper font-display text-sm text-gold-deep ring-1 ring-gold/50">{c.k}</span>
-                  <div className="group mt-5 rounded-[1.5rem] bg-paper p-6 ring-1 ring-gold/25 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-32px_rgba(13,28,66,.4)]">
+                  <div className="group mt-5 rounded-[1.5rem] bg-paper p-6 ring-1 ring-gold/25 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-32px_rgb(var(--rgb-ink)/.4)]">
                     <svg viewBox="0 0 32 32" className="size-8 text-gold-deep" aria-hidden>
                       {c.icon}
                     </svg>

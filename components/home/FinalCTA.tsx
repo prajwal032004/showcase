@@ -44,11 +44,16 @@ export function FinalCTA({
   return (
     <section ref={root} aria-labelledby="cta-title" className="grain panel relative my-3 bg-night py-28 text-lav sm:py-40">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute left-1/2 top-1/2 size-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(91,125,196,.35),transparent_60%)]" />
-        <div data-block className="absolute -left-10 bottom-10 h-28 w-56 rounded-md bg-deep/80 sm:left-[6%] sm:h-36 sm:w-72" />
-        <div data-block className="absolute bottom-40 left-[12%] hidden h-24 w-40 rounded-md bg-peri/70 md:block" />
-        <div data-block className="absolute right-[-3rem] top-16 h-32 w-60 rounded-md bg-muted/40 sm:right-[8%]" />
-        <div data-block className="absolute right-[18%] top-40 hidden size-20 rounded-full bg-peri/80 md:block" />
+        <div className="absolute left-1/2 top-1/2 size-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.16),transparent_60%)]" />
+        {/* floating pieces of the logo */}
+        <svg data-block viewBox="0 0 48 48" className="absolute -left-16 bottom-[-4rem] w-[22rem] opacity-90 sm:left-[4%] sm:w-[26rem]">
+          <path d="M31.04 16A13 13 0 0 0 9.96 31.18" fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth="9.5" />
+        </svg>
+        <svg data-block viewBox="0 0 48 48" className="absolute right-[-5rem] top-[-3rem] w-[20rem] sm:right-[6%] sm:w-[22rem]">
+          <path d="M10.63 32.09A13 13 0 0 0 31.04 32" fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth="9.5" />
+        </svg>
+        <div data-block className="absolute right-[16%] top-[58%] hidden size-20 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF6DC,#D9B56A_55%,#8A6A22)] shadow-[0_20px_50px_-15px_rgba(226,194,118,.6)] md:block" />
+        <div data-block className="absolute left-[18%] top-[22%] hidden size-8 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF6DC,#D9B56A_55%,#8A6A22)] md:block" />
       </div>
       <div className="container-x relative flex flex-col items-center text-center">
         <p className="eyebrow text-lav/50">{site.craft}</p>
@@ -60,7 +65,7 @@ export function FinalCTA({
           onPointerLeave={onLeave}
           className="group relative mt-14 grid size-44 place-items-center overflow-hidden rounded-full bg-lav text-deep sm:size-56"
         >
-          <span className="absolute inset-0 translate-y-full rounded-full bg-peri transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />
+          <span className="absolute inset-0 translate-y-full rounded-full bg-gold transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />
           <span className="relative flex flex-col items-center gap-2 px-6 font-display text-lg font-medium leading-tight tracking-[-0.02em] transition-colors duration-500 group-hover:text-lav sm:text-xl">
             <ArrowUpRight className="size-7 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
             {cta}

@@ -8,6 +8,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutStory } from "@/components/about/AboutStory";
 import { FounderCard } from "@/components/about/FounderCard";
+import { MessagesSquare, PenTool, ReceiptText, Zap, ScanSearch, Handshake } from "lucide-react";
+
+const DIFF_ICONS = [MessagesSquare, PenTool, ReceiptText, Zap, ScanSearch, Handshake];
 
 export const metadata: Metadata = pageMetadata({
   title: "About — Meet the Founders",
@@ -42,7 +45,7 @@ export default function AboutPage() {
       <AboutStory />
 
       {/* Founders */}
-      <section id="founders" aria-labelledby="founders-title" className="relative isolate overflow-hidden bg-lav py-24 sm:py-32">
+      <section id="founders" aria-labelledby="founders-title" className="panel relative isolate my-3 overflow-hidden bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.2),transparent_62%)]" aria-hidden />
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4 lg:pt-10">
@@ -57,7 +60,7 @@ export default function AboutPage() {
           </div>
           <Reveal className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:gap-8" stagger={0.15}>
             {founders.map((f, i) => (
-              <div key={f.name} className={i === 1 ? "sm:mt-16" : undefined}>
+              <div key={f.name} className={i === 1 ? "lg:mt-16" : undefined}>
                 <FounderCard founder={f} index={i} />
               </div>
             ))}
@@ -66,7 +69,7 @@ export default function AboutPage() {
       </section>
 
       {/* Principles */}
-      <section id="principles" aria-labelledby="principles-title" className="bg-paper py-24 sm:py-32">
+      <section id="principles" aria-labelledby="principles-title" className="panel relative isolate my-3 overflow-hidden bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="container-x">
           <SectionLabel index="03">What we believe</SectionLabel>
           <SplitReveal id="principles-title" as="h2" text="Six principles we build by." className="display-lg mt-6 max-w-4xl" />
@@ -74,7 +77,7 @@ export default function AboutPage() {
             {principles.map(([t, d], i) => (
               <li
                 key={t}
-                className="group relative overflow-hidden rounded-[1.75rem] bg-lav p-7 ring-1 ring-gold/20 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(13,28,66,.4)] sm:p-8"
+                className="group relative overflow-hidden rounded-[1.75rem] bg-lav p-7 ring-1 ring-gold/20 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgb(var(--rgb-ink)/.4)] sm:p-8"
               >
                 <span className="font-display text-6xl font-extralight tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(154,118,40,.6)] transition-colors duration-500 group-hover:text-gold-soft/30">
                   {String(i + 1).padStart(2, "0")}
@@ -95,7 +98,8 @@ export default function AboutPage() {
       />
 
       {/* Different */}
-      <section id="different" aria-labelledby="different-title" className="panel my-3 bg-night py-24 text-lav sm:py-32">
+      <section id="different" aria-labelledby="different-title" className="panel relative isolate my-3 overflow-hidden bg-night py-24 text-lav sm:py-32">
+        <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.7),transparent_62%)]" aria-hidden />
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="04" light>
@@ -106,8 +110,18 @@ export default function AboutPage() {
           <Reveal as="ul" className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7" stagger={0.07}>
             {different.map(([t, d], i) => (
               <li key={t} className="border-t border-gold-soft/20 pt-6">
-                <span className="font-mono text-xs text-gold-soft">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-xl font-normal tracking-[-0.02em]">{t}</h3>
+                <div className="flex items-center justify-between">
+                  {(() => {
+                    const Icon = DIFF_ICONS[i];
+                    return (
+                      <span className="grid size-10 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3CF,#C9A24E_60%,#8A6A22)] text-night shadow-[0_10px_24px_-12px_rgba(226,194,118,.7)]">
+                        <Icon className="size-[1.1rem]" aria-hidden />
+                      </span>
+                    );
+                  })()}
+                  <span className="font-mono text-xs text-gold-soft">0{i + 1}</span>
+                </div>
+                <h3 className="mt-5 font-display text-xl font-normal tracking-[-0.02em]">{t}</h3>
                 <p className="mt-2 leading-relaxed text-lav/60">{d}</p>
               </li>
             ))}
