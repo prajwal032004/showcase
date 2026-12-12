@@ -6,6 +6,7 @@ import { useIsoLayoutEffect } from "@/lib/hooks";
 import { site } from "@/lib/site";
 import { SectionLabel } from "@/components/ui/Section";
 import { Dial } from "@/components/home/Dial";
+import { DialWarmup } from "@/components/home/DialWarmup";
 
 const LINES = [
   { text: "The", accent: false },
@@ -48,6 +49,7 @@ export function BrandPromise() {
 
   return (
     <section ref={root} onPointerMove={onMove} id="promise" aria-labelledby="promise-title" className="panel relative isolate my-3 overflow-hidden bg-[#141416] text-lav lg:h-[calc(100svh-1.5rem)] lg:min-h-[40rem]">
+      <DialWarmup />
       <Slate />
 
       <div className="container-x grid min-h-[100svh] items-center gap-12 py-20 sm:py-24 lg:h-full lg:min-h-0 lg:grid-cols-12 lg:gap-8 lg:py-12">
