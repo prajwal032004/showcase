@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
-import { site, socials, pricing } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
@@ -10,7 +10,7 @@ import { ProjectPlanner } from "@/components/ai/ProjectPlanner";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Start Your Website Project",
   description:
-    "Describe your website idea, get an instant AI estimate and send a ready-made project inquiry in minutes. Websites from ₹15,000.",
+    "Describe your website idea, get an instant project plan and send a ready-made project inquiry in minutes.",
   path: "/contact",
 });
 

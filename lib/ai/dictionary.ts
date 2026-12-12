@@ -24,6 +24,10 @@ export const SYNONYMS: Record<string, string> = {
   negotiate: "discount", negotiable: "discount", student: "discount", startup: "startup", startups: "startup",
   pay: "payment", paying: "payment", payment: "payment", payments: "payment", advance: "payment", installment: "payment", installments: "payment", emi: "payment",
   invoice: "payment", invoices: "payment", gst: "tax", tax: "tax", taxes: "tax", refund: "refund", refunds: "refund", cancel: "refund", cancellation: "refund",
+  // ── Hinglish
+  kitna: "price", kitne: "price", kitni: "price", paisa: "price", paise: "price", kharcha: "price", daam: "price", kimat: "price", keemat: "price",
+  din: "time", samay: "time", jaldi: "time", kaam: "work", dikhao: "work", kaun: "team", kahan: "location", kaha: "location", sampark: "contact", baat: "contact",
+  dhanyavaad: "thanks", shukriya: "thanks", namaskar: "hello",
   // ── time
   long: "time", duration: "time", weeks: "time", week: "time", days: "time", day: "time", month: "time", months: "time", deadline: "time", fast: "time",
   quick: "time", quickly: "time", soon: "time", timeline: "time", delivery: "time", deliver: "time", turnaround: "time", urgent: "urgent", asap: "urgent",
@@ -101,70 +105,80 @@ export type KnowledgeEntry = {
 
 export const KNOWLEDGE: KnowledgeEntry[] = [
   {
+    id: "fit",
+    keys: { small: 2, suitable: 4, right: 2 },
+    examples: ["do you work with small businesses", "am i too small for you", "is this right for my business", "i am just starting a business"],
+    answer:
+      "Yes, small and new businesses are welcome. A focused site of about five pages is often plenty to begin with, and it can grow later. Describe what you do and I'll suggest the right pages.",
+    chips: ["Plan my project", "Show me your work"],
+  },
+  {
+    id: "prepare",
+    keys: { prepare: 5 },
+    examples: ["what do you need from me", "what should i prepare", "what do i have to provide before we start"],
+    answer:
+      "Four things help most:\n• What your business does and who it is for\n• Your logo and brand colours, if you have them\n• Photos of your work, team or place\n• Two or three websites you like, and why\nDon't wait until it's all perfect. We can start planning without it.",
+    chips: ["Plan my project", "What's your process?"],
+  },
+  {
+    id: "domain-existing",
+    keys: { domain: 2, already: 4 },
+    examples: ["i already have a domain", "can you use my existing domain"],
+    answer: "Good, we'll connect the one you have. It stays registered in your name, and we take care that your email keeps working while the site is switched over.",
+    chips: ["Can you set up business email?", "Plan my project"],
+  },
+  {
     id: "backend",
     keys: { backend: 5, database: 4, server: 2, api: 3, login: 3 },
     examples: ["do you provide backend", "can you build a database", "do you do backend development", "can you make login system"],
     answer:
       "We **don't provide backend services** — no custom servers, databases, logins, admin dashboards or APIs. We specialise in design and frontend development, and can recommend third-party tools when a project needs that functionality.",
-    link: { label: "See what's included", href: "/services#breakdown" },
+    link: { label: "See what's included", href: "/services#stages" },
   },
   {
     id: "breakdown",
     keys: { breakdown: 9, split: 4, price: 1, domain: 1, email: 1 },
-    examples: ["break down the cost", "what does 15000 include", "how is the price split", "cost breakdown"],
+    examples: ["break down the cost", "how is the price split", "cost breakdown", "what stages are there"],
     answer:
-      `Here's the ₹15,000 starting package, line by line:
-• Discovery & consultation — ₹1,000
-• Domain consultation & GoDaddy guidance — ₹1,500
-• Business email setup & handover — ₹2,000
-• UI/UX design (up to ~5 pages) — ₹4,000
-• Frontend development — ₹4,500
-• Basic SEO setup — ₹1,000
-• Deployment & launch — ₹1,000
-The domain itself and any paid mailbox plan are paid directly to the provider.`,
-    link: { label: "Open the breakdown", href: "/services#breakdown" },
+      "The cost is set out in your written quote once we know the scope. This is the work it covers:\n• Discovery and consultation\n• Domain guidance\n• Design\n• Development\n• Business email setup\n• Basic SEO\n• Launch and handover\nThe domain itself, hosting and any paid mailbox are bought directly from the provider, in your name.",
+    link: { label: "See every stage", href: "/services#stages" },
   },
   {
     id: "godaddy",
     keys: { godaddy: 5, domain: 3, buy: 2 },
     examples: ["how do i buy a domain", "how to buy domain on godaddy", "help me get a domain"],
     answer:
-      `Domain guidance is part of the package (₹1,500). In short:
-• Search your name on godaddy.com
-• Pick .com or .in (no hyphens/numbers)
-• Skip unnecessary checkout add-ons
-• Buy it in your own name
-• Invite us with delegate access — never share your password`,
-    link: { label: "Full step-by-step guide", href: "/services#breakdown" },
+      "We guide you through it. In short:\n• Search your name on godaddy.com\n• Pick .com or .in, without hyphens or numbers\n• Skip the extra add-ons at checkout\n• Buy it in your own name\n• Invite us with delegate access, and never share your password",
+    link: { label: "Full step-by-step guide", href: "/services#stages" },
   },
   {
     id: "smalltalk-howareyou",
     keys: { how: 1, doing: 3, going: 2 },
     examples: ["how are you", "how is it going", "how are you doing"],
     answer: "Doing great, thanks for asking! Ready to help you plan a brilliant website. What are you working on?",
-    chips: ["Estimate my project", "What do you offer?"],
+    chips: ["Plan my project", "What do you offer?"],
   },
   {
     id: "smalltalk-joke",
     keys: { joke: 5 },
     examples: ["tell me a joke", "make me laugh"],
     answer: "Why did the designer break up with the template? It had no *character*. 😄\nNow — want a website with plenty of it?",
-    chips: ["Show me your work", "Estimate my project"],
+    chips: ["Show me your work", "Plan my project"],
   },
   {
     id: "smalltalk-ok",
     keys: { ok: 3, yes: 2 },
     examples: ["ok", "okay", "sure", "yes"],
     answer: "Great! What would you like to do next?",
-    chips: ["Estimate my project", "Pricing", "Contact the team"],
+    chips: ["Plan my project", "How do quotes work?", "Contact the team"],
   },
   {
     id: "discount",
-    keys: { discount: 5, startup: 2, price: 1 },
+    keys: { discount: 10, startup: 2, price: 1 },
     examples: ["do you give discounts", "any student discount", "is the price negotiable", "startup pricing"],
     answer:
-      "Our pricing is already lean and transparent, starting at **₹15,000**. For early-stage startups, non-profits or phased projects we're happy to discuss scope options — for example launching with essentials first and adding features later.",
-    chips: ["Estimate my project", "Contact the team"],
+      "We quote each project on its scope, so the best way to keep it lean is to launch with the essentials and add more later. Tell us what you are working with and we will suggest a sensible first version.",
+    chips: ["Plan my project", "Contact the team"],
   },
   {
     id: "tax",
@@ -185,7 +199,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     examples: ["i need it urgently", "can you deliver asap", "i need a website by tomorrow"],
     answer:
       "We'll always try to help with tight deadlines. A focused landing page can sometimes be turned around in about a week; larger sites need more time. Tell us your date and we'll be honest about what's realistic.",
-    chips: ["Contact the team", "Estimate my project"],
+    chips: ["Contact the team", "Plan my project"],
   },
   {
     id: "app",
@@ -193,7 +207,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     examples: ["do you make mobile apps", "can you build an android app", "ios app development"],
     answer:
       "We focus on websites and web experiences rather than native Android/iOS apps. A fast, mobile-first static website — which can even be installed on a phone like an app (PWA) — is often the best first step. Happy to advise.",
-    chips: ["Can it be installed like an app?", "Estimate my project"],
+    chips: ["Can it be installed like an app?", "Plan my project"],
   },
   {
     id: "webapp",
@@ -201,7 +215,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     examples: ["can you build a web app", "do you build dashboards", "saas development"],
     answer:
       "We're a design & frontend studio — we **do not provide backend services** (servers, databases, logins, admin dashboards or APIs). If you need that functionality, we can recommend trusted third-party tools and build a great frontend around them.",
-    chips: ["Estimate my project"],
+    chips: ["Plan my project"],
   },
   {
     id: "branding",
@@ -243,7 +257,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     examples: ["can i update the website myself", "do you add a blog", "can i edit content"],
     answer:
       "Yes — if you'll update content regularly (like a blog or menu), we can set up an easy editing workflow. It's discussed during planning so the setup matches how often you'll make changes.",
-    chips: ["Pricing", "Estimate my project"],
+    chips: ["How do quotes work?", "Plan my project"],
   },
   {
     id: "performance",
@@ -269,8 +283,8 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { workspace: 5 },
     examples: ["can you set up business email", "email with my domain"],
     answer:
-      "Yes — **business email setup & handover is ₹2,000** in the starting package. We create a professional address on your domain (like hello@yourbrand.com), configure the DNS records for reliable delivery, and hand it over with login guidance. Any paid mailbox plan (e.g. Google Workspace or Zoho) is paid directly to the provider.",
-    link: { label: "See the cost breakdown", href: "/services#breakdown" },
+      "Yes, business email setup is part of the project. We create a professional address on your domain (like hello@yourbrand.com), configure the DNS records for reliable delivery and hand it over with login guidance. A paid mailbox plan, if you choose one, is bought directly from the provider.",
+    link: { label: "See how it works", href: "/services#stages" },
   },
   {
     id: "analytics",
@@ -297,21 +311,21 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { chatbot: 4, ai: 3 },
     examples: ["can you add a chatbot to my website", "can you build an ai assistant like this", "ai features"],
     answer:
-      "Yes! Assistants like me can be added to your site — from a rules-based helper that runs in the browser (fast, private, no running costs) to AI-API-powered assistants (priced separately due to API usage).",
-    chips: ["Estimate my project"],
+      "Yes. We can add an assistant like this one to your site. It runs in the visitor's browser, so it is fast and private.",
+    chips: ["Plan my project"],
   },
   {
     id: "booking",
     keys: { booking: 5 },
     examples: ["can you add appointment booking", "online reservations", "booking system"],
-    answer: "Yes — from a simple booking form to calendar-based scheduling or third-party booking tools. It's priced as an add-on depending on complexity.",
-    chips: ["Estimate my project"],
+    answer: "Yes, from a simple booking form to calendar scheduling through a trusted tool such as Calendly. Tell me how your customers book today and I can plan around it.",
+    chips: ["Plan my project"],
   },
   {
     id: "multilingual",
     keys: { multilingual: 5 },
     examples: ["can the website be in hindi", "multiple languages", "bilingual website"],
-    answer: "Yes, we can build multilingual websites (e.g. English + Hindi or Kannada). Translation content is typically provided by you; the language setup is an add-on.",
+    answer: "Yes, we can build in more than one language, for example English with Hindi or Kannada. You usually provide the translations and we set up the language switch.",
   },
   {
     id: "maps",
@@ -324,13 +338,13 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { shopify: 5 },
     examples: ["do you work with shopify", "shopify store design"],
     answer: "We build static websites only, so we don't set up Shopify or other online stores. We can design a static product showcase that links to your existing store, or a catalogue site with enquiry and WhatsApp buttons.",
-    chips: ["Business websites", "Estimate my project"],
+    chips: ["Business websites", "Plan my project"],
   },
   {
     id: "legal",
     keys: { legal: 5 },
     examples: ["do you sign a contract", "will you sign an nda", "agreement"],
-    answer: "Yes — every project has a written proposal/agreement covering scope, timeline and payments. We're happy to sign a reasonable NDA for confidential projects.",
+    answer: "Yes. Every project has a written agreement covering scope, timeline and payments, and we are happy to sign a reasonable NDA.",
     link: { label: "Read our terms", href: "/terms-and-conditions" },
   },
   {
@@ -385,28 +399,28 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { motion3d: 5 },
     examples: ["can you add 3d animations", "interactive website", "animations like this site"],
     answer: "Yes — tasteful motion, scroll animations and even 3D (like this homepage) are our speciality. We keep them performance-friendly and respect reduced-motion settings.",
-    chips: ["Estimate my project", "Show me your work"],
+    chips: ["Plan my project", "Show me your work"],
   },
   {
     id: "static",
     keys: { static: 6 },
     examples: ["what is a static website", "why do you only build static sites", "is a static website good enough"],
-    answer: "A **static website** is pre-built into fast, secure pages served from a global CDN — no server or database to hack, crash or maintain. That means:\n• Near-instant load times (90+ Lighthouse)\n• Very low hosting cost\n• Excellent SEO and reliability\nForms, bookings, payments links and chat are added with trusted third-party tools.",
-    chips: ["What's included?", "Estimate my project"],
+    answer: "A **static website** is pre-built into fast, secure pages served from a global CDN — no server or database to hack, crash or maintain. That means:\n• Near-instant load times (excellent speed scores)\n• Very low hosting cost\n• Excellent SEO and reliability\nForms, bookings, payments links and chat are added with trusted third-party tools.",
+    chips: ["What's included?", "Plan my project"],
   },
   {
     id: "industries",
     keys: { industry: 6 },
     examples: ["do you work with my industry", "have you built for restaurants", "can you make a site for a clinic"],
     answer: "Yes — we design for almost any business: clinics, restaurants, real estate, schools, salons, gyms, law and CA firms, manufacturers, NGOs, hotels, creators and startups. Every site is crafted around your audience, not a template.",
-    chips: ["Estimate my project", "Show me your work"],
+    chips: ["Plan my project", "Show me your work"],
     link: { label: "See our work", href: "/showcase" },
   },
   {
     id: "warranty",
     keys: { warranty: 6 },
     examples: ["do you fix bugs after launch", "is there a warranty", "what if something breaks"],
-    answer: "Yes — every launch includes a **post-launch support window** where we fix any bugs in what we built, free. After that, small changes are quoted simply, with no lock-in.",
+    answer: "If something we built breaks after launch, tell us and we look into it. The support period is written into your agreement, and later changes can be arranged separately.",
     chips: ["Maintenance", "What's included?"],
   },
   {
@@ -427,7 +441,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { donate: 6 },
     examples: ["can people donate on the website", "donation page for ngo", "fundraising"],
     answer: "Yes — we design a clear donate page and link it to your payment provider (Razorpay, PayPal, UPI or a fundraising platform). The payment itself happens securely on their side.",
-    chips: ["Estimate my project"],
+    chips: ["Plan my project"],
   },
   {
     id: "brochure",
@@ -440,7 +454,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { careers: 6 },
     examples: ["can we add a careers page", "job openings listing", "we are hiring"],
     answer: "Yes — a careers page with open roles and an application form (or a link to your hiring tool) is a simple static addition.",
-    chips: ["Estimate my project"],
+    chips: ["Plan my project"],
   },
   {
     id: "testimonials",
@@ -460,14 +474,14 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { menu: 6 },
     examples: ["can you add our restaurant menu", "digital menu with qr", "food menu page"],
     answer: "Yes — a beautiful, mobile-first menu page (plus a QR code for tables) that you can update via a simple CMS. Ordering can link out to Swiggy, Zomato or WhatsApp.",
-    chips: ["Estimate my project"],
+    chips: ["Plan my project"],
   },
   {
     id: "listings",
     keys: { listings: 6 },
     examples: ["can you show property listings with filters", "product listing with filter", "search and filter"],
     answer: "Yes — static sites can still have listings with fast filtering and sorting (properties, products, courses). Content is managed via a CMS or a simple file.",
-    chips: ["Estimate my project"],
+    chips: ["Plan my project"],
   },
   {
     id: "darkmode",
@@ -486,7 +500,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     id: "reply",
     keys: { reply: 6 },
     examples: ["how soon will you reply", "how fast do you respond"],
-    answer: "We usually reply within **one business day** — often the same day.",
+    answer: "We usually reply within a couple of working days. If you have a deadline, mention it in your message.",
     chips: ["Contact you"],
     link: { label: "Start a project", href: "/contact" },
   },
@@ -501,7 +515,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     keys: { countdown: 6 },
     examples: ["coming soon page with countdown", "collect emails before launch", "waitlist page"],
     answer: "Yes — a launch or coming-soon page with a countdown and waitlist signup is one of our quickest builds, often ready within a week.",
-    chips: ["Landing page price?"],
+    chips: ["Landing pages"],
   },
   {
     id: "pwa",
@@ -526,7 +540,7 @@ The domain itself and any paid mailbox plan are paid directly to the provider.`,
     id: "compare",
     keys: { compare: 6 },
     examples: ["why choose you over a freelancer", "why not use wix", "are you better than squarespace"],
-    answer: "Builders like Wix are templates with heavy code; freelancers vary. Crafto gives you a **custom-designed, hand-coded static site** — faster, more secure, better for SEO — with clear scope, fixed pricing and post-launch support.",
+    answer: "Website builders give you a template that many other businesses also use. We design yours from scratch and code it by hand, so it loads fast and looks like your brand. You also deal directly with the two people making it, with the scope agreed in writing.",
     chips: ["What's included?", "Show me your work"],
   },
 ];

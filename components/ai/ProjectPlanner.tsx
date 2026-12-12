@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Sparkles, Wand2 } from "lucide-react";
-import { analyzeProject, inr, type Estimate } from "@/lib/ai/estimator";
+import { analyzeProject, type Estimate } from "@/lib/ai/estimator";
 import { applyEstimateToDraft } from "@/lib/ai/prefill";
 import { useSmoothScroll, useToast } from "@/components/layout/Providers";
 import { cn } from "@/lib/utils";
@@ -14,13 +14,13 @@ import { useSemanticStatus } from "@/components/ai/useSemantic";
 const EASE = [0.16, 1, 0.3, 1] as const;
 const EXAMPLES = [
   "A website for my bakery with an online menu, WhatsApp orders and a photo gallery",
-  "Online clothing store with payments, 30 products and Hindi + English",
+  "A catalogue site for our clothing brand with WhatsApp enquiries in Hindi and English",
   "Landing page for our SaaS launch with a waitlist form and animations",
   "Redesign our dental clinic website with appointment booking",
 ];
-const STAGES = ["Reading your description", "Detecting features & industry", "Mapping pages & scope", "Estimating effort"];
+const STAGES = ["Reading your description", "Detecting features & industry", "Mapping pages & scope", "Working out the timeline"];
 
-/** Describe a project in plain words → instant on-device scope, price range and timeline. */
+/** Describe a project in plain words → instant on-device pages, features and timeline. */
 export function ProjectPlanner() {
   const [text, setText] = useState("");
   const [stage, setStage] = useState(-1);
@@ -129,18 +129,18 @@ export function ProjectPlanner() {
           <Sparkles className="size-3.5" aria-hidden /> AI project planner
         </p>
         <h2 id="planner-title" className="mt-3 font-display text-2xl font-light tracking-[-0.03em] sm:text-3xl">
-          Describe your idea. Get an instant scope &amp; estimate.
+          Describe your idea and get a website plan.
         </h2>
         <p className="mt-2 max-w-lg text-sm text-lav/65">Runs privately in your browser. Apply the result to pre-fill the form below.</p>
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lav/10 px-3 py-1 text-[0.7rem] text-lav/70" aria-live="polite">
           <span className={cn("size-1.5 rounded-full", ai === "ready" ? "bg-gold-soft" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40")} aria-hidden />
           {ai === "ready"
-            ? "On-device AI ready — understands plain language"
+            ? "AI ready, just write naturally"
             : ai === "loading"
-              ? "Loading on-device AI (one-time, ~25 MB)…"
+              ? "Loading the AI (one time, about 25 MB)…"
               : ai === "unavailable"
-                ? "Smart keyword engine (this browser can't run the AI model)"
-                : "On-device AI loads when you start typing"}
+                ? "Ready"
+                : "The AI loads when you start typing"}
         </p>
 
         <div className="mt-6 rounded-2xl bg-lav/10 p-1.5 ring-1 ring-lav/15 focus-within:ring-2 focus-within:ring-peri">
@@ -158,7 +158,7 @@ export function ProjectPlanner() {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
             }}
             placeholder={placeholder || "Describe your project…"}
-            className="block w-full resize-none bg-transparent px-3 py-2.5 text-[0.95rem] text-lav outline-none placeholder:text-lav/40"
+            className="block w-full resize-none bg-transparent px-3 py-2.5 text-[0.95rem] text-lav outline-none placeholder:text-lav/55"
           />
           <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1">
             <div className="flex flex-wrap gap-1.5">
@@ -212,13 +212,13 @@ export function ProjectPlanner() {
               <motion.div key="result" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: EASE }} className="mt-6">
                 <p className="text-sm text-lav/70">{result.summary}</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  <Stat label="Indicative range" value={`${inr(result.low)} – ${inr(result.high)}`} />
+                  <Stat label="Pages" value={result.pageCount === 1 ? "One focused page" : `Around ${result.pageCount}`} />
                   <Stat label="Timeline" value={`${result.weeks[0]}–${result.weeks[1]} weeks`} />
-                  <Stat label="Complexity" value={`${result.complexityLabel} · ${result.complexity}/100`} bar={result.complexity} />
+                  <Stat label="Complexity" value={result.complexityLabel} bar={result.complexity} />
                 </div>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <p className="eyebrow text-[0.62rem] text-lav/50">Suggested pages · {result.pageCount}</p>
+                    <p className="text-sm text-lav/70">Suggested pages</p>
                     <ul className="mt-2 flex flex-wrap gap-1.5">
                       {result.pages.map((p, i) => (
                         <motion.li key={p} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.04 }} className="rounded-full bg-lav/10 px-2.5 py-1 text-xs">
@@ -228,7 +228,7 @@ export function ProjectPlanner() {
                     </ul>
                   </div>
                   <div>
-                    <p className="eyebrow text-[0.62rem] text-lav/50">Detected features</p>
+                    <p className="text-sm text-lav/70">Detected features</p>
                     <ul className="mt-2 flex flex-wrap gap-1.5">
                       {(result.features.length ? result.features : [{ id: "core", label: "Core website essentials" }]).map((f, i) => (
                         <motion.li
@@ -253,7 +253,7 @@ export function ProjectPlanner() {
                     {applied ? <Check className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
                     {applied ? "Applied to the form" : "Apply to the form"}
                   </button>
-                  <p className="text-xs text-lav/50">Automated, indicative estimate — the final quote follows a short conversation.</p>
+                  <p className="text-xs text-lav/70">A starting point. Your written quote follows a short conversation.</p>
                 </div>
               </motion.div>
             )}
@@ -267,7 +267,7 @@ export function ProjectPlanner() {
 function Stat({ label, value, bar }: { label: string; value: string; bar?: number }) {
   return (
     <div className="rounded-2xl bg-lav/10 p-4 ring-1 ring-lav/10">
-      <p className="text-[0.7rem] text-lav/55">{label}</p>
+      <p className="text-xs text-lav/70">{label}</p>
       <p className="mt-1 font-display text-lg font-normal tracking-[-0.02em]">{value}</p>
       {bar !== undefined && (
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-lav/15">

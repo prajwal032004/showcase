@@ -161,7 +161,7 @@ export function ContextMenu() {
       groups.push({
         title: "Assistant",
         items: [
-          { id: "estimate", label: "Get an instant estimate", icon: Sparkles, action: () => openChat("Estimate my project") },
+          { id: "estimate", label: "Plan my project with AI", icon: Sparkles, action: () => openChat("Plan my project") },
           { id: "ask", label: "Ask the assistant", icon: MessageCircle, action: () => openChat() },
         ],
       });

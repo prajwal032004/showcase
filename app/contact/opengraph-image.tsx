@@ -13,7 +13,7 @@ export default function Image() {
       "website."
     ],
     "accent": 2,
-    "subtitle": "Describe your idea, get an instant AI estimate, and send a ready-made inquiry in minutes.",
+    "subtitle": "Describe your idea, get an instant project plan, and send a ready-made inquiry in minutes.",
     "variant": "contact",
     "dark": true
   });

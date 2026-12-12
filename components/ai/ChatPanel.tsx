@@ -1,20 +1,22 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUp, Copy, Eye, Maximize2, Minimize2, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Eye, Maximize2, Minimize2, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { respondSmart, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
 import { useSemanticStatus } from "@/components/ai/useSemantic";
-import { inr, type Estimate } from "@/lib/ai/estimator";
+import type { Estimate } from "@/lib/ai/estimator";
 import { applyEstimateToDraft } from "@/lib/ai/prefill";
 import { openProjectPreview } from "@/components/showcase/previewBus";
 import { useToast } from "@/components/layout/Providers";
 import { copyText, cn } from "@/lib/utils";
 import { site } from "@/lib/site";
+import { getProject } from "@/lib/projects";
 
 type Msg = { id: number; role: "user" | "bot"; text: string; reply?: BotReply; streamed?: boolean };
-const STORE = "crafto-chat";
+const STORE = "crafto-chat-2";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Tiny markdown: **bold**, *italic*, line breaks, bullet lines. */
@@ -35,7 +37,7 @@ function Rich({ text }: { text: string }) {
         );
         const bullet = line.startsWith("• ");
         return (
-          <span key={i} className={cn("block", bullet && "pl-3", !line && "h-2")}>
+          <span key={i} className={cn("block", bullet && "pl-4 -indent-3 mt-1", !line && "h-2")}>
             {parts}
           </span>
         );
@@ -44,38 +46,58 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-function EstimateCard({ e }: { e: Estimate }) {
+/** The visitor's website plan: pages, features and timeline. */
+function PlanCard({ e }: { e: Estimate }) {
+  const features = e.features.filter((f) => f.id !== "speed");
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl bg-deep p-4 text-lav">
-      <p className="eyebrow text-[0.6rem] text-lav/60">Instant estimate</p>
-      <p className="mt-1 font-display text-2xl font-light tracking-[-0.03em]">
-        {inr(e.low)} – {inr(e.high)}
-      </p>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-[0.72rem]">
-        <div>
-          <p className="text-lav/55">Timeline</p>
-          <p className="font-medium">
-            {e.weeks[0]}–{e.weeks[1]} wks
-          </p>
-        </div>
-        <div>
-          <p className="text-lav/55">Pages</p>
-          <p className="font-medium">{e.pageCount}</p>
-        </div>
-        <div>
-          <p className="text-lav/55">Type</p>
-          <p className="truncate font-medium">{e.type}</p>
-        </div>
+    <div className="mt-3 overflow-hidden rounded-2xl bg-[linear-gradient(150deg,var(--color-deep),var(--color-ink))] p-4 text-lav">
+      <div className="flex items-end justify-between gap-4">
+        <p className="font-display text-lg font-normal leading-tight tracking-[-0.02em]">{e.industry ?? e.type}</p>
+        <p className="shrink-0 text-right font-display text-lg font-light leading-tight tracking-[-0.02em] text-gold-soft">
+          {e.weeks[0]}–{e.weeks[1]} weeks
+        </p>
       </div>
-      <div className="mt-3">
-        <div className="flex justify-between text-[0.68rem] text-lav/60">
-          <span>Complexity · {e.complexityLabel}</span>
-          <span>{Math.round(e.confidence * 100)}% confidence</span>
-        </div>
-        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-lav/15">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-mist to-peri" initial={{ width: 0 }} animate={{ width: `${e.complexity}%` }} transition={{ duration: 1, ease: EASE, delay: 0.2 }} />
-        </div>
-      </div>
+      <p className="mt-4 text-xs text-lav/70">{e.pageCount === 1 ? "One page" : `Pages (around ${e.pageCount})`}</p>
+      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+        {e.pages.slice(0, 9).map((p, i) => (
+          <motion.li key={p} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE, delay: i * 0.03 }} className="rounded-full bg-lav/12 px-2.5 py-1 text-xs">
+            {p}
+          </motion.li>
+        ))}
+      </ul>
+      {features.length > 0 && (
+        <>
+          <p className="mt-4 text-xs text-lav/70">Features</p>
+          <ul className="mt-1.5 space-y-1.5">
+            {features.map((f) => (
+              <li key={f.id} className="flex items-start gap-2 text-[0.82rem] leading-snug">
+                <Check className="mt-0.5 size-3.5 shrink-0 text-gold-soft" aria-hidden />
+                {f.label}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Real client sites, shown as small tappable previews. */
+function ProjectCards({ slugs }: { slugs: string[] }) {
+  return (
+    <div className={cn("mt-3 grid gap-2", slugs.length > 1 && "grid-cols-2")}>
+      {slugs.map((slug) => {
+        const p = getProject(slug);
+        if (!p) return null;
+        return (
+          <button key={slug} type="button" onClick={() => openProjectPreview(slug)} className="group overflow-hidden rounded-xl text-left ring-1 ring-ink/10" aria-label={`Preview ${p.title}`}>
+            <span className="relative block aspect-[16/10] overflow-hidden" style={{ background: p.theme.bg }}>
+              <Image src={p.media.desktop} alt="" fill sizes="360px" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </span>
+            <span className="block px-3 py-2 text-[0.8rem] font-medium text-ink">{p.short}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -205,8 +227,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         router.push("/contact");
         if (window.innerWidth < 640) onClose();
         break;
-      case "gmail":
-        router.push("/contact");
+      case "link":
+        window.open(a.href, "_blank", "noopener,noreferrer");
         break;
     }
   };
@@ -238,7 +260,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           style={{ transformOrigin: "bottom right" }}
           className={cn(
             "fixed inset-x-2 bottom-20 top-20 z-[96] flex flex-col overflow-hidden rounded-[1.75rem] bg-lav shadow-[0_40px_100px_-30px_rgb(var(--rgb-night)/.65)] ring-1 ring-ink/[0.08] transition-[width,height] duration-500 ease-[var(--ease-out-expo)] sm:inset-auto sm:bottom-24 sm:right-6",
-            expanded ? "sm:h-[calc(100svh-13rem)] sm:w-[min(820px,calc(100vw-3rem))]" : "sm:h-[min(640px,calc(100svh-13rem))] sm:w-[400px]"
+            expanded ? "sm:h-[calc(100svh-13rem)] sm:w-[min(820px,calc(100vw-3rem))]" : "sm:h-[min(680px,calc(100svh-9rem))] sm:w-[430px]"
           )}
         >
           {/* Header */}
@@ -258,7 +280,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                   )}
                   aria-hidden
                 />
-                {ai === "ready" ? "On-device AI · private, nothing leaves your browser" : ai === "loading" ? "Loading on-device AI… you can ask already" : "Instant answers · runs privately in your browser"}
+                {ai === "ready" ? "Ready to help" : ai === "loading" ? "Getting sharper… you can ask already" : "Ready to help"}
               </p>
             </div>
             <button type="button" onClick={reset} aria-label="Start a new conversation" className="relative grid size-9 place-items-center rounded-full text-lav/70 hover:bg-lav/10 hover:text-lav">
@@ -296,7 +318,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                   <div className={cn(expanded ? "max-w-[75%]" : "max-w-[88%]", m.role === "user" && "text-right")}>
                     <div
                       className={cn(
-                        "inline-block text-left text-[0.9rem] leading-relaxed",
+                        "inline-block text-left text-[0.95rem] leading-relaxed",
                         m.role === "user"
                           ? "rounded-2xl rounded-br-md bg-deep px-4 py-2.5 text-lav"
                           : "rounded-2xl rounded-bl-md bg-paper px-4 py-3 text-ink/80 ring-1 ring-ink/[0.05]"
@@ -304,7 +326,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                     >
                       {m.role === "bot" ? <Rich text={text} /> : m.text}
                       {isStreaming && <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse rounded-sm bg-deep align-middle" />}
-                      {showExtras && m.reply?.estimate && <EstimateCard e={m.reply.estimate} />}
+                      {showExtras && m.reply?.estimate && <PlanCard e={m.reply.estimate} />}
+                      {showExtras && !!m.reply?.projects?.length && <ProjectCards slugs={m.reply.projects} />}
                     </div>
                     {showExtras && m.reply?.actions && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -313,9 +336,9 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                             key={a.label}
                             type="button"
                             onClick={() => runAction(a)}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-deep/10 px-3 py-1.5 text-xs font-medium text-deep transition-colors hover:bg-deep hover:text-lav"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-deep/10 px-3 py-2 text-[0.8rem] font-medium leading-none text-deep transition-colors hover:bg-deep hover:text-lav"
                           >
-                            {a.kind === "preview" ? <Eye className="size-3.5" aria-hidden /> : a.kind === "copy" ? <Copy className="size-3.5" aria-hidden /> : <ArrowRight className="size-3.5" aria-hidden />}
+                            {a.kind === "preview" ? <Eye className="size-3.5" aria-hidden /> : a.kind === "copy" ? <Copy className="size-3.5" aria-hidden /> : a.kind === "link" ? <ArrowUpRight className="size-3.5" aria-hidden /> : <ArrowRight className="size-3.5" aria-hidden />}
                             {a.label}
                           </button>
                         ))}
@@ -346,13 +369,13 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
 
           {/* Suggestions */}
           {last?.role === "bot" && last.reply?.chips && !typing && streamId == null && (
-            <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-4 pb-2">
+            <div className="flex flex-wrap gap-1.5 px-4 pb-3">
               {last.reply.chips.map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => ask(c)}
-                  className="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-xs text-ink/75 transition-colors hover:border-deep hover:text-deep"
+                  className="shrink-0 rounded-full border border-ink/15 bg-paper px-3 py-2 text-[0.8rem] leading-none text-ink/85 transition-colors hover:border-deep hover:bg-deep hover:text-lav"
                 >
                   {c}
                 </button>
@@ -385,8 +408,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                     ask(input);
                   }
                 }}
-                placeholder="Ask anything or describe your project…"
-                className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm text-ink outline-none placeholder:text-ink/40"
+                placeholder="Ask anything, or describe your business"
+                className="max-h-28 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm text-ink outline-none placeholder:text-ink/55"
               />
               <button
                 type="submit"
@@ -397,7 +420,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                 {input.trim() ? <Send className="size-4" aria-hidden /> : <ArrowUp className="size-4" aria-hidden />}
               </button>
             </div>
-            <p className="mt-2 text-center text-[0.65rem] text-ink/40">Estimates are indicative. Final quotes follow a short conversation.</p>
+            <p className="mt-2 text-center text-[0.72rem] text-ink/60">Runs privately in your browser. Plans are a starting point, not a quote.</p>
           </form>
         </motion.div>
       )}

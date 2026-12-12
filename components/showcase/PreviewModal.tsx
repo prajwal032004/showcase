@@ -36,7 +36,7 @@ export function PreviewModal() {
           <div className="flex flex-wrap items-end justify-between gap-6 pr-14">
             <div>
               <p className="eyebrow text-ink/50">
-                {project.category} · {project.industry} {project.concept && <span className="ml-2 rounded-full bg-deep px-2 py-0.5 text-lav">Concept</span>}
+                {project.industry}
               </p>
               <h2 className="mt-3 font-display text-4xl font-light tracking-[-0.04em] sm:text-5xl">{project.title}</h2>
             </div>
@@ -105,13 +105,9 @@ export function PreviewModal() {
               >
                 <LinkIcon className="size-4" aria-hidden /> Copy link
               </button>
-              {project.liveUrl ? (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-deep underline underline-offset-4">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-deep underline underline-offset-4">
                   Open live site
                 </a>
-              ) : (
-                <p className="text-xs text-ink/45">Live demo link will appear here for real projects.</p>
-              )}
             </div>
           </div>
         </div>

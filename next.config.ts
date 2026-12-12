@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
+  // Earlier design concepts are no longer shown; send old links to the work page.
+  redirects: async () =>
+    ["maison-aurelle", "flowboard", "ember-roast", "arden-residences", "studio-noor", "kinetic-labs"].map((slug) => ({
+      source: `/showcase/${slug}`,
+      destination: "/showcase",
+      permanent: false,
+    })),
   env: { SITE_URL_RESOLVED: siteUrl },
 };
 

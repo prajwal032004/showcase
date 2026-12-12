@@ -5,8 +5,10 @@ import { useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect, useMediaQuery } from "@/lib/hooks";
-import { HeroDeck } from "@/components/home/HeroDeck";
-import { hero, site } from "@/lib/site";
+import { HeroWork } from "@/components/home/HeroWork";
+import Link from "next/link";
+import { hero } from "@/lib/site";
+import { projects } from "@/lib/projects";
 import { ButtonLink } from "@/components/ui/Button";
 import { useIntro, useSmoothScroll } from "@/components/layout/Providers";
 
@@ -19,7 +21,7 @@ export function Hero() {
   const section = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
-  // Desktop: liquid silk + the 3D sculpture. Phones & tablets: a swipeable deck (no WebGL downloaded).
+  // Desktop: liquid silk + the 3D sculpture. Phones & tablets: our live client sites (no WebGL downloaded).
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   // Text entrance once the intro finishes
@@ -69,7 +71,7 @@ export function Hero() {
           <div className="absolute inset-0 -z-10">
             {webglFailed ? <SceneFallback /> : <HeroScene ready={ready} triggerRef={section} onFail={() => setWebglFailed(true)} />}
           </div>
-          {/* The 3D sculpture and what clients get, orbiting on the right */}
+          {/* The 3D sculpture with our live client sites in orbit */}
           {!webglFailed && (
             <div className="pointer-events-none absolute inset-0 z-10">
               <HeroSculpture ready={ready} triggerRef={section} />
@@ -84,19 +86,12 @@ export function Hero() {
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
-          <div data-hero-fade className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink/10 bg-paper/90 py-1.5 pl-2 pr-3.5 text-[0.78rem] text-ink/75 sm:mb-8 sm:text-sm">
-            <span className="relative grid size-5 shrink-0 place-items-center rounded-full bg-deep/10">
-              <span className="animate-pulse-dot size-1.5 rounded-full bg-deep" />
-            </span>
-            <span className="font-medium text-ink">{site.domain}</span>
-            <span className="text-ink/30">/</span>
-            <span className="truncate">
-              <span className="sm:hidden">Web design studio</span>
-              <span className="hidden sm:inline">{hero.status}</span>
-            </span>
-          </div>
+          <p data-hero-fade className="mb-6 flex items-center gap-3 text-sm text-ink/70 sm:mb-8 sm:text-base">
+            <span className="size-2 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFF3CF,#C9A24E_60%,#8A6A22)]" aria-hidden />
+            {hero.status}
+          </p>
 
-          {/* The tagline is the headline. Sized so "craftsmanship" always fits one line, from 320px phones up. */}
+          {/* Sized so the longest line always fits, from 320px phones up. */}
           <h1
             id="hero-title"
             className="display-xl text-[clamp(2.4rem,12.6vw,5.6rem)]! uppercase text-ink md:text-[clamp(5rem,11vw,8rem)]! lg:text-[clamp(4rem,6.6vw,10.5rem)]!"
@@ -123,13 +118,13 @@ export function Hero() {
                 Start a project
               </ButtonLink>
               <ButtonLink href="/showcase" size="lg" variant="secondary">
-                Explore our work
+                See our work
               </ButtonLink>
             </div>
           </div>
-          {/* Phones & tablets: what we deliver, as a swipeable deck */}
+          {/* Phones & tablets: our live client sites */}
           <div data-hero-fade className="mt-12 lg:hidden">
-            <HeroDeck />
+            <HeroWork />
           </div>
         </div>
 
@@ -145,8 +140,13 @@ export function Hero() {
             </span>
             Scroll to explore
           </button>
-          <p className="eyebrow hidden text-ink/45 md:block">
-            {site.location} — Est. {site.founded}
+          <p className="hidden items-center gap-5 text-sm text-ink/60 lg:flex">
+            Live now
+            {projects.map((p) => (
+              <Link key={p.slug} href={`/showcase/${p.slug}`} className="font-medium text-ink underline decoration-gold/50 underline-offset-[6px] transition-colors hover:text-deep hover:decoration-deep">
+                {p.short}
+              </Link>
+            ))}
           </p>
         </div>
       </div>

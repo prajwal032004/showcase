@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, CircleAlert, Copy, ExternalLink, Mail, Pencil, RefreshCw, Sparkles } from "lucide-react";
 import {
   allFields,
-  budgets,
+  sizes,
   buildEmail,
   emptyInquiry,
   formatText,
@@ -143,7 +143,7 @@ export function ContactForm() {
   };
 
   const completion = useMemo(() => {
-    const req = ["name", "email", "type", "budget", "timeline", "description"] as const;
+    const req = ["name", "email", "type", "size", "timeline", "description"] as const;
     return req.filter((f) => !validate(f, data[f])).length / req.length;
   }, [data]);
 
@@ -194,7 +194,7 @@ export function ContactForm() {
 
             <Fieldset legend="Your project" index="02">
               <ChoiceGroup name="type" label="Project type" options={projectTypes} value={data.type} error={errors.type} onChange={(v) => { set("type")(v); setErrors((e) => ({ ...e, type: undefined })); }} />
-              <ChoiceGroup name="budget" label="Budget" options={budgets} value={data.budget} error={errors.budget} onChange={(v) => { set("budget")(v); setErrors((e) => ({ ...e, budget: undefined })); }} />
+              <ChoiceGroup name="size" label="Website size" options={sizes} value={data.size} error={errors.size} onChange={(v) => { set("size")(v); setErrors((e) => ({ ...e, size: undefined })); }} />
               <ChoiceGroup name="timeline" label="Desired timeline" options={timelines} value={data.timeline} error={errors.timeline} onChange={(v) => { set("timeline")(v); setErrors((e) => ({ ...e, timeline: undefined })); }} />
             </Fieldset>
 
@@ -254,7 +254,7 @@ export function ContactForm() {
                   ["Name", data.name],
                   ["Email", data.email],
                   ["Project", data.type],
-                  ["Budget", data.budget],
+                  ["Size", data.size],
                   ["Timeline", data.timeline],
                   ["Business", data.company || "—"],
                 ] as const

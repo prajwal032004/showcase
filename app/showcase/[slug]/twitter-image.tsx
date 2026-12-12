@@ -9,7 +9,7 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
       id: "card",
       size: ogSize,
       contentType: ogContentType,
-      alt: `${p.title} — ${p.type}${p.concept ? " concept" : ""} by Crafto`,
+      alt: `${p.title} — ${p.type} by Crafto`,
     },
   ];
 }
@@ -20,12 +20,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const words = p.title.split(" ");
   const title = words.length > 2 ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")] : [p.title];
   return renderOg({
-    eyebrow: `${p.concept ? "Concept" : "Live project"} · ${p.industry}`,
+    eyebrow: `Live project · ${p.industry}`,
     title: [...title, p.type + "."],
     accent: title.length,
     subtitle: p.summary,
     variant: "project",
     project: p,
-    dark: !p.concept,
+    dark: true,
   });
 }

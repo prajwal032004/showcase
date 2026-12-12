@@ -1,53 +1,51 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CRAFTO PROJECT ANALYZER — runs 100% in the browser.
- *  Reads a free-text project description, detects project type,
- *  industry, features and page count, then produces a scoped
- *  recommendation with an indicative price range and timeline.
- *  Tune prices / rules here; they are estimates, not quotes.
+ *  CRAFTO PROJECT PLANNER — runs 100% in the browser.
+ *  Reads a free-text project description and works out the project
+ *  type, industry, features, pages, effort and timeline.
+ *  It never produces a price: quotes are written by the team.
  * ─────────────────────────────────────────────────────────────
  */
-import { pricing } from "@/lib/site";
-import { budgets, timelines } from "@/lib/inquiry";
+import { sizes, timelines } from "@/lib/inquiry";
 
-type Feature = { id: string; label: string; re: RegExp; cost: number; days: number; weight: number; note?: string };
+type Feature = { id: string; label: string; re: RegExp; days: number; weight: number; note?: string };
 
 const FEATURES: Feature[] = [
-  { id: "shop", label: "Product showcase / catalogue (static, with enquiry buttons)", re: /\b(e-?commerce|shop|store|sell(ing)?|products?|cart|checkout|shopify|woocommerce|inventory|catalog(ue)?)\b/, cost: 6000, days: 3, weight: 10, note: "We build static websites — no carts or online payments. Products are showcased with enquiry, WhatsApp or link-out buttons." },
-  { id: "payments", label: "Link to your payment page", re: /\b(payments?|razorpay|stripe|upi|paypal|pay online|gateway)\b/, cost: 0, days: 0, weight: 2, note: "Online payments need a store or backend, which we don't build — we can link to a payment page from your provider." },
-  { id: "booking", label: "Bookings / appointments", re: /\b(book(ing)?s?|appointments?|reservations?|schedul(e|ing) (a|an|appointments?|visits?|calls?)|booking calendar|slots?)\b/, cost: 8000, days: 4, weight: 14 },
-  { id: "blog", label: "Blog / editable content (CMS)", re: /\b(blog|articles?|news|cms|posts?|update (the )?(content|site) (myself|ourselves)|edit (it )?myself)\b/, cost: 6000, days: 3, weight: 10 },
-  { id: "i18n", label: "Multiple languages", re: /\b(multi-?lingual|languages?|hindi|kannada|marathi|tamil|telugu|arabic|french|translations?)\b/, cost: 7000, days: 3, weight: 12 },
-  { id: "gallery", label: "Gallery / portfolio showcase", re: /\b(gallery|photos?|images?|portfolio|lookbook|videos?)\b/, cost: 3000, days: 1, weight: 5 },
-  { id: "accounts", label: "Member logins (via a third-party tool)", re: /\b(log ?in|sign ?up|user accounts?|member (login|area|portal)|members? area|dashboard|user profiles?|admin panel)\b/, cost: 2000, days: 1, weight: 6, note: "We build static websites, so we don't build logins, dashboards or databases ourselves — we connect a trusted third-party tool (e.g. a booking or membership service) to your site." },
-  { id: "motion", label: "Premium animations / 3D", re: /\b(animations?|animated|3d|three\.?js|interactive|parallax|motion)\b/, cost: 6000, days: 3, weight: 10 },
-  { id: "maps", label: "Maps & locations", re: /\b(maps?|locations?|branches|directions|store locator)\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "integrations", label: "Third-party integrations", re: /\b(crm|api|whatsapp (api|integration|catalog(ue)?)|newsletter|mailchimp|hubspot|zoho|integrat(e|ion)s?|google sheets?)\b/, cost: 5000, days: 2, weight: 10 },
-  { id: "seo", label: "Advanced SEO setup", re: /\b(advanced seo|rank(ing)? (higher|on google)|seo strategy|local seo)\b/, cost: 4000, days: 2, weight: 6 },
-  { id: "testimonials", label: "Reviews & testimonials", re: /\b(testimonials?|reviews?|ratings?|google reviews|client feedback)\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "pricingtable", label: "Pricing / packages table", re: /\b(pricing (table|page)|packages? (page|table)|price list|rate card|plans? (page|comparison))\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "faq", label: "FAQ section", re: /\b(faqs?|frequently asked)\b/, cost: 0, days: 0, weight: 1 },
-  { id: "events", label: "Events / schedule listing", re: /\b(events? (calendar|listing|page)|upcoming events|timetable|schedule page|fixtures|agenda)\b/, cost: 3000, days: 2, weight: 6 },
-  { id: "menu", label: "Digital menu / price list", re: /\b(menu card|digital menu|qr menu|food menu|our menu)\b/, cost: 2000, days: 1, weight: 3 },
-  { id: "downloads", label: "Downloadable brochure / PDFs", re: /\b(brochures?|catalogue pdf|pdfs?|downloads?|downloadable|price sheet|company profile)\b/, cost: 1000, days: 1, weight: 2 },
-  { id: "careers", label: "Careers / job listings", re: /\b(careers?|jobs? (page|listings?|openings)|vacanc(y|ies)|hiring|we are hiring|openings)\b/, cost: 2500, days: 1, weight: 4 },
-  { id: "team", label: "Team / staff profiles", re: /\b(team (page|members|profiles)|staff profiles|our team|meet the team|faculty|doctors? profiles?)\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "video", label: "Video hero / showreel", re: /\b(video (background|hero|banner)|showreel|background video|youtube embeds?|reels?)\b/, cost: 2500, days: 1, weight: 4 },
-  { id: "social", label: "Social media feed", re: /\b(instagram (feed|posts)|social (media )?feed|facebook feed|linkedin feed|social links)\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "chat", label: "WhatsApp / live chat button", re: /\b(live chat|chat ?bot|chat widget|whatsapp|click to chat|tawk|intercom)\b/, cost: 1000, days: 0, weight: 2 },
-  { id: "analytics", label: "Analytics & tracking", re: /\b(analytics|google analytics|tracking|pixel|tag manager|gtm|conversion tracking)\b/, cost: 1500, days: 1, weight: 2 },
-  { id: "darkmode", label: "Dark / light mode", re: /\b(dark mode|light mode|theme toggle|night mode)\b/, cost: 2000, days: 1, weight: 3 },
-  { id: "a11y", label: "Accessibility (WCAG) pass", re: /\b(accessib(le|ility)|wcag|screen readers?|ada compliant)\b/, cost: 3000, days: 2, weight: 5 },
-  { id: "copy", label: "Copywriting", re: /\b(copy ?writ\w*|write (the )?content|content writing|no content|need content|write (the )?text)\b/, cost: 4000, days: 2, weight: 4, note: "Copywriting is quoted per page — share any existing material and we'll shape it." },
-  { id: "branding", label: "Logo / brand identity", re: /\b(logo( design)?|brand identity|brand guide(lines)?|visual identity|rebrand(ing)?)\b/, cost: 6000, days: 3, weight: 6 },
-  { id: "photoshoot", label: "Stock imagery & photo curation", re: /\b(stock (photos|images)|no (photos|images)|need (photos|images|pictures))\b/, cost: 1500, days: 1, weight: 2 },
-  { id: "countdown", label: "Launch countdown / waitlist", re: /\b(countdown|coming soon|waitlist|wait list|pre-?launch|early access)\b/, cost: 1500, days: 1, weight: 3 },
-  { id: "donate", label: "Donate button (link to provider)", re: /\b(donat(e|ions?)|fundrais\w+|crowdfund\w*)\b/, cost: 0, days: 0, weight: 2, note: "Donations are collected through your payment provider — we link to it from a static donate page." },
-  { id: "compare", label: "Comparison / filter for listings", re: /\b(filter (by|listings|products|properties)|filtering|search (bar|listings|properties)|sort by|compare (plans|products|properties))\b/, cost: 3000, days: 2, weight: 6 },
-  { id: "calculator", label: "Interactive calculator", re: /\b(calculators?|emi calc\w*|quote calc\w*|cost estimator|bmi)\b/, cost: 3000, days: 2, weight: 6 },
-  { id: "tour", label: "360° / virtual tour embed", re: /\b(360|virtual tour|walkthrough|3d tour|matterport)\b/, cost: 2000, days: 1, weight: 4 },
-  { id: "speed", label: "Performance tuning (90+ Lighthouse)", re: /\b(fast(er)? loading|speed|performance|lighthouse|core web vitals|page ?speed)\b/, cost: 0, days: 0, weight: 1, note: "Every Crafto site is built static-first for 90+ Lighthouse scores — no extra charge." },
-  { id: "forms", label: "Enquiry / lead forms", re: /\b(forms?|enquir(y|ies)|inquir(y|ies)|leads?|quote requests?|contact)\b/, cost: 0, days: 0, weight: 2 },
+  { id: "shop", label: "Product showcase / catalogue (static, with enquiry buttons)", re: /\b(e-?commerce|shop|store|sell(ing)?|products?|cart|checkout|shopify|woocommerce|inventory|catalog(ue)?)\b/, days: 3, weight: 10, note: "We build static websites — no carts or online payments. Products are showcased with enquiry, WhatsApp or link-out buttons." },
+  { id: "payments", label: "Link to your payment page", re: /\b(payments?|razorpay|stripe|upi|paypal|pay online|gateway)\b/, days: 0, weight: 2, note: "Online payments need a store or backend, which we don't build — we can link to a payment page from your provider." },
+  { id: "booking", label: "Bookings / appointments", re: /\b(book(ing)?s?|appointments?|reservations?|schedul(e|ing) (a|an|appointments?|visits?|calls?)|booking calendar|slots?)\b/, days: 4, weight: 14 },
+  { id: "blog", label: "Blog / editable content (CMS)", re: /\b(blog|articles?|news|cms|posts?|update (the )?(content|site) (myself|ourselves)|edit (it )?myself)\b/, days: 3, weight: 10 },
+  { id: "i18n", label: "Multiple languages", re: /\b(multi-?lingual|languages?|hindi|kannada|marathi|tamil|telugu|arabic|french|translations?)\b/, days: 3, weight: 12 },
+  { id: "gallery", label: "Gallery / portfolio showcase", re: /\b(gallery|photos?|images?|portfolio|lookbook|videos?)\b/, days: 1, weight: 5 },
+  { id: "accounts", label: "Member logins (via a third-party tool)", re: /\b(log ?in|sign ?up|user accounts?|member (login|area|portal)|members? area|dashboard|user profiles?|admin panel)\b/, days: 1, weight: 6, note: "We build static websites, so we don't build logins, dashboards or databases ourselves — we connect a trusted third-party tool (e.g. a booking or membership service) to your site." },
+  { id: "motion", label: "Premium animations / 3D", re: /\b(animations?|animated|3d|three\.?js|interactive|parallax|motion)\b/, days: 3, weight: 10 },
+  { id: "maps", label: "Maps & locations", re: /\b(maps?|locations?|branches|directions|store locator)\b/, days: 1, weight: 3 },
+  { id: "integrations", label: "Third-party integrations", re: /\b(crm|api|whatsapp (api|integration|catalog(ue)?)|newsletter|mailchimp|hubspot|zoho|integrat(e|ion)s?|google sheets?)\b/, days: 2, weight: 10 },
+  { id: "seo", label: "Advanced SEO setup", re: /\b(advanced seo|rank(ing)? (higher|on google)|seo strategy|local seo)\b/, days: 2, weight: 6 },
+  { id: "testimonials", label: "Reviews & testimonials", re: /\b(testimonials?|reviews?|ratings?|google reviews|client feedback)\b/, days: 1, weight: 3 },
+  { id: "pricingtable", label: "Pricing / packages table", re: /\b(pricing (table|page)|packages? (page|table)|price list|rate card|plans? (page|comparison))\b/, days: 1, weight: 3 },
+  { id: "faq", label: "FAQ section", re: /\b(faqs?|frequently asked)\b/, days: 0, weight: 1 },
+  { id: "events", label: "Events / schedule listing", re: /\b(events? (calendar|listing|page)|upcoming events|timetable|schedule page|fixtures|agenda)\b/, days: 2, weight: 6 },
+  { id: "menu", label: "Digital menu / price list", re: /\b(menu card|digital menu|qr menu|food menu|menus?)\b/, days: 1, weight: 3 },
+  { id: "downloads", label: "Downloadable brochure / PDFs", re: /\b(brochures?|catalogue pdf|pdfs?|downloads?|downloadable|price sheet|company profile)\b/, days: 1, weight: 2 },
+  { id: "careers", label: "Careers / job listings", re: /\b(careers?|jobs? (page|listings?|openings)|vacanc(y|ies)|hiring|we are hiring|openings)\b/, days: 1, weight: 4 },
+  { id: "team", label: "Team / staff profiles", re: /\b(team (page|members|profiles)|staff profiles|our team|meet the team|faculty|doctors? profiles?)\b/, days: 1, weight: 3 },
+  { id: "video", label: "Video hero / showreel", re: /\b(video (background|hero|banner)|showreel|background video|youtube embeds?|reels?)\b/, days: 1, weight: 4 },
+  { id: "social", label: "Social media feed", re: /\b(instagram (feed|posts)|social (media )?feed|facebook feed|linkedin feed|social links)\b/, days: 1, weight: 3 },
+  { id: "chat", label: "WhatsApp chat button", re: /\b(live chat|chat ?bot|chat widget|whatsapp|click to chat|tawk|intercom)\b/, days: 0, weight: 2 },
+  { id: "analytics", label: "Analytics & tracking", re: /\b(analytics|google analytics|tracking|pixel|tag manager|gtm|conversion tracking)\b/, days: 1, weight: 2 },
+  { id: "darkmode", label: "Dark / light mode", re: /\b(dark mode|light mode|theme toggle|night mode)\b/, days: 1, weight: 3 },
+  { id: "a11y", label: "Accessibility (WCAG) pass", re: /\b(accessib(le|ility)|wcag|screen readers?|ada compliant)\b/, days: 2, weight: 5 },
+  { id: "copy", label: "Copywriting", re: /\b(copy ?writ\w*|write (the )?content|content writing|no content|need content|write (the )?text)\b/, days: 2, weight: 4, note: "We can plan copywriting page by page — share any existing material and we'll shape it." },
+  { id: "branding", label: "Logo / brand identity", re: /\b(logo( design)?|brand identity|brand guide(lines)?|visual identity|rebrand(ing)?)\b/, days: 3, weight: 6 },
+  { id: "photoshoot", label: "Stock imagery & photo curation", re: /\b(stock (photos|images)|no (photos|images)|need (photos|images|pictures))\b/, days: 1, weight: 2 },
+  { id: "countdown", label: "Launch countdown / waitlist", re: /\b(countdown|coming soon|waitlist|wait list|pre-?launch|early access)\b/, days: 1, weight: 3 },
+  { id: "donate", label: "Donate button (link to provider)", re: /\b(donat(e|ions?)|fundrais\w+|crowdfund\w*)\b/, days: 0, weight: 2, note: "Donations are collected through your payment provider — we link to it from a static donate page." },
+  { id: "compare", label: "Comparison / filter for listings", re: /\b(filter (by|listings|products|properties)|filtering|search (bar|listings|properties)|sort by|compare (plans|products|properties))\b/, days: 2, weight: 6 },
+  { id: "calculator", label: "Interactive calculator", re: /\b(calculators?|emi calc\w*|quote calc\w*|cost estimator|bmi)\b/, days: 2, weight: 6 },
+  { id: "tour", label: "360° / virtual tour embed", re: /\b(360|virtual tour|walkthrough|3d tour|matterport)\b/, days: 1, weight: 4 },
+  { id: "speed", label: "Performance tuning (90+ Lighthouse)", re: /\b(fast(er)? loading|speed|performance|lighthouse|core web vitals|page ?speed)\b/, days: 0, weight: 1, note: "Every Crafto site is built static-first for 90+ Lighthouse scores — no extra charge." },
+  { id: "forms", label: "Enquiry / lead forms", re: /\b(forms?|enquir(y|ies)|inquir(y|ies)|leads?|quote requests?|contact)\b/, days: 0, weight: 2 },
 ];
 
 const INDUSTRIES: { id: string; label: string; re: RegExp; pages: string[] }[] = [
@@ -118,24 +116,59 @@ export type Estimate = {
   features: { id: string; label: string; note?: string }[];
   pages: string[];
   pageCount: number;
-  low: number;
-  high: number;
   weeks: [number, number];
   complexity: number;
   complexityLabel: "Simple" | "Moderate" | "Advanced" | "Complex";
-  budgetOption: string;
+  sizeOption: string;
   timelineOption: string;
   confidence: number;
   summary: string;
   notes: string[];
 };
 
-const roundK = (n: number) => Math.round(n / 1000) * 1000;
-export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const NEGATION = /\b(?:no|without|remove|skip|drop|(?:do ?n['’]?t|do not) (?:need|want)|no need (?:for|of))\b\s+(?:any |a |an |the )?([^.,;!?\n]*?)(?=$|[.,;!?\n]|\b(?:but|instead|with)\b)/gi;
+
+/** "No blog", "without animations", "remove the gallery" → features the visitor does not want. */
+function splitNegations(raw: string) {
+  const dropped = new Set<string>();
+  const kept: string[] = [];
+  // Each line is one message; a later line can bring something back that an earlier one removed.
+  for (const line of raw.split("\n")) {
+    const positive = line.replace(NEGATION, (all: string, what: string) => {
+      // "no logo", "no content" or "no photos" means they need it, not that they don't want it
+      if (/^(logo|content|photos?|images?|text|copy|website|site)\b/i.test(what) && /^(no|without|do)/i.test(all)) return all;
+      const hits = FEATURES.filter((f) => f.re.test(what.toLowerCase()));
+      if (!hits.length) return all;
+      hits.forEach((f) => dropped.add(f.id));
+      return " ";
+    });
+    FEATURES.forEach((f) => dropped.has(f.id) && f.re.test(positive.toLowerCase()) && dropped.delete(f.id));
+    kept.push(positive);
+  }
+  return { kept: kept.join("\n"), dropped };
+}
+
+/** Useful additions this plan does not have yet, phrased as things the visitor can tap. */
+export function nextIdeas(e: Estimate) {
+  const has = new Set(e.features.map((f) => f.id));
+  const visits = /clinic|health|dental|salon|beauty|fitness|gym|vet|eye|counsel|wellness|restaurant|caf|hotel/i.test(e.industry ?? "");
+  const ideas: [string, string][] = [
+    ["chat", "Add a WhatsApp button"],
+    ["gallery", "Add a photo gallery"],
+    ["testimonials", "Add customer reviews"],
+    ["maps", "Add a map"],
+    ["blog", "Add a blog"],
+    ["i18n", "Add a Hindi version"],
+    ["motion", "Add premium animations"],
+  ];
+  if (visits) ideas.unshift(["booking", "Add online bookings"]);
+  return ideas.filter(([id]) => !has.has(id)).slice(0, 3).map(([, label]) => label);
+}
 
 /** Does this message describe a project? `semanticFeatures` = features the on-device model recognised. */
 export function hasProjectSignal(text: string, semanticFeatures = 0) {
   const t = text.toLowerCase();
+  if (/\b(website|site|page)\b.*\b(chahiye|banana|banani|banwana|banwani|banao|bana do)\b/.test(t)) return true; // Hinglish
   const f = FEATURES.filter((x) => x.re.test(t)).length;
   const i = INDUSTRIES.some((x) => x.re.test(t));
   const intent = /\b(need|want|looking for|build|create|make|planning|require)\b.*\b(website|site|store|page|app|portfolio|shop)\b/.test(t);
@@ -149,8 +182,11 @@ export function hasProjectSignal(text: string, semanticFeatures = 0) {
  * @param semantic  feature ids the on-device model recognised from meaning ("guests reserve a table" → booking)
  */
 export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
-  const sem = new Set(semantic);
-  const t = ` ${raw.toLowerCase().replace(/\s+/g, " ")} `;
+  const { kept, dropped } = splitNegations(raw);
+  const sem = new Set(semantic.filter((id) => !dropped.has(id)));
+  // an appointment is not a product: "salon with online booking" must not become a shop
+  if (FEATURES.some((f) => f.id === "booking" && f.re.test(kept.toLowerCase()))) sem.delete("shop");
+  const t = ` ${kept.toLowerCase().replace(/\s+/g, " ")} `;
   // "ten pages" → "10 pages"
   const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20 };
   const tn = t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)(?=\s*(-|to)?\s*\w*\s*pages?\b)/g, (w) => String(WORDS[w]));
@@ -165,12 +201,13 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
 
   const industry = INDUSTRIES.find((i) => i.re.test(t));
   const features = FEATURES.filter(
-    (f) => (f.re.test(t) || sem.has(f.id)) && !(f.id === "shop" && !sem.has("shop") && !/\b(sell|cart|checkout|products?|catalog(ue)?|shop|store|e-?commerce)\b/.test(t))
+    (f) => !dropped.has(f.id) && (f.re.test(t) || sem.has(f.id)) && !(f.id === "shop" && !sem.has("shop") && !/\b(sell|cart|checkout|products?|catalog(ue)?|shop|store|e-?commerce)\b/.test(t))
   );
 
   // Pages
-  const pageMatch = tn.match(/(\d{1,2})\s*(-|to)?\s*(\d{1,2})?\s*pages?/);
-  const core = type === "Landing page" ? ["Single landing page"] : ["Home", "About", "Services", "Contact"];
+  // the latest page count wins, so "make it 8 pages" updates an earlier number
+  const pageMatch = [...tn.matchAll(/(\d{1,2})\s*(-|to)?\s*(\d{1,2})?\s*pages?/g)].at(-1);
+  const core = type === "Landing page" ? ["Single landing page"] : ["Home", "About", "Services", "Contact"].filter((p) => p !== "Services" || !industry?.pages.some((x) => /^(services|treatments|menu)\b/i.test(x)));
   const extra = industry && type !== "Landing page" ? industry.pages : [];
   const featurePages: string[] = [];
   if (features.some((f) => f.id === "blog")) featurePages.push("Blog");
@@ -179,14 +216,8 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   let pageCount = pageMatch ? Math.max(1, parseInt(pageMatch[3] || pageMatch[1], 10)) : pages.length;
   if (type === "Landing page" && !pageMatch) pageCount = 1;
 
-  // Price model (indicative)
-  const base = pricing.startingPrice;
   const includedPages = type === "Landing page" ? 1 : 5;
   const extraPages = Math.max(0, pageCount - includedPages);
-  const featureCost = features.reduce((s, f) => s + f.cost, 0);
-  const total = base + extraPages * 2000 + featureCost;
-  const low = roundK(total);
-  const high = roundK(total * 1.35 + 3000);
 
   // Timeline
   const baseDays = type === "Landing page" ? 7 : 12;
@@ -198,8 +229,7 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   const complexity = Math.min(100, 12 + features.reduce((s, f) => s + f.weight, 0) + extraPages * 3 + (wantsApp ? 15 : 0));
   const complexityLabel = complexity < 30 ? "Simple" : complexity < 55 ? "Moderate" : complexity < 80 ? "Advanced" : "Complex";
 
-  const budgetOption =
-    high <= 25000 ? budgets[0] : high <= 50000 ? budgets[1] : high <= 100000 ? budgets[2] : budgets[3];
+  const sizeOption = pageCount <= 1 ? sizes[0] : pageCount <= 5 ? sizes[1] : pageCount <= 10 ? sizes[2] : sizes[3];
   const timelineOption = wHigh <= 2 ? timelines[1] : wHigh <= 4 ? timelines[2] : wHigh <= 12 ? timelines[3] : timelines[4];
 
   const signals = features.length + (industry ? 1 : 0) + (pageMatch ? 1 : 0) + (type !== "Business website" ? 1 : 0);
@@ -209,10 +239,15 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   if (wantsApp)
     notes.push("We build static websites only — no custom web apps, databases or backends. We'll craft the website and connect trusted third-party tools for app-like features, or point you to a partner for full custom software.");
   features.forEach((f) => f.note && notes.push(f.note));
-  notes.push("Hosting and domain are not included in the estimate.");
 
-  const featureText = features.filter((f) => !["forms", "faq", "speed"].includes(f.id)).map((f) => f.label.toLowerCase());
-  const summary = `${industry ? `${industry.label} · ` : ""}${type}${featureText.length ? ` with ${featureText.slice(0, 3).join(", ")}${featureText.length > 3 ? " and more" : ""}` : ""}.`;
+  // "Bookings / appointments" → "bookings"; keeps names like WhatsApp as written
+  const plain = (label: string) => {
+    const short = label.replace(/\s*\(.*?\)/g, "").split(" / ")[0];
+    return /^(WhatsApp|FAQ|SEO|360)/.test(short) ? short : short.charAt(0).toLowerCase() + short.slice(1);
+  };
+  const names = features.filter((f) => !["forms", "faq", "speed"].includes(f.id)).map((f) => plain(f.label)).slice(0, 4);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "");
+  const summary = `${type}${list ? ` with ${list}` : ""}.`;
 
   return {
     type,
@@ -220,12 +255,10 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
     features: features.map(({ id, label, note }) => ({ id, label, note })),
     pages,
     pageCount,
-    low,
-    high,
     weeks: [wLow, wHigh],
     complexity,
     complexityLabel,
-    budgetOption,
+    sizeOption,
     timelineOption,
     confidence,
     summary,
@@ -234,15 +267,5 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
 }
 
 export function estimateToText(e: Estimate) {
-  return [
-    `Here's my read on your project: **${e.summary}**`,
-    `• Suggested pages (${e.pageCount}): ${e.pages.slice(0, 8).join(", ")}`,
-    e.features.length ? `• Key features: ${e.features.map((f) => f.label).join(", ")}` : "",
-    `• Complexity: ${e.complexityLabel} (${e.complexity}/100)`,
-    `• Indicative investment: **${inr(e.low)} – ${inr(e.high)}**`,
-    `• Typical timeline: **${e.weeks[0]}–${e.weeks[1]} weeks**`,
-    `This is a rough, automated estimate — the final quote is confirmed after a short conversation about scope.`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+  return `Here's a starting plan: **${e.summary}**\n${e.pageCount === 1 ? "One focused page" : `Around ${e.pageCount} pages`}, roughly **${e.weeks[0]}–${e.weeks[1]} weeks** from kick-off to launch.${e.notes.length ? `\n\nGood to know: ${e.notes[0]}` : ""}`;
 }

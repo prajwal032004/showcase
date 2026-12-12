@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProject(slug);
   if (!p) return {};
   return pageMetadata({
-    title: `${p.title} — ${p.concept ? "Concept" : "Case Study"}`,
-    description: `${p.summary} ${p.concept ? "A design concept" : "A live project"} by Crafto: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
+    title: `${p.title} — Case Study`,
+    description: `${p.summary} A live project by Crafto: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
     path: `/showcase/${p.slug}`,
   });
 }
@@ -33,19 +33,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const idx = projects.indexOf(p);
   const next = projects[(idx + 1) % projects.length];
-  const prev = projects[(idx - 1 + projects.length) % projects.length];
 
   return (
     <article data-project-slug={p.slug}>
       <header className="panel relative mt-2 bg-paper pb-16 pt-32 ring-1 ring-inset ring-gold/15 sm:pt-40">
         <div className="container-x">
           <Link href="/showcase" className="group inline-flex items-center gap-2 text-sm text-ink/60 hover:text-deep">
-            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden /> Back to showcase
+            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden /> Back to our work
           </Link>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
             <div>
               <SectionLabel>
-                {p.category} · {p.industry}
+                {p.industry}
               </SectionLabel>
               <h1 className="display-xl mt-6">{p.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{p.summary}</p>
@@ -54,7 +53,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {[
                 ["Type", p.type],
                 ["Year", p.year],
-                ["Status", p.concept ? "Concept" : "Live"],
+                ["Status", "Live"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="eyebrow text-ink/45">{k}</dt>
@@ -80,12 +79,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {p.media?.gallery?.length ? (
+      {p.media.gallery?.length ? (
         <section aria-label="More screens" className="pb-16 sm:pb-24">
           <div className={`container-x grid gap-6 ${p.media.gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
             {p.media.gallery.map((src, i) => (
               <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-3xl ring-1 ring-ink/[0.06]" data-ctx-image>
-                <Image src={src} alt={`${p.title} — screen ${i + 2}`} fill sizes={p.media!.gallery!.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "100vw"} className="object-cover object-top" />
+                <Image src={src} alt={`${p.title} — screen ${i + 2}`} fill sizes={p.media.gallery!.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "100vw"} className="object-cover object-top" />
               </div>
             ))}
           </div>
@@ -106,21 +105,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               The idea
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink/70">{p.description}</p>
-            {p.concept && (
-              <p className="mt-6 rounded-3xl border border-deep/20 bg-deep/[0.05] p-4 text-sm text-ink/70">
-                This is a concept project created to demonstrate our design approach. It does not represent a real client engagement.
-              </p>
-            )}
             <div className="mt-8 flex flex-wrap gap-3">
-              {p.liveUrl ? (
-                <ButtonLink href={p.liveUrl} external icon>
-                  Visit live site
-                </ButtonLink>
-              ) : (
-                <ButtonLink href="/contact" icon>
-                  Build something similar
-                </ButtonLink>
-              )}
+              <ButtonLink href={p.liveUrl} external icon>
+                Visit live site
+              </ButtonLink>
             </div>
           </div>
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
@@ -157,27 +145,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <nav aria-label="More projects" className="grid border-t hairline bg-lav sm:grid-cols-2">
-        {[
-          ["Previous", prev, ArrowLeft],
-          ["Next", next, ArrowRight],
-        ].map(([label, proj, Icon]) => {
-          const pr = proj as typeof p;
-          const I = Icon as typeof ArrowLeft;
-          return (
-            <Link
-              key={label as string}
-              href={`/showcase/${pr.slug}`}
-              className="group flex items-center justify-between gap-6 border-ink/10 p-8 transition-colors hover:bg-paper sm:p-12 sm:[&:first-child]:border-r"
-            >
-              <span>
-                <span className="eyebrow text-ink/45">{label as string} project</span>
-                <span className="mt-3 block font-display text-3xl font-light tracking-[-0.04em] sm:text-4xl">{pr.title}</span>
-              </span>
-              <I className="size-6 text-deep transition-transform group-hover:translate-x-1" aria-hidden />
-            </Link>
-          );
-        })}
+      <nav aria-label="Next project" className="panel my-3 bg-lav ring-1 ring-inset ring-gold/15">
+        <Link href={`/showcase/${next.slug}`} className="group container-x flex items-center justify-between gap-6 py-12 sm:py-16">
+          <span>
+            <span className="text-sm text-ink/60">Next project</span>
+            <span className="mt-2 block font-display text-3xl font-light tracking-[-0.04em] sm:text-5xl">{next.title}</span>
+          </span>
+          <ArrowRight className="size-7 shrink-0 text-deep transition-transform duration-500 group-hover:translate-x-2" aria-hidden />
+        </Link>
       </nav>
 
       <FinalCTA />

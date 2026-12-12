@@ -78,9 +78,9 @@ export function moderate(input: string): Moderation {
 /** Polite, non-engaging boundary replies (the offending text is never echoed back). */
 export function boundaryReply(strikes: number) {
   if (strikes >= 3)
-    return "I'll pause here. If you'd like help with a website, pricing or your project, I'm happy to continue — just keep it respectful.";
-  if (strikes === 2) return "Let's keep this respectful, please. Ask me about services, pricing or your project and I'll gladly help.";
-  return "I'm here to help with websites, pricing and project planning — and I keep conversations respectful. How can I help with your project?";
+    return "I'll pause here. If you'd like help with a website or your project, I'm happy to continue — just keep it respectful.";
+  if (strikes === 2) return "Let's keep this respectful, please. Ask me about services, our work or your project and I'll gladly help.";
+  return "I'm here to help with websites and project planning — and I keep conversations respectful. How can I help with your project?";
 }
 
 export const FORM_MODERATION_MESSAGE = "Please keep it professional — remove any offensive language and try again.";

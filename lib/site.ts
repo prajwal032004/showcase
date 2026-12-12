@@ -55,98 +55,86 @@ export const legalNav = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ] as const;
 
-export const pricing = {
-  currency: "INR",
-  symbol: "₹",
-  startingPrice: 15000,
-  startingPriceLabel: "₹15,000",
-  summary: "Thoughtfully designed and professionally built websites starting at ₹15,000.",
+/** What a Crafto website includes. No amounts here on purpose: every project gets its own written quote. */
+export const offer = {
+  summary: "Design, build and launch, handled by the same two people. You get a clear written quote after one short conversation.",
   included: [
-    "A professionally designed, custom website",
-    "Up to approximately 5 core pages, depending on scope",
-    "Homepage, About, Services and Contact pages",
-    "Responsive layouts for mobile, tablet and desktop",
+    "A custom design made for your brand",
+    "Around five core pages, planned with you",
+    "Layouts for mobile, tablet and desktop",
+    "Enquiry form that reaches your inbox",
     "Basic on-page SEO setup",
-    "Working contact form",
-    "Social media links",
-    "Tasteful, performance-friendly animations",
-    "Deployment assistance",
+    "Smooth, lightweight animation",
+    "Domain and business email guidance",
+    "Social links and share previews",
+    "Launch on your own domain",
   ],
   notIncluded: [
     "Domain registration and renewal",
-    "Hosting plans and server costs",
-    "Paid themes, plugins, fonts or stock assets",
-    "Paid third-party integrations and platform fees",
-    "Online stores, carts and payment checkouts (we build static websites)",
-    "Backend development of any kind (servers, databases, logins, dashboards, APIs)",
-    "Additional pages or features beyond the agreed scope",
+    "Hosting plans",
+    "Paid fonts, stock assets or third-party tools",
+    "Online stores, carts and payment checkouts",
+    "Backend work: servers, databases, logins, dashboards, APIs",
+    "Pages or features beyond the agreed scope",
   ],
   fineprint:
     "Exact deliverables, page count, integrations and scope are confirmed in writing before work begins. Hosting, domain and paid third-party services are paid directly by you. We build static websites — we do not build online stores or backend services.",
   noBackend:
     "We build static websites — fast, secure, affordable to host and easy to maintain. We don't build online stores, carts or payment checkouts, user logins, databases, admin dashboards or custom backends. Where a site needs something like bookings, forms or chat, we connect trusted third-party tools to your static site.",
-  /** Dummy breakdown — edit amounts freely; they should add up to startingPrice. */
-  breakdown: [
+  /** How a quote happens */
+  quote: [
+    { title: "Tell us the idea", text: "A few lines are enough. The AI planner can help you put it into words." },
+    { title: "We plan it together", text: "One short conversation about pages, features and dates." },
+    { title: "You get a written quote", text: "One document with the scope, the timeline and the cost. Nothing starts until you agree." },
+  ],
+  /** Every stage of a project, in order */
+  stages: [
     {
       id: "consult",
-      label: "Discovery & consultation",
-      amount: 1000,
-      color: "#F1D58E",
+      label: "Discovery and consultation",
       details: ["Kick-off call to understand your business and goals", "Sitemap and page plan", "Written scope and timeline"],
     },
     {
       id: "domain",
-      label: "Domain consultation & GoDaddy guidance",
-      amount: 1500,
-      color: "#E2C276",
+      label: "Domain guidance",
       provider: "GoDaddy",
       details: [
         "Help choosing a short, brandable name and the right extension (.com / .in)",
-        "Step-by-step walkthrough to buy it on GoDaddy in your own name",
+        "Step-by-step walkthrough to buy it in your own name",
         "Which add-ons you can safely skip",
         "Secure access setup so we can connect it without your password",
       ],
     },
     {
-      id: "email",
-      label: "Business email setup & handover",
-      amount: 2000,
-      color: "#C9A24E",
-      details: ["Professional address on your domain (e.g. hello@yourbrand.com)", "DNS records configured (MX, SPF, DKIM) for reliable delivery", "Mailbox handed over with login guidance for phone and desktop"],
-    },
-    {
       id: "design",
-      label: "UI/UX design (up to ~5 pages)",
-      amount: 4000,
-      color: "#9A7628",
+      label: "Design",
       details: ["Layout and content hierarchy for each page", "Visual design matched to your brand", "Mobile, tablet and desktop layouts"],
     },
     {
       id: "build",
-      label: "Frontend development & responsive build",
-      amount: 4500,
-      color: "#22396F",
-      details: ["Fast, modern frontend build", "Contact form and social links", "Tasteful animations", "Cross-browser and device testing"],
+      label: "Development",
+      details: ["Fast, modern frontend build", "Enquiry form and social links", "Lightweight animation", "Testing across browsers and devices"],
+    },
+    {
+      id: "email",
+      label: "Business email setup",
+      details: ["Professional address on your domain (e.g. hello@yourbrand.com)", "DNS records configured (MX, SPF, DKIM) for reliable delivery", "Mailbox handed over with login guidance for phone and desktop"],
     },
     {
       id: "seo",
-      label: "Basic SEO setup",
-      amount: 1000,
-      color: "#010736",
+      label: "Basic SEO",
       details: ["Page titles, descriptions and social previews", "Sitemap and robots", "Google Search Console submission"],
     },
     {
       id: "launch",
-      label: "Deployment & launch",
-      amount: 1000,
-      color: "#0D1C42",
+      label: "Launch and handover",
       details: ["Deployment to your hosting", "Domain connection and SSL check", "Final review and handover"],
     },
   ],
   thirdParty: [
-    { label: "Domain name", note: "Paid directly to GoDaddy (yearly). Price depends on the name and extension." },
-    { label: "Email mailbox plan", note: "Paid directly to your email provider if a paid plan is chosen." },
-    { label: "Hosting", note: "Many small sites can run on free or low-cost hosting tiers; we advise on the best fit." },
+    { label: "Domain name", note: "Bought yearly from the registrar, in your own name." },
+    { label: "Email mailbox plan", note: "Only if you choose a paid mailbox provider." },
+    { label: "Hosting", note: "Many small sites run on free or low-cost hosting. We advise on the best fit." },
   ],
   domainGuide: [
     { title: "Search your name", text: "Go to godaddy.com and search for the name you want. Try a couple of variations." },
@@ -158,7 +146,7 @@ export const pricing = {
 } as const;
 
 export const hero = {
-  status: "Independent web design & development studio",
+  status: "Independent web design studio",
   /** Hero headline, split into display lines. `accent` lines render in italic royal.
    *  (The tagline itself lives in the "Our promise" section right below.) */
   headline: [
@@ -166,7 +154,7 @@ export const hero = {
     { text: "crafted", accent: true },
     { text: "to stand out.", accent: false },
   ],
-  sub: "Crafto designs and builds fast, secure static websites that help businesses stand out, build trust and turn visitors into customers.",
+  sub: "We design and build fast, secure websites that help businesses earn trust and turn visitors into customers.",
 } as const;
 
 export function absoluteUrl(path = "/") {

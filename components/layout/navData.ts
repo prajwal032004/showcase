@@ -1,5 +1,5 @@
 import { services } from "@/lib/services";
-import { projects, categories } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 
 /** Mega-menu content for every top-level nav item — kept short on purpose (the logo links home). */
 export type NavLink = { label: string; href: string; desc?: string };
@@ -8,7 +8,7 @@ export type NavMenu = {
   label: string;
   intro: string;
   columns: { title: string; links: NavLink[] }[];
-  feature?: "pricing" | "project" | "contact" | "founders" | "home";
+  feature?: "offer" | "project" | "contact" | "founders" | "home";
 };
 
 export const navMenus: NavMenu[] = [
@@ -33,8 +33,8 @@ export const navMenus: NavMenu[] = [
   {
     href: "/services",
     label: "Services",
-    intro: "Fast, secure static websites — from ₹15,000.",
-    feature: "pricing",
+    intro: "Design, build and launch, all in one place.",
+    feature: "offer",
     columns: [
       {
         title: "Services",
@@ -43,8 +43,8 @@ export const navMenus: NavMenu[] = [
       {
         title: "Plan",
         links: [
-          { label: "Pricing", href: "/services#pricing", desc: "What's included" },
-          { label: "Cost breakdown", href: "/services#breakdown", desc: "Where ₹15,000 goes" },
+          { label: "What's included", href: "/services#included", desc: "With every website" },
+          { label: "How it works", href: "/services#stages", desc: "Seven stages" },
           { label: "FAQ", href: "/services#faq", desc: "Quick answers" },
         ],
       },
@@ -53,18 +53,12 @@ export const navMenus: NavMenu[] = [
   {
     href: "/showcase",
     label: "Work",
-    intro: "Live client work and design concepts.",
+    intro: "Websites we built that are live today.",
     feature: "project",
     columns: [
       {
         title: "Browse",
-        links: categories
-          .filter((c) => c === "All" || projects.some((p) => p.category === c))
-          .map((c) => ({
-            label: c === "All" ? "All work" : c,
-            href: c === "All" ? "/showcase" : `/showcase?category=${encodeURIComponent(c)}`,
-            desc: `${c === "All" ? projects.length : projects.filter((p) => p.category === c).length} project${(c === "All" ? projects.length : projects.filter((p) => p.category === c).length) === 1 ? "" : "s"}`,
-          })),
+        links: [{ label: "All work", href: "/showcase" }, ...projects.map((p) => ({ label: p.short, href: `/showcase/${p.slug}`, desc: p.industry }))],
       },
     ],
   },
@@ -78,7 +72,7 @@ export const navMenus: NavMenu[] = [
         title: "Get in touch",
         links: [
           { label: "Start a project", href: "/contact", desc: "Guided inquiry form" },
-          { label: "AI project planner", href: "/contact#planner-title", desc: "Instant estimate" },
+          { label: "AI project planner", href: "/contact#planner-title", desc: "Pages, features, timeline" },
           { label: "Book a consultation", href: "/contact?type=Consultation", desc: "Offline or online" },
         ],
       },

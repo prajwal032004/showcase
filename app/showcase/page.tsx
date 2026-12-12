@@ -1,34 +1,22 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
-import { ShowcaseGrid } from "@/components/showcase/ShowcaseGrid";
+import { WorkPanels } from "@/components/work/WorkPanels";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Showcase — Live Websites & Design Concepts",
-  description:
-    "Live client websites and design concepts across business, SaaS, fashion and portfolios — with desktop and mobile previews of every project.",
+  title: "Our Work — Live Client Websites",
+  description: "Websites designed and built by Crafto: BSM Security in Goa and Synkyn Studios in Bengaluru, with desktop and mobile previews and links to both live sites.",
   path: "/showcase",
 });
 
 export default function ShowcasePage() {
   return (
     <>
-      <PageHero
-        label="Showcase"
-        title={["Made to inspire.", "Designed to perform."]}
-        accent={1}
-        intro="Explore the digital experiences, concepts and designs that define our approach."
-      >
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper/70 px-4 py-2 text-sm text-ink/65">
-          <span className="size-1.5 rounded-full bg-gold" />
-          Projects marked “Live” are client websites. The rest are design concepts.
-        </p>
-      </PageHero>
-      <Suspense fallback={<div className="min-h-[60vh] bg-lav" />}>
-        <ShowcaseGrid />
-      </Suspense>
+      <PageHero label="Our work" title={["Real clients.", "Live websites."]} accent={1} intro="Every project here was designed and built by us, and is online right now." />
+      <section aria-label="Projects" className="panel my-3 bg-night p-3 sm:p-5">
+        <WorkPanels />
+      </section>
       <FinalCTA title="Want your project to be the next one here?" cta="Start a project" />
     </>
   );

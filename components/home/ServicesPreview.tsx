@@ -279,12 +279,8 @@ function BusinessScene() {
       {[0, 1, 2].map((i) => (
         <g key={i} className={`${E} group-hover:[transform:translateY(-6px)]`} style={{ transitionDelay: `${i * 70}ms` }}>
           <rect x={34 + i * 70} y="100" width="60" height="52" rx="10" fill={i === 1 ? ROYAL : "#F6EBCB"} />
-          <text x={64 + i * 70} y="130" textAnchor="middle" fontSize="15" fontWeight="600" fill={i === 1 ? CREAM : NAVY} fontFamily="var(--font-display), sans-serif">
-            {["12+", "4.9", "100"][i]}
-          </text>
-          <text x={64 + i * 70} y="144" textAnchor="middle" fontSize="7" letterSpacing="1" fill={i === 1 ? "rgb(var(--rgb-lav)/.7)" : "rgb(var(--rgb-ink)/.5)"} fontFamily="var(--font-mono), monospace">
-            {["YEARS", "RATING", "SPEED"][i]}
-          </text>
+          <circle cx={64 + i * 70} cy="118" r="7" fill={i === 1 ? GOLD_SOFT : ROYAL} />
+          <rect x={46 + i * 70} y="134" width="36" height="5" rx="2.5" fill={i === 1 ? "rgb(var(--rgb-lav)/.6)" : "rgb(var(--rgb-ink)/.25)"} />
         </g>
       ))}
       <rect x="34" y="162" width="72" height="12" rx="6" fill={GOLD} />
@@ -294,7 +290,6 @@ function BusinessScene() {
         <text x="236" y="64" fontSize="18" fill={GOLD_SOFT} fontFamily="var(--font-display), serif">“</text>
         <rect x="236" y="70" width="92" height="6" rx="3" fill="rgb(var(--rgb-lav)/.5)" />
         <rect x="236" y="82" width="70" height="6" rx="3" fill="rgb(var(--rgb-lav)/.3)" />
-        <text x="236" y="102" fontSize="9" fill={GOLD_SOFT} fontFamily="var(--font-body), sans-serif">★★★★★</text>
       </g>
       {/* WhatsApp-style enquiry bubble */}
       <g className={`${E} group-hover:[transform:translateY(-8px)]`}>

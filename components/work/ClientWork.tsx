@@ -1,4 +1,4 @@
-import { clientProjects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import { SectionLabel } from "@/components/ui/Section";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,7 +6,7 @@ import { DesktopMockup, MobileMockup } from "@/components/showcase/SiteMockup";
 import { LaunchGallery } from "@/components/work/LaunchGallery";
 import { cn } from "@/lib/utils";
 
-/** "Who have we worked for?" — real client work only (concept projects live in the showcase). */
+/** "Who have we worked for?" — every live client project. */
 export function ClientWork({ index }: { index?: string }) {
   return (
     <section id="clients" aria-labelledby="clients-title" className="panel relative isolate my-3 overflow-hidden bg-night py-24 text-lav sm:py-32">
@@ -21,7 +21,7 @@ export function ClientWork({ index }: { index?: string }) {
         </SectionLabel>
         <SplitReveal id="clients-title" as="h2" text="Who have we worked for?" className="display-lg mt-6 max-w-4xl" />
 
-        {clientProjects.map((p, i) => {
+        {projects.map((p, i) => {
           const flip = i % 2 === 1;
           return (
             <article key={p.slug} aria-labelledby={`client-${p.slug}`} className={i ? "mt-24 sm:mt-32" : "mt-14 sm:mt-16"}>
@@ -35,7 +35,7 @@ export function ClientWork({ index }: { index?: string }) {
                   <h3 id={`client-${p.slug}`} className="font-display text-[clamp(1.9rem,2.9vw,3.2rem)] font-light leading-[1.04] tracking-[-0.035em]">
                     {p.title}
                   </h3>
-                  <p className="mt-5 max-w-md text-base leading-relaxed text-lav/70">{p.client?.intro ?? p.summary}</p>
+                  <p className="mt-5 max-w-md text-base leading-relaxed text-lav/70">{p.client.intro}</p>
                   {p.client && (
                     <dl className="mt-8 max-w-md border-t border-gold-soft/20">
                       {[

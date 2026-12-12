@@ -25,7 +25,7 @@ const principles = [
   ["Design should solve problems", "Beautiful is the baseline. Every decision should make something clearer, easier or more persuasive."],
   ["Useful and beautiful", "A website earns attention with craft and keeps it with clarity. We refuse to trade one for the other."],
   ["Performance is design", "Speed is part of the experience. Lean static pages respect your visitors' time, data and patience."],
-  ["Every business deserves it", "Great websites shouldn't be reserved for big budgets. We build thoughtfully at every scale."],
+  ["Every business deserves it", "Great websites shouldn't be reserved for big companies. We build thoughtfully at every scale."],
   ["Plain, honest talk", "Clear scope, honest timelines and plain language — no jargon, no surprises."],
   ["Built for real goals", "Enquiries, bookings, trust. We design around the outcome you actually need."],
 ];
@@ -33,7 +33,7 @@ const principles = [
 const different = [
   ["Direct collaboration", "You speak with the founders who design and build your site."],
   ["Personalised design", "No recycled templates — a visual identity made for your brand."],
-  ["Transparent pricing", "A clear starting price and a written scope before work begins."],
+  ["One clear quote", "Scope, timeline and cost in writing before any work begins."],
   ["Static, fast & secure", "Modern static websites: quick to load, cheap to host, nothing to hack."],
   ["Attention to detail", "Spacing, motion, states, accessibility — the small things done properly."],
   ["Offline consultation", "Meet us in person or online — whichever suits you."],
@@ -100,7 +100,7 @@ export default function AboutPage() {
 
       <Marquee
         className="panel bg-deep py-7 font-display text-[clamp(1.6rem,3.4vw,3rem)] font-light tracking-[-0.03em] text-lav"
-        items={["Direct collaboration", "Hand-crafted design", "Static & secure", "Transparent pricing", "Attention to detail"]}
+        items={["Direct collaboration", "Hand-crafted design", "Static & secure", "Clear written quotes", "Attention to detail"]}
         duration={45}
       />
 

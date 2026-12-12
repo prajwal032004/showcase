@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarClock, ChevronDown, Clock, Copy, Globe2, Mail, MessageSquareText, Sparkles } from "lucide-react";
-import { site, socials, pricing } from "@/lib/site";
-import { projects, categories } from "@/lib/projects";
+import { site, socials } from "@/lib/site";
+import { projects } from "@/lib/projects";
 import { DesktopMockup } from "@/components/showcase/SiteMockup";
 import { founders } from "@/lib/founders";
 import { Logo, LogoMark } from "@/components/ui/Logo";
@@ -21,8 +21,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const CONTACT_TILES: { icon: typeof Sparkles; title: string; text: string; href?: string; chat?: boolean; dark?: boolean }[] = [
   { icon: ArrowUpRight, title: "Start a project", text: "Guided inquiry, ready-made email", href: "/contact", dark: true },
-  { icon: Sparkles, title: "AI project planner", text: "Instant scope & estimate", href: "/contact#planner-title" },
-  { icon: MessageSquareText, title: "Ask the assistant", text: "Pricing, process, anything", chat: true },
+  { icon: Sparkles, title: "AI project planner", text: "Pages, features, timeline", href: "/contact#planner-title" },
+  { icon: MessageSquareText, title: "Ask the assistant", text: "Services, process, anything", chat: true },
   { icon: CalendarClock, title: "Book a consultation", text: "Offline or online", href: "/contact?type=Consultation" },
 ];
 
@@ -170,10 +170,10 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => openChat("Estimate my project")}
+                onClick={() => openChat("Plan my project")}
                 className="hidden h-11 items-center gap-2 rounded-full px-4 text-[1.05rem] text-ink/70 transition-colors hover:bg-ink/[0.05] hover:text-deep xl:flex"
               >
-                <Sparkles className="size-4" aria-hidden /> AI estimate
+                <Sparkles className="size-4" aria-hidden /> AI planner
               </button>
               <span className="hidden sm:block">
                 <ButtonLink href="/contact" size="sm" icon className="h-11 text-[1.05rem]">
@@ -266,27 +266,12 @@ export function Navbar() {
 
 function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void }) {
   const toast = useToast();
-  const featured = projects.find((p) => !p.concept) ?? projects[0];
   const cols = menu.columns;
   return (
     <div className="grid grid-cols-12 gap-8 p-8">
       <div className="col-span-3 flex flex-col">
         <p className="eyebrow text-ink/45">{menu.label}</p>
         <p className="mt-3 font-display text-2xl font-light leading-snug tracking-[-0.03em] text-ink">{menu.intro}</p>
-        {menu.feature === "project" && (
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {categories.map((c) => (
-              <Link
-                key={c}
-                href={c === "All" ? "/showcase" : `/showcase?category=${encodeURIComponent(c)}`}
-                onClick={onNavigate}
-                className="rounded-full border border-ink/10 px-3 py-1 text-sm text-ink/70 transition-colors hover:border-deep hover:bg-deep hover:text-lav"
-              >
-                {c}
-              </Link>
-            ))}
-          </div>
-        )}
         {menu.feature === "contact" && (
           <ul className="mt-5 space-y-3 text-sm text-ink/65">
             <li className="flex items-center gap-2.5">
@@ -296,7 +281,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
               <Globe2 className="size-4 text-deep" aria-hidden /> {site.location}
             </li>
             <li className="flex items-center gap-2.5">
-              <Sparkles className="size-4 text-deep" aria-hidden /> Websites from {pricing.startingPriceLabel}
+              <Sparkles className="size-4 text-deep" aria-hidden /> Written quote after one conversation
             </li>
           </ul>
         )}
@@ -307,25 +292,24 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
       </div>
 
       {menu.feature === "project" ? (
-        <div className="col-span-5">
-          <p className="eyebrow mb-3 text-ink/40">All projects</p>
-          <ul className="grid grid-cols-3 gap-3">
-            {projects.slice(0, 6).map((p) => (
-              <li key={p.slug}>
-                <Link href={`/showcase/${p.slug}`} onClick={onNavigate} className="group block">
-                  <div className="overflow-hidden rounded-xl ring-1 ring-ink/[0.06] transition-transform duration-500 group-hover:-translate-y-0.5">
-                    <DesktopMockup project={p} chrome={false} className="rounded-xl shadow-none" />
-                  </div>
-                  <p className="mt-1.5 truncate text-sm font-medium text-ink group-hover:text-deep">{p.title}</p>
-                  <p className="truncate text-xs text-ink/45">
-                    {p.category}
-                    {!p.concept && " · Live"}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="col-span-9 grid grid-cols-2 gap-5">
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/showcase/${p.slug}`} onClick={onNavigate} className="group block">
+                <div className="overflow-hidden rounded-2xl">
+                  <DesktopMockup project={p} chrome={false} sizes="30vw" className="shadow-none transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <span className="mt-3 flex items-center justify-between gap-4">
+                  <span>
+                    <span className="block text-[1.05rem] font-medium text-ink group-hover:text-deep">{p.short}</span>
+                    <span className="text-sm text-ink/60">{p.industry}</span>
+                  </span>
+                  <ArrowUpRight className="size-5 text-deep transition-transform group-hover:rotate-45" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       ) : menu.feature === "contact" ? (
         <div className="col-span-5">
           <p className="eyebrow mb-3 text-ink/40">How would you like to start?</p>
@@ -385,50 +369,29 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
       </div>
       )}
 
+      {menu.feature !== "project" && (
       <div className="col-span-4">
-        {menu.feature === "pricing" && (
+        {menu.feature === "offer" && (
           <div className="relative h-full overflow-hidden rounded-3xl bg-deep p-6 text-lav">
             <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-peri/40 blur-2xl" aria-hidden />
-            <p className="eyebrow text-lav/60">Websites from</p>
-            <p className="mt-2 font-display text-5xl font-extralight tracking-[-0.05em]">{pricing.startingPriceLabel}</p>
-            <p className="mt-3 text-sm text-lav/70">Design, build, domain & email guidance, basic SEO and launch — itemised.</p>
+            <p className="font-display text-3xl font-light leading-tight tracking-[-0.03em]">Not sure what you need?</p>
+            <p className="mt-3 text-sm leading-relaxed text-lav/75">Describe your business in a sentence. The AI planner suggests pages, features and a timeline.</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link href="/services#breakdown" onClick={onNavigate} className="rounded-full bg-lav px-4 py-2 text-sm font-medium text-deep hover:bg-paper">
-                See breakdown
+              <Link href="/services#included" onClick={onNavigate} className="rounded-full bg-lav px-4 py-2 text-sm font-medium text-deep hover:bg-paper">
+                What's included
               </Link>
               <button
                 type="button"
                 onClick={() => {
                   onNavigate();
-                  openChat("Estimate my project");
+                  openChat("Plan my project");
                 }}
                 className="inline-flex items-center gap-1.5 rounded-full border border-lav/30 px-4 py-2 text-sm hover:border-lav"
               >
-                <Sparkles className="size-3.5" aria-hidden /> AI estimate
+                <Sparkles className="size-3.5" aria-hidden /> AI planner
               </button>
             </div>
           </div>
-        )}
-        {menu.feature === "project" && featured && (
-          <Link href={`/showcase/${featured.slug}`} onClick={onNavigate} className="group block overflow-hidden rounded-3xl bg-lav ring-1 ring-ink/[0.06]">
-            <div className="relative aspect-[16/9] overflow-hidden bg-night">
-              {featured.media?.desktop && (
-                <Image src={featured.media.desktop} alt="" fill sizes="30vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-              )}
-              {!featured.concept && (
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#1f9d6b] px-2.5 py-1 text-xs font-medium text-white">
-                  <span className="size-1.5 rounded-full bg-white" /> Live project
-                </span>
-              )}
-            </div>
-            <div className="flex items-center justify-between gap-4 p-4">
-              <div>
-                <p className="font-medium text-ink">{featured.title}</p>
-                <p className="text-sm text-ink/55">{featured.industry}</p>
-              </div>
-              <ArrowUpRight className="size-5 text-deep transition-transform group-hover:rotate-45" aria-hidden />
-            </div>
-          </Link>
         )}
         {menu.feature === "founders" && (
           <div className="h-full rounded-3xl bg-lav p-6">
@@ -499,12 +462,12 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
           <div className="relative h-full overflow-hidden rounded-3xl bg-lav p-6">
             <LogoMark className="absolute -bottom-6 -right-6 size-40 opacity-20" />
             <p className="eyebrow text-ink/45">{site.availability}</p>
-            <p className="mt-3 max-w-[16rem] font-display text-2xl font-light tracking-[-0.03em] text-ink">Have an idea? Get an instant estimate.</p>
+            <p className="mt-3 max-w-[16rem] font-display text-2xl font-light tracking-[-0.03em] text-ink">Have an idea? Get an instant plan.</p>
             <button
               type="button"
               onClick={() => {
                 onNavigate();
-                openChat("Estimate my project");
+                openChat("Plan my project");
               }}
               className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-deep px-4 py-2.5 text-sm font-medium text-lav hover:bg-ink"
             >
@@ -513,6 +476,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }
@@ -567,12 +531,12 @@ function MobileMenu({
                 type="button"
                 onClick={() => {
                   onClose();
-                  setTimeout(() => openChat("Estimate my project"), 350);
+                  setTimeout(() => openChat("Plan my project"), 350);
                 }}
                 className="flex flex-col items-start gap-3 rounded-2xl bg-lav/10 p-4 text-left ring-1 ring-lav/10 active:scale-[0.98]"
               >
                 <Sparkles className="size-5 text-gold-soft" aria-hidden />
-                <span className="text-sm font-medium leading-tight">Instant AI estimate</span>
+                <span className="text-sm font-medium leading-tight">Plan with AI</span>
               </button>
               <Link href="/contact" onClick={onClose} className="flex flex-col items-start gap-3 rounded-2xl bg-lav p-4 text-deep active:scale-[0.98]">
                 <ArrowUpRight className="size-5" aria-hidden />

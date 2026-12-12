@@ -6,7 +6,7 @@ import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Process } from "@/components/home/Process";
 import { WhyUs } from "@/components/home/WhyUs";
-import { PricingPreview } from "@/components/home/PricingPreview";
+import { Included } from "@/components/home/Included";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: `${site.name} — Web Design Studio | ${site.tagline.replace(/\.$/, "")}`,
     description:
-      "Crafto is an independent web design & development studio crafting custom, fast, responsive websites — the craftsmanship you deserve. From ₹15,000.",
+      "Crafto is an independent web design & development studio crafting custom, fast, responsive websites that help brands stand out and win customers.",
     path: "/",
   }),
   title: { absolute: `${site.name} — Web Design Studio | ${site.tagline.replace(/\.$/, "")}` },
@@ -31,7 +31,7 @@ export default function HomePage() {
       <SelectedWork />
       <Process />
       <WhyUs />
-      <PricingPreview />
+      <Included />
       <FinalCTA />
     </>
   );

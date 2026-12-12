@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/services";
-import { pricing } from "@/lib/site";
 import { SectionLabel } from "@/components/ui/Section";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -16,10 +15,10 @@ export function WhatWeDo({ index }: { index?: string }) {
           <SectionLabel index={index}>Our services</SectionLabel>
           <SplitReveal id="what-title" as="h2" text="What do we do?" className="display-lg mt-6" />
           <p className="mt-6 max-w-sm text-base leading-relaxed text-ink/70">
-            We design, build and launch websites for businesses: fast to load, secure and easy to look after. Projects start at {pricing.startingPriceLabel}.
+            We design, build and launch websites for businesses: fast to load, secure and easy to look after.
           </p>
           <ButtonLink href="/services" icon className="mt-8">
-            See services and pricing
+            See all services
           </ButtonLink>
         </div>
         <Reveal as="ul" className="border-t border-gold/30 lg:col-span-8" stagger={0.05} y={24}>

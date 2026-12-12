@@ -1,19 +1,19 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Crafto services and pricing — websites from ₹15,000";
+export const alt = "Crafto web design services";
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
   return renderOg({
-    "eyebrow": "Services & pricing",
+    "eyebrow": "Services",
     "title": [
       "Everything you need",
       "to launch a website",
       "worth remembering."
     ],
     "accent": 2,
-    "subtitle": "Static websites: design, development, landing pages and revamps — with an itemised ₹15,000 starter package.",
+    "subtitle": "Static websites: design, development, landing pages and revamps, planned and quoted around your project.",
     "variant": "services"
   });
 }

@@ -195,7 +195,7 @@ export const reasons = [
   { title: "No unnecessary complexity", text: "We recommend what your goals actually need — nothing bloated, nothing upsold." },
   { title: "Responsive by default", text: "Designed and tested for phones, tablets, laptops and large screens." },
   { title: "Performance-conscious", text: "Lean code, optimised assets and careful animation keep things fast." },
-  { title: "Transparent pricing", text: "Clear starting price, written scope and no surprise line items." },
+  { title: "One clear quote", text: "Scope, timeline and cost in writing before we start, with no surprise line items." },
   { title: "Thoughtful collaboration", text: "Structured check-ins and honest advice from first call to launch." },
 ];
 
@@ -206,11 +206,11 @@ export const faqs = [
   },
   {
     q: "How much does a website cost?",
-    a: "It depends on scope — number of pages, features, content and integrations. Our websites start at ₹15,000 for a professionally designed site of up to approximately five core pages. After our first conversation we share a clear, written quote.",
+    a: "It depends on scope — number of pages, features, content and integrations. After our first conversation we share a clear, written quote.",
   },
   {
-    q: "What is the starting price?",
-    a: "₹15,000 INR. This covers a defined starting package (see 'What's included' above). Larger sites, extra pages, integrations and third-party costs are quoted separately.",
+    q: "How do I get a quote?",
+    a: "Send us a few lines about your project, or describe it to the AI planner on the contact page. After one short conversation you get a written document with the scope, timeline and cost. Nothing starts until you agree.",
   },
   {
     q: "How long does a website take?",
@@ -237,12 +237,8 @@ export const faqs = [
     a: "No. We're a design and frontend development studio — we don't build or maintain backends such as custom servers, databases, user logins, admin dashboards or APIs. If your project needs that, we can recommend trusted third-party tools and build the frontend around them.",
   },
   {
-    q: "How is the ₹15,000 broken down?",
-    a: "Discovery & consultation ₹1,000 · Domain consultation & GoDaddy guidance ₹1,500 · Business email setup ₹2,000 · UI/UX design ₹4,000 · Frontend build ₹4,500 · Basic SEO ₹1,000 · Deployment & launch ₹1,000. Third-party costs (like the domain itself) are paid directly by you.",
-  },
-  {
     q: "Do you provide hosting?",
-    a: "Hosting is not included in the starting price. We can recommend suitable providers and assist with deployment. Hosting and domain costs are paid directly to the provider.",
+    a: "You buy hosting directly from a provider, in your own name. We recommend one that suits your site and handle the deployment for you.",
   },
   {
     q: "Do you provide maintenance?",

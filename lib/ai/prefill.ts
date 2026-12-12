@@ -1,12 +1,12 @@
 "use client";
 
 import { emptyInquiry, formatText, type Inquiry } from "@/lib/inquiry";
-import { inr, type Estimate } from "./estimator";
+import type { Estimate } from "./estimator";
 
 export const DRAFT_KEY = "crafto-inquiry-draft";
 export const DRAFT_EVENT = "crafto:draft-updated";
 
-/** Merge an AI estimate into the contact-form draft (kept in sessionStorage only). */
+/** Merge an AI project plan into the contact-form draft (kept in sessionStorage only). */
 export function applyEstimateToDraft(est: Estimate, description: string) {
   let draft: Inquiry = emptyInquiry;
   try {
@@ -16,10 +16,10 @@ export function applyEstimateToDraft(est: Estimate, description: string) {
   const summary = [
     formatText(description),
     "",
-    `Assistant summary: ${est.summary}`,
+    `Project plan: ${est.summary}`,
     `Suggested pages: ${est.pages.join(", ")}`,
     est.features.length ? `Features: ${est.features.map((f) => f.label).join(", ")}` : "",
-    `Indicative estimate: ${inr(est.low)} – ${inr(est.high)}, ~${est.weeks[0]}–${est.weeks[1]} weeks`,
+    `Suggested timeline: about ${est.weeks[0]}–${est.weeks[1]} weeks`,
   ]
     .filter((l) => l !== null)
     .join("\n")
@@ -27,7 +27,7 @@ export function applyEstimateToDraft(est: Estimate, description: string) {
   const next: Inquiry = {
     ...draft,
     type: est.type,
-    budget: est.budgetOption,
+    size: est.sizeOption,
     timeline: est.timelineOption,
     description: summary,
   };

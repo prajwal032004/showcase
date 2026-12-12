@@ -13,7 +13,7 @@ export default function Image() {
       "collaboration."
     ],
     "accent": 0,
-    "subtitle": "Scope, pricing, payments, revisions and ownership — how we work together, explained simply.",
+    "subtitle": "Scope, quotes, payments, revisions and ownership — how we work together, explained simply.",
     "variant": "legal"
   });
 }

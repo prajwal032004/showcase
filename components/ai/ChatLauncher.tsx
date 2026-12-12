@@ -35,7 +35,8 @@ export function ChatLauncher() {
     try {
       seen = !!sessionStorage.getItem("crafto-chat-hint");
     } catch {}
-    if (seen) return;
+    // on phones the bubble would cover the page, so the button speaks for itself
+    if (seen || window.innerWidth < 768) return;
     const t = setTimeout(() => {
       setHint(true);
       try {
@@ -70,7 +71,7 @@ export function ChatLauncher() {
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-[15rem] rounded-2xl rounded-br-md bg-paper px-4 py-3 text-left text-sm text-ink/80 shadow-[0_20px_50px_-20px_rgb(var(--rgb-ink)/.5)] ring-1 ring-ink/[0.06]"
             >
-              <span className="font-medium text-ink">Planning a website?</span> Describe it and get an instant estimate.
+              <span className="font-medium text-ink">Planning a website?</span> Describe it and get a page plan and timeline in seconds.
             </motion.button>
           )}
         </AnimatePresence>

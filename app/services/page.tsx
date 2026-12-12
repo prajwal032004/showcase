@@ -3,22 +3,22 @@ import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { services, faqs } from "@/lib/services";
-import { pricing, site, absoluteUrl } from "@/lib/site";
+import { offer, site, absoluteUrl } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionLabel } from "@/components/ui/Section";
-import { Reveal, SplitReveal, CountUp } from "@/components/motion/Reveal";
+import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { ServiceVisual } from "@/components/ui/ServiceVisual";
 import { ButtonLink } from "@/components/ui/Button";
 import { Collaboration } from "@/components/services/Collaboration";
-import { PriceBreakdown } from "@/components/services/PriceBreakdown";
+import { ProjectStages } from "@/components/services/ProjectStages";
 import { FAQ } from "@/components/services/FAQ";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Design Services & Pricing — From ₹15,000",
+  title: "Web Design Services",
   description:
-    "Fast, secure static websites: design, development, landing pages, business sites and revamps. See the itemised ₹15,000 starter package, our process and FAQs.",
+    "Fast, secure static websites: design, development, landing pages, business sites and revamps. See what is included, how a project runs and answers to common questions.",
   path: "/services",
 });
 
@@ -60,8 +60,8 @@ export default function ServicesPage() {
               {s.title}
             </Link>
           ))}
-          <Link href="#pricing" className="rounded-full bg-deep px-4 py-2 text-sm text-lav transition-colors hover:bg-ink">
-            Pricing
+          <Link href="#included" className="rounded-full bg-deep px-4 py-2 text-sm text-lav transition-colors hover:bg-ink">
+            What's included
           </Link>
         </nav>
       </PageHero>
@@ -101,7 +101,7 @@ export default function ServicesPage() {
                   </Reveal>
                   {s.note && (
                     <p className="mt-6 rounded-3xl border border-deep/20 bg-deep/[0.05] p-5 text-sm leading-relaxed text-ink/75">
-                      <strong className="font-semibold text-deep">Priced separately: </strong>
+                      <strong className="font-semibold text-deep">Good to know: </strong>
                       {s.note}
                     </p>
                   )}
@@ -117,74 +117,63 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" aria-labelledby="pricing-title" className="grain panel relative isolate my-3 scroll-mt-20 bg-night py-24 text-lav sm:py-32">
+      {/* What's included */}
+      <section id="included" aria-labelledby="included-title" className="grain panel relative isolate my-3 scroll-mt-20 bg-night py-24 text-lav sm:py-32">
         <div className="pointer-events-none absolute -left-40 top-0 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.8),transparent_62%)]" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.14),transparent_65%)]" aria-hidden />
         <div className="container-x relative">
           <SectionLabel index="02" light>
-            Pricing
+            What you get
           </SectionLabel>
-          <SplitReveal id="pricing-title" as="h2" text="What's included in our ₹15,000 starting package?" className="display-md mt-6 max-w-4xl" />
+          <SplitReveal id="included-title" as="h2" text="Included with every website." className="display-lg mt-6 max-w-4xl" />
 
-          <div className="mt-16 grid gap-6 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-[2rem] bg-lav p-8 text-ink sm:p-12 lg:col-span-7">
-              <div className="grid-lines pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(200deg,black,transparent_60%)]" aria-hidden />
-              <div className="relative">
-                <p className="eyebrow text-ink/50">Starter website · from</p>
-                <p className="mt-3 font-display text-[clamp(4rem,7vw,10rem)] font-extralight leading-[0.85] tracking-[-0.07em] text-deep">
-                  <CountUp to={pricing.startingPrice} prefix={pricing.symbol} />
-                </p>
-                <p className="mt-2 font-mono text-xs tracking-[0.2em] text-ink/40">{pricing.currency} · STARTING PRICE</p>
-                <p className="mt-8 max-w-md leading-relaxed text-ink/70">
-                  A professionally designed and built website for businesses that need a credible, modern presence. Proposed scope — confirmed with you before we begin.
-                </p>
-                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                  {pricing.included.map((it) => (
-                    <li key={it} className="flex gap-3 text-[0.95rem] text-ink/80">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-deep text-lav">
-                        <Check className="size-3" aria-hidden />
-                      </span>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-10 flex flex-wrap gap-3">
-                  <ButtonLink href="/contact" size="lg" icon>
-                    Discuss your project
-                  </ButtonLink>
-                </div>
+          <div className="mt-14 grid gap-5 lg:grid-cols-12">
+            <div className="rounded-[2rem] bg-lav p-7 text-ink sm:p-12 lg:col-span-8">
+              <ul className="grid gap-x-10 sm:grid-cols-2">
+                {offer.included.map((it) => (
+                  <li key={it} className="flex gap-3.5 border-b border-ink/10 py-4 text-base text-ink/85">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-deep text-lav">
+                      <Check className="size-3" aria-hidden />
+                    </span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <ButtonLink href="/contact" size="lg" icon>
+                  Get a quote
+                </ButtonLink>
+                <p className="max-w-xs text-sm leading-relaxed text-ink/65">Scope, timeline and cost in one written document, after a short conversation.</p>
               </div>
             </div>
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              <div className="rounded-[2rem] border border-lav/15 bg-night/40 p-8 sm:p-10">
-                <h3 className="font-display text-2xl font-normal tracking-[-0.02em]">Not included in the starting price</h3>
-                <p className="mt-2 text-sm text-lav/60">These can be arranged or quoted separately when needed.</p>
-                <ul className="mt-6 space-y-3">
-                  {pricing.notIncluded.map((it) => (
-                    <li key={it} className="flex gap-3 text-[0.95rem] text-lav/80">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-lav/25">
-                        <Minus className="size-3" aria-hidden />
-                      </span>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-[2rem] border border-lav/15 p-8 sm:p-10">
-                <h3 className="font-display text-xl font-normal tracking-[-0.02em]">Good to know</h3>
-                <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-lav/70">
-                  <li>{pricing.fineprint}</li>
-                  <li>Revisions are included within the agreed scope. Additional rounds or new features are quoted transparently.</li>
-                  <li>Larger websites, extra pages and integrations are quoted based on your requirements. We build static websites — no online stores or backends.</li>
-                </ul>
-              </div>
+            <div className="rounded-[2rem] p-7 ring-1 ring-inset ring-lav/15 sm:p-10 lg:col-span-4">
+              <h3 className="font-display text-2xl font-normal tracking-[-0.02em]">Arranged separately</h3>
+              <ul className="mt-5 space-y-3.5">
+                {offer.notIncluded.map((it) => (
+                  <li key={it} className="flex gap-3 text-[0.95rem] leading-relaxed text-lav/80">
+                    <Minus className="mt-1 size-4 shrink-0 text-gold-soft" aria-hidden />
+                    {it}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+
+          <h3 className="mt-20 font-display text-2xl font-light tracking-[-0.03em] sm:text-3xl">How you get a quote</h3>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {offer.quote.map((q, i) => (
+              <li key={q.title} className="border-t border-gold-soft/40 pt-5">
+                <p className="font-display text-xl font-normal tracking-[-0.02em]">
+                  <span className="mr-3 text-gold-soft">{i + 1}</span>
+                  {q.title}
+                </p>
+                <p className="mt-2 max-w-sm leading-relaxed text-lav/70">{q.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <PriceBreakdown />
+      <ProjectStages />
 
       <Collaboration />
 

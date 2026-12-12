@@ -17,7 +17,7 @@ npm run build && npm start
 | Showcase projects (add real screenshots via `media`) | `lib/projects.ts` |
 | Founders (role, bio, skills, photo, links) | `lib/founders.ts` |
 | Assistant answers / intents | `lib/ai/engine.ts` |
-| Estimator prices, feature rules, industries | `lib/ai/estimator.ts` |
+| Planner feature rules, industries | `lib/ai/estimator.ts` |
 | Colours, type scale, utilities | `app/globals.css` |
 
 Set these in `.env.local` for production (see `.env.example`):
@@ -29,7 +29,7 @@ NEXT_PUBLIC_STUDIO_EMAIL=you@your-domain.com
 ## Notes
 
 - **Contact form** never sends anything itself. It validates, formats an email, and opens Gmail compose (or the default mail app / clipboard as fallbacks). The visitor presses Send.
-- **Assistant & AI planner** run fully in the browser (intent scoring, typo tolerance, context, and a rules-based project estimator). No API keys or network calls. Estimates are labelled as indicative.
+- **Assistant & AI planner** run fully in the browser (intent scoring, typo tolerance, context, and a rules-based project planner). No API keys or network calls. The planner suggests pages, features and a timeline; no prices are shown anywhere on the site.
 - **Loader** shows once per browser session and is skipped for reduced-motion users.
 - **Legal pages** are drafts with `[PLACEHOLDERS]` that need legal review before launch.
 - Brand icons aren't bundled; social links are text placeholders in `lib/site.ts`.

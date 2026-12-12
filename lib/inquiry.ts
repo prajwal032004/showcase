@@ -2,7 +2,7 @@ import { site } from "./site";
 import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
 
 export const projectTypes = ["Business website", "Landing page", "Portfolio", "Website redesign", "Consultation", "Other"] as const;
-export const budgets = ["₹15,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "₹1,00,000+", "Need guidance"] as const;
+export const sizes = ["One page", "Up to 5 pages", "6–10 pages", "More than 10 pages", "Not sure yet"] as const;
 export const timelines = ["ASAP", "Within 2 weeks", "Within a month", "1–3 months", "Flexible"] as const;
 
 export type Inquiry = {
@@ -12,7 +12,7 @@ export type Inquiry = {
   phone: string;
   website: string;
   type: string;
-  budget: string;
+  size: string;
   timeline: string;
   description: string;
   additional: string;
@@ -25,7 +25,7 @@ export const emptyInquiry: Inquiry = {
   phone: "",
   website: "",
   type: "",
-  budget: "",
+  size: "",
   timeline: "",
   description: "",
   additional: "",
@@ -76,8 +76,8 @@ export function validate(field: keyof Inquiry, value: string): string | null {
       }
     case "type":
       return v ? null : "Choose the option closest to your project.";
-    case "budget":
-      return v ? null : "Pick a range — or choose “Need guidance”.";
+    case "size":
+      return v ? null : "Pick the closest size, or choose “Not sure yet”.";
     case "timeline":
       return v ? null : "Let us know when you'd like to launch.";
     case "description":
@@ -89,8 +89,8 @@ export function validate(field: keyof Inquiry, value: string): string | null {
   }
 }
 
-export const requiredFields: (keyof Inquiry)[] = ["name", "email", "type", "budget", "timeline", "description"];
-export const allFields: (keyof Inquiry)[] = ["name", "company", "email", "phone", "website", "type", "budget", "timeline", "description", "additional"];
+export const requiredFields: (keyof Inquiry)[] = ["name", "email", "type", "size", "timeline", "description"];
+export const allFields: (keyof Inquiry)[] = ["name", "company", "email", "phone", "website", "type", "size", "timeline", "description", "additional"];
 
 export function validateAll(data: Inquiry) {
   const errors: Partial<Record<keyof Inquiry, string>> = {};
@@ -156,7 +156,7 @@ export function buildEmail(d: Inquiry) {
     line("Phone", d.phone),
     line("Website", normalizeUrl(d.website)),
     line("Project Type", d.type),
-    line("Budget", d.budget),
+    line("Website size", d.size),
     line("Timeline", d.timeline),
     "",
     "Project Details:",

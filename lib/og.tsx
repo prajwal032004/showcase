@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { markSvg } from "@/lib/brand";
-import { site, pricing } from "@/lib/site";
+import { site, offer } from "@/lib/site";
 import { projects, type Project } from "@/lib/projects";
 import { founders } from "@/lib/founders";
 
@@ -151,21 +151,14 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
     );
   }
   if (variant === "services") {
-    const total = pricing.breakdown.reduce((s, b) => s + b.amount, 0);
     return (
-      <div style={{ width: 470, display: "flex", flexDirection: "column", borderRadius: 28, background: C.deep, color: C.lav, padding: 36, boxShadow: "0 40px 90px -30px rgba(34,57,111,.7)" }}>
-        <div style={{ display: "flex", fontSize: 18, letterSpacing: 3, opacity: 0.7 }}>WEBSITES FROM</div>
-        <div style={{ display: "flex", fontSize: 96, fontWeight: 200, letterSpacing: -5, lineHeight: 1.05 }}>{pricing.startingPriceLabel}</div>
-        <div style={{ display: "flex", marginTop: 18, height: 22, borderRadius: 12, overflow: "hidden" }}>
-          {pricing.breakdown.map((b) => (
-            <div key={b.id} style={{ display: "flex", width: `${(b.amount / total) * 100}%`, height: "100%", background: b.id === "launch" ? C.lav : b.color }} />
-          ))}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 22, gap: 10 }}>
-          {pricing.breakdown.slice(1, 5).map((b) => (
-            <div key={b.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 21, opacity: 0.9 }}>
-              <span>{b.label.replace(" & GoDaddy guidance", "").replace(" (up to ~5 pages)", "")}</span>
-              <span>₹{b.amount.toLocaleString("en-IN")}</span>
+      <div style={{ width: 470, display: "flex", flexDirection: "column", borderRadius: 28, background: C.deep, color: C.lav, padding: 40, boxShadow: "0 40px 90px -30px rgba(34,57,111,.7)" }}>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 300, letterSpacing: -1 }}>With every website</div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 24, gap: 16 }}>
+          {offer.stages.slice(1).map((b) => (
+            <div key={b.id} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24 }}>
+              <span style={{ display: "flex", width: 10, height: 10, borderRadius: 9, background: "#E2C276" }} />
+              {b.label}
             </div>
           ))}
         </div>
@@ -173,15 +166,15 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
     );
   }
   if (variant === "showcase") {
-    const list = projects.slice(0, 4);
+    const list = projects;
     return (
-      <div style={{ width: 520, display: "flex", flexWrap: "wrap", gap: 18 }}>
+      <div style={{ width: 520, display: "flex", flexDirection: "column", gap: 20 }}>
         {list.map((p, i) => (
-          <div key={p.slug} style={{ display: "flex", flexDirection: "column", marginTop: i % 2 ? 36 : 0 }}>
-            <Browser w={250} h={170} bg={p.theme.bg} ink={p.theme.ink} accent={p.theme.accent} soft={p.theme.soft} headline={p.theme.headline} brand={p.theme.brand} />
+          <div key={p.slug} style={{ display: "flex", flexDirection: "column", marginLeft: i % 2 ? 90 : 0 }}>
+            <Browser w={400} h={210} bg={p.theme.bg} ink={p.theme.ink} accent={p.theme.accent} soft={p.theme.soft} headline={p.theme.headline} brand={p.theme.brand} />
             <div style={{ display: "flex", marginTop: 8, fontSize: 18, color: C.ink }}>
               {p.title}
-              {!p.concept ? <span style={{ marginLeft: 8, color: "#1f9d6b" }}>● Live</span> : null}
+              <span style={{ marginLeft: 8, color: "#1f9d6b" }}>● Live</span>
             </div>
           </div>
         ))}
@@ -195,9 +188,9 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
           We need a website for our café with a menu and bookings.
         </div>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 420, padding: "18px 22px", borderRadius: 24, borderBottomLeftRadius: 6, background: C.paper, color: C.ink, fontSize: 22, boxShadow: "0 20px 50px -25px rgba(13,28,66,.4)" }}>
-          <span style={{ display: "flex" }}>Here&apos;s your instant estimate</span>
-          <span style={{ display: "flex", marginTop: 8, fontSize: 34, color: C.deep }}>₹23,000 – ₹34,000</span>
-          <span style={{ display: "flex", marginTop: 4, fontSize: 18, color: C.muted }}>3–4 weeks · 7 pages</span>
+          <span style={{ display: "flex" }}>Here&apos;s your project plan</span>
+          <span style={{ display: "flex", marginTop: 8, fontSize: 34, color: C.deep }}>7 pages, 3–4 weeks</span>
+          <span style={{ display: "flex", marginTop: 4, fontSize: 18, color: C.muted }}>Menu, bookings, WhatsApp, map</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 8 }}>
           <div style={{ display: "flex", padding: "16px 28px", borderRadius: 40, background: C.lav, color: C.deep, fontSize: 22, whiteSpace: "nowrap" }}>Start a project</div>
@@ -311,7 +304,7 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: "auto", fontSize: 19, opacity: 0.75 }}>
             <span style={{ display: "flex" }}>{domain}</span>
             <span style={{ display: "flex", width: 6, height: 6, borderRadius: 9, background: dark ? C.peri : C.deep }} />
-            <span style={{ display: "flex" }}>Websites from {pricing.startingPriceLabel}</span>
+            <span style={{ display: "flex" }}>Designed and built by Crafto</span>
           </div>
         </div>
 

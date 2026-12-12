@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { site, pricing } from "@/lib/site";
+import { site, offer } from "@/lib/site";
 import { LegalLayout } from "@/components/ui/LegalLayout";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
-    "How we work with clients — scope, pricing, payments, revisions, ownership and timelines — written in plain, readable language.",
+    "How we work with clients — scope, quotes, payments, revisions, ownership and timelines — written in plain, readable language.",
   path: "/terms-and-conditions",
 });
 
@@ -44,14 +44,13 @@ export default function TermsPage() {
       </>
     ),
     s(
-      "pricing",
-      "Pricing",
+      "quotes",
+      "Quotes",
       <>
         <p>
-          Our websites start at {pricing.startingPriceLabel} ({pricing.currency}). The starting price covers a defined starter scope; the final price for each
-          project depends on its requirements and is stated in the Project Agreement.
+          Every project is quoted individually. The price depends on its scope and requirements, and is stated in writing in the Project Agreement before work begins.
         </p>
-        <p>{pricing.fineprint}</p>
+        <p>{offer.fineprint}</p>
       </>
     ),
     s(
@@ -133,7 +132,7 @@ export default function TermsPage() {
       "hosting",
       "Hosting and domains",
       <p>
-        Hosting and domain registration are not included in our starting price. Unless otherwise agreed, accounts should be registered in your name and paid
+        Hosting and domain registration are not included in our quotes unless stated. Unless otherwise agreed, accounts should be registered in your name and paid
         directly by you. We can provide deployment and domain connection assistance as part of the agreed scope.
       </p>
     ),
