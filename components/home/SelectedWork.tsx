@@ -170,8 +170,8 @@ export function SelectedWork() {
         <SectionLabel index="03" light>
           Selected work
         </SectionLabel>
-        <SplitReveal id="work-title" as="h2" text="Concepts built to inspire." className="display-lg mt-6" />
-        <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-lav/60">Concept projects that show how we think about design, structure and detail.</p>
+        <SplitReveal id="work-title" as="h2" text="Live work and bold concepts." className="display-lg mt-6" />
+        <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-lav/60">Live sites for BSM Security and Synkyn Studios, then concept projects that show how we think.</p>
       </div>
 
       <div
@@ -188,9 +188,9 @@ export function SelectedWork() {
             Selected work
           </SectionLabel>
           <h2 className="display-lg mt-6">
-            Concepts built to <span className="font-extralight italic text-gold-soft">inspire.</span>
+            Live work and bold <span className="font-extralight italic text-gold-soft">concepts.</span>
           </h2>
-          <p className="mt-6 max-w-sm leading-relaxed text-lav/60">Concept projects that show how we think about design, structure and detail. Real client work will appear here as it launches.</p>
+          <p className="mt-6 max-w-sm leading-relaxed text-lav/60">It starts with our live sites for BSM Security and Synkyn Studios, followed by concept projects that show how we think about design, structure and detail.</p>
           <div className="mt-10 flex items-center gap-6">
             <LogoProgress refs={deskProgress} className="size-20 shrink-0 drop-shadow-[0_0_18px_rgba(226,194,118,.25)]" />
             <div>

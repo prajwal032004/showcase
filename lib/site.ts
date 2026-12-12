@@ -21,7 +21,7 @@ export const site = {
   /** Resolved in next.config.ts (NEXT_PUBLIC_SITE_URL → Vercel domain → localhost) */
   url: (process.env.SITE_URL_RESOLVED || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** Set NEXT_PUBLIC_STUDIO_EMAIL — the contact form opens Gmail addressed to this inbox */
-  email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "hello@crafto.in",
+  email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "crafto@zohomail.in",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide
   location: "India · Working worldwide", // placeholder
   locale: "en_IN",

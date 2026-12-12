@@ -23,7 +23,7 @@ export function DesktopMockup({ project, className, chrome = true }: { project: 
           <span className="size-[1cqw] min-h-1.5 min-w-1.5 rounded-full bg-[#ffbd2e]/70" />
           <span className="size-[1cqw] min-h-1.5 min-w-1.5 rounded-full bg-[#28c941]/70" />
           <span className="mx-auto h-[2.2cqw] min-h-3 w-2/5 rounded-full bg-ink/[0.05] text-center font-mono text-[1.3cqw] leading-[2.2cqw] text-ink/35">
-            {project.slug}.com
+            {project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : `${project.slug}.com`}
           </span>
         </div>
       )}
@@ -223,8 +223,8 @@ function Layout({ project }: { project: Project }) {
     default:
       return (
         <div className="absolute inset-0">
-          <div className="absolute -right-[10cqw] -top-[16cqw] size-[60cqw] rounded-full blur-[4cqw]" style={{ background: `radial-gradient(circle, ${t.accent}, #5B7DC4 45%, transparent 70%)`, opacity: 0.55 }} />
-          <div className="absolute -bottom-[20cqw] left-[10cqw] size-[40cqw] rounded-full blur-[5cqw]" style={{ background: t.soft, opacity: 0.9 }} />
+          <div className="absolute -right-[10cqw] -top-[16cqw] size-[60cqw] rounded-full" style={{ background: `radial-gradient(circle, ${t.accent}, #5B7DC4 45%, transparent 70%)`, opacity: 0.55 }} />
+          <div className="absolute -bottom-[20cqw] left-[10cqw] size-[40cqw] rounded-full" style={{ background: `radial-gradient(circle, ${t.soft} 35%, transparent 70%)`, opacity: 0.9 }} />
           <Nav t={t} />
           <div className="absolute left-[4cqw] top-[15cqw] w-[60cqw]">
             <p className="text-[7cqw] font-medium leading-[0.9] tracking-[-0.05em]">{t.headline}</p>

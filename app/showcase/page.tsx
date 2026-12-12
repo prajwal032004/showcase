@@ -23,7 +23,7 @@ export default function ShowcasePage() {
       >
         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper/70 px-4 py-2 text-sm text-ink/65">
           <span className="size-1.5 rounded-full bg-gold" />
-          The projects below are design concepts. Client work will be added as it launches.
+          Projects marked “Live” are client websites. The rest are design concepts.
         </p>
       </PageHero>
       <Suspense fallback={<div className="min-h-[60vh] bg-lav" />}>

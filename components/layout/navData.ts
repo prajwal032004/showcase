@@ -21,9 +21,11 @@ export const navMenus: NavMenu[] = [
       {
         title: "The studio",
         links: [
-          { label: "Our story", href: "/about#story", desc: "Why we started" },
-          { label: "The founders", href: "/about#founders", desc: "Prajwal & Pratik" },
-          { label: "What we believe", href: "/about#principles", desc: "Six principles" },
+          { label: "Who we are", href: "/about#founders", desc: "Prajwal & Pratik" },
+          { label: "What we do", href: "/about#what-we-do", desc: "Six services" },
+          { label: "Why we started", href: "/about#story", desc: "Our story" },
+          { label: "Who we've worked for", href: "/about#clients", desc: "BSM & Synkyn Studios" },
+          { label: "Why choose us", href: "/about#different", desc: "Six reasons" },
         ],
       },
     ],

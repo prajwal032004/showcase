@@ -267,7 +267,7 @@ const INTENTS: Intent[] = [
     keys: { work: 4, see: 1, show: 2, case: 2, study: 1 },
     examples: ["show me your work", "do you have examples", "portfolio", "previous projects"],
     reply: () => ({
-      text: `Here are a few concept projects that show our approach (real client work will be added as it launches):\n${projects
+      text: `Here are our live client websites, followed by concept projects that show our approach:\n${projects
         .slice(0, 4)
         .map((p) => `• **${p.title}** — ${p.summary}`)
         .join("\n")}`,

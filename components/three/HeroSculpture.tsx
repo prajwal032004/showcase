@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import { ScrollTrigger } from "@/lib/gsap";
+import { adaptiveQuality } from "@/lib/adaptiveQuality";
 
 type Props = { ready: boolean; triggerRef: React.RefObject<HTMLElement | null> };
 
@@ -211,7 +212,9 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const base = Math.min(window.devicePixelRatio, 1.5);
+    const adapt = adaptiveQuality(renderer, [base, Math.min(base, 1), 0.75]);
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -472,22 +475,27 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     art.add(new THREE.Points(dustGeo, dustMat));
 
     /* Framing: right of centre, clear of the headline */
+    let compiled = false;
+    let W = 1,
+      H = 1; // cached: reading layout every frame would force a reflow
     const frame = () => {
-      const W = mount.clientWidth,
-        H = mount.clientHeight;
+      W = mount.clientWidth;
+      H = mount.clientHeight;
       const aspect = W / H;
       camera.aspect = aspect;
       camera.position.z = aspect < 1.45 ? 18.5 : aspect < 1.75 ? 16.6 : 15.8;
       camera.setViewOffset(W, H, -W * (aspect < 1.45 ? 0.2 : 0.245), -H * 0.03, W, H);
       camera.updateProjectionMatrix();
       renderer.setSize(W, H, false);
-      if (reduce) renderOnce();
+      if (reduce && compiled) renderOnce();
     };
 
     /* Interaction */
     const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
     const ndc = new THREE.Vector2(9, 9);
     const raycaster = new THREE.Raycaster();
+    let hit = false,
+      frameNo = 0;
     let openK = 0;
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -509,9 +517,11 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     timer.connect(document);
     const now = () => (timer.update(), timer.getElapsed());
     let introAt = -1,
+      disposed = false,
       visible = true,
       raf = 0,
       shown = false;
+    const linkW = SCREENS.map(() => -1);
     const v = new THREE.Vector3();
     const right = new THREE.Vector3();
     const viewC = new THREE.Vector3();
@@ -535,8 +545,9 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       const kDot = reduce ? 1 : easeBack((it - 2.35) / 0.9);
       const kRing = reduce ? 1 : easeOut((it - 2.5) / 1.4);
 
-      let hit = false;
-      if (ndc.x < 2 && it > 3.3) {
+      // Hover test: a few times a second is plenty, and only while the cursor is near the sculpture
+      if (ndc.x < 0 || ndc.x > 2 || it <= 3.3) hit = false;
+      else if (frameNo++ % 6 === 0) {
         raycaster.setFromCamera(ndc, camera);
         hit = raycaster.intersectObjects([topPiece, botPiece, dot], false).length > 0;
       }
@@ -578,8 +589,6 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       orbit += dt * (reduce ? 0 : orbitSpeed);
       art.updateMatrixWorld(true);
       camera.updateMatrixWorld();
-      const W = mount.clientWidth,
-        H = mount.clientHeight;
       viewC.set(0, 0, 0).applyMatrix4(art.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
       right.set(1, 0, 0).applyQuaternion(camera.quaternion);
       screens.forEach((sc, i) => {
@@ -605,8 +614,12 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
         const half = Math.abs(((e.x - c.x) / 2) * W);
         const w = half * 2,
           h = w * (sc.height / sc.width);
-        link.style.width = `${w}px`;
-        link.style.height = `${h}px`;
+        // resize only when it visibly changed — width/height writes trigger layout
+        if (Math.abs(w - linkW[i]) > 0.75) {
+          linkW[i] = w;
+          link.style.width = `${w.toFixed(1)}px`;
+          link.style.height = `${h.toFixed(1)}px`;
+        }
         link.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0)`;
         link.style.opacity = String(kRing * (front ? 1 : 0.4));
         link.style.pointerEvents = kRing > 0.6 && front ? "auto" : "none";
@@ -629,9 +642,10 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       update(now());
       renderer.render(scene, camera);
     };
-    const tick = () => {
+    const tick = (ts: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      adapt(ts);
       update(now());
       renderer.render(scene, camera);
       if (!shown) {
@@ -641,9 +655,10 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       raf = requestAnimationFrame(tick);
     };
     const start = () => {
-      if (!raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(tick);
+      if (compiled && !raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(tick);
     };
     startIntro.current = () => {
+      if (!compiled) return;
       if (introAt < 0) introAt = now();
       if (reduce) renderOnce();
     };
@@ -658,14 +673,42 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     frame();
     ro.observe(mount);
     io.observe(mount);
-    if (reduce) {
-      introAt = 0;
-      renderOnce();
-      mount.dataset.rendered = "true";
-    } else start();
-    if (readyRef.current) startIntro.current();
+    // Compile every material off the main thread before the intro plays — in both its opaque and
+    // fading-in variants, because switching between them mid-animation used to freeze the page.
+    // Each variant is also drawn once (the canvas is still invisible), since the GPU driver finishes
+    // its own work on the first draw.
+    const solidVariant = async (transparent: boolean) => {
+      for (const m of solidMats) {
+        m.transparent = transparent;
+        m.needsUpdate = true;
+      }
+      await renderer.compileAsync(scene, camera);
+      if (disposed) return;
+      const hidden: THREE.Object3D[] = [];
+      scene.traverse((o) => {
+        if (!o.visible) hidden.push(o);
+        o.visible = true;
+      });
+      renderer.render(scene, camera);
+      hidden.forEach((o) => (o.visible = false));
+    };
+    (async () => {
+      await solidVariant(false);
+      if (disposed) return;
+      await solidVariant(true);
+      if (disposed) return;
+      compiled = true;
+      if (reduce) {
+        introAt = 0;
+        renderOnce();
+        mount.dataset.rendered = "true";
+      } else start();
+      if (readyRef.current) startIntro.current?.();
+    })();
 
     return () => {
+      disposed = true;
+      startIntro.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -709,7 +752,7 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
           aria-label={`${s.label} — explore the service`}
         >
           <span className="absolute inset-0 rounded-[0.9rem] ring-0 ring-gold-soft/90 transition-[box-shadow] duration-300 group-hover:ring-2" />
-          <span className="absolute left-1/2 top-full mt-2.5 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink/90 py-1.5 pl-2.5 pr-3 text-[0.72rem] font-medium text-lav shadow-[0_10px_24px_-12px_rgba(13,28,66,.7)] ring-1 ring-gold-soft/30 backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+          <span className="absolute left-1/2 top-full mt-2.5 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink/90 py-1.5 pl-2.5 pr-3 text-[0.72rem] font-medium text-lav shadow-[0_10px_24px_-12px_rgba(13,28,66,.7)] ring-1 ring-gold-soft/30 transition-transform duration-300 group-hover:-translate-y-0.5">
             <span className="font-mono text-[0.62rem] text-gold-soft">0{i + 1}</span>
             {s.label}
             <span className="text-gold-soft transition-transform duration-300 group-hover:translate-x-0.5">→</span>

@@ -47,7 +47,7 @@ export function ProjectCard({
           </div>
         </button>
         <div className="absolute left-4 top-4 flex gap-2">
-          <span className="rounded-full bg-paper/85 px-3 py-1 text-[0.72rem] font-medium text-ink/75 backdrop-blur">{project.category}</span>
+          <span className="rounded-full bg-paper/95 px-3 py-1 text-[0.72rem] font-medium text-ink/75">{project.category}</span>
           {project.concept && <span className="rounded-full bg-deep px-3 py-1 text-[0.72rem] font-medium text-lav">Concept</span>}
           {!project.concept && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1f9d6b] px-3 py-1 text-[0.72rem] font-medium text-white">

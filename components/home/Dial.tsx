@@ -6,7 +6,7 @@ import { MARK } from "@/lib/brand";
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  THE CRAFTO DIAL — a watch dial hand-built in CSS + SVG (no images).
+ *  THE CRAFTO DIAL — a watch dial hand-built in CSS + SVG.
  *  Horology is the oldest shorthand for craftsmanship, so the promise
  *  section is told through one:
  *   • sunburst-brushed navy dial whose sheen turns with the light (cursor)
@@ -19,22 +19,6 @@ import { MARK } from "@/lib/brand";
  */
 
 const RING_TEXT = "THE CRAFTSMANSHIP YOU DESERVE · CRAFTO.IN · HAND-CRAFTED IN INDIA · EST. 2026 · ";
-
-/** Guilloché rosette: many phase-shifted sinusoidal rings that weave into a moiré band. */
-function rosette(R: number, A: number, lobes: number, count: number, steps = 360) {
-  const out: string[] = [];
-  for (let k = 0; k < count; k++) {
-    const ph = (k / count) * Math.PI * 2;
-    let d = "";
-    for (let i = 0; i <= steps; i++) {
-      const t = (i / steps) * Math.PI * 2;
-      const r = R + A * Math.sin(lobes * t + ph);
-      d += `${i ? "L" : "M"}${(500 + r * Math.cos(t)).toFixed(1)} ${(500 + r * Math.sin(t)).toFixed(1)}`;
-    }
-    out.push(d + "Z");
-  }
-  return out;
-}
 
 const shortest = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -55,7 +39,6 @@ export function Dial({ className }: { className?: string }) {
   const shadowM = useRef<SVGSVGElement>(null);
   const dateRef = useRef<SVGTextElement>(null);
 
-  const guilloche = useMemo(() => ({ outer: rosette(205, 30, 12, 30), inner: rosette(108, 16, 8, 18, 240) }), []);
   const ticks = useMemo(() => Array.from({ length: 60 }, (_, i) => i), []);
 
   useEffect(() => {
@@ -85,8 +68,12 @@ export function Dial({ className }: { className?: string }) {
     section.addEventListener("pointerleave", onLeave);
 
     // Hands are separate GPU layers: rotating them never repaints the engraved dial
-    const set = (el: SVGSVGElement | null, a: number) => {
-      if (el) el.style.transform = `rotate(${a.toFixed(2)}deg)`;
+    // (skipped while the change is too small to see — the blurred shadows are costly to redo)
+    const drawn = new WeakMap<SVGSVGElement, number>();
+    const set = (el: SVGSVGElement | null, a: number, eps = 0) => {
+      if (!el || Math.abs((drawn.get(el) ?? 1e9) - a) < eps) return;
+      drawn.set(el, a);
+      el.style.transform = `rotate(${a.toFixed(2)}deg)`;
     };
     // Only touch CSS variables when they really change (avoids repainting the sunburst every frame)
     const last: Record<string, number> = {};
@@ -110,10 +97,10 @@ export function Dial({ className }: { className?: string }) {
       // Hands always tell the real time (eased only on first paint)
       cur.m += shortest(cur.m, real.m) * 0.2;
       cur.h += shortest(cur.h, real.h) * 0.2;
-      set(minRef.current, cur.m);
-      set(hourRef.current, cur.h);
-      set(shadowM.current, cur.m);
-      set(shadowH.current, cur.h);
+      set(minRef.current, cur.m, 0.05);
+      set(hourRef.current, cur.h, 0.05);
+      set(shadowM.current, cur.m, 0.2);
+      set(shadowH.current, cur.h, 0.2);
       if (dateRef.current) {
         const day = String(new Date().getDate());
         if (dateRef.current.textContent !== day) dateRef.current.textContent = day;
@@ -187,14 +174,12 @@ export function Dial({ className }: { className?: string }) {
           <div className="absolute inset-0 bg-[conic-gradient(from_calc(var(--la,200deg)-50deg),transparent_0deg,rgba(255,236,190,.32)_45deg,transparent_95deg,transparent_180deg,rgba(255,236,190,.22)_225deg,transparent_275deg)] mix-blend-screen" />
           <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_35%,rgba(5,5,7,.6)_100%)]" />
 
-          {/* slowly turning outer guilloché — its own composited layer */}
-          <svg viewBox="0 0 1000 1000" className="absolute inset-0 size-full animate-[spin_240s_linear_infinite] will-change-transform" aria-hidden>
-            <g fill="none" stroke="#E2C276" strokeWidth="0.9" opacity="0.42">
-              {guilloche.outer.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
-            </g>
-          </svg>
+          {/* Guilloché engraving, pre-rendered (48 dense vector paths used to stall the GPU as the dial
+              scrolled in). The outer band turns slowly on its own composited layer. */}
+          {/* eslint-disable @next/next/no-img-element */}
+          <img src="/images/dial-outer.webp" alt="" width={1200} height={1200} decoding="async" className="absolute inset-0 size-full animate-[spin_240s_linear_infinite] will-change-transform" />
+          <img src="/images/dial-inner.webp" alt="" width={1200} height={1200} decoding="async" className="absolute inset-0 size-full" />
+          {/* eslint-enable @next/next/no-img-element */}
           <svg viewBox="0 0 1000 1000" className="absolute inset-0 size-full">
             <defs>
               <linearGradient id="handLight" x1="0" x2="1">
@@ -231,13 +216,6 @@ export function Dial({ className }: { className?: string }) {
               </filter>
               <path id="chapterRing" d="M500,500 m-452,0 a452,452 0 1,1 904,0 a452,452 0 1,1 -904,0" />
             </defs>
-
-            {/* Guilloché engraving (the outer band turns on its own layer, below) */}
-            <g fill="none" stroke="#E2C276" strokeWidth="0.7" opacity="0.32">
-              {guilloche.inner.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
-            </g>
 
             {/* Minute track */}
             {ticks.map((i) => (

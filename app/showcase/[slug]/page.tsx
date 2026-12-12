@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { getProject, projects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 import { DesktopMockup, MobileMockup } from "@/components/showcase/SiteMockup";
+import { LaunchGallery } from "@/components/work/LaunchGallery";
 import { SectionLabel } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -81,13 +82,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {p.media?.gallery?.length ? (
         <section aria-label="More screens" className="pb-16 sm:pb-24">
-          <div className="container-x grid gap-6 md:grid-cols-2">
+          <div className={`container-x grid gap-6 ${p.media.gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
             {p.media.gallery.map((src, i) => (
               <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-3xl ring-1 ring-ink/[0.06]" data-ctx-image>
-                <Image src={src} alt={`${p.title} — screen ${i + 2}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+                <Image src={src} alt={`${p.title} — screen ${i + 2}`} fill sizes={p.media!.gallery!.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "100vw"} className="object-cover object-top" />
               </div>
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {p.launchPhotos?.length ? (
+        <section aria-label="Launch day" className="container-x pb-16 sm:pb-24">
+          <LaunchGallery photos={p.launchPhotos} />
         </section>
       ) : null}
 

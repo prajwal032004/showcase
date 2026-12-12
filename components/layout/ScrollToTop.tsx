@@ -1,21 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useSmoothScroll } from "./Providers";
 
+const C = 2 * Math.PI * 20;
+
 export function ScrollToTop() {
   const { lenis, scrollTo } = useSmoothScroll();
   const [show, setShow] = useState(false);
-  const [progress, setProgress] = useState(0);
+  // Progress is written straight to the DOM so scrolling never re-renders React
+  const bar = useRef<HTMLDivElement>(null);
+  const ring = useRef<SVGCircleElement | null>(null);
+  const progress = useRef(0);
+  const paint = useCallback(() => {
+    if (bar.current) bar.current.style.transform = `scaleX(${progress.current})`;
+    if (ring.current) ring.current.style.strokeDashoffset = String(C * (1 - progress.current));
+  }, []);
+  const setRing = useCallback(
+    (el: SVGCircleElement | null) => {
+      ring.current = el;
+      paint();
+    },
+    [paint]
+  );
 
   useEffect(() => {
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const max = lenis ? lenis.limit : document.documentElement.scrollHeight - window.innerHeight;
       const y = window.scrollY;
       setShow(y > window.innerHeight * 1.2);
-      setProgress(max > 0 ? y / max : 0);
+      progress.current = max > 0 ? Math.min(1, y / max) : 0;
+      paint();
     };
     update();
     if (lenis) {
@@ -24,13 +41,12 @@ export function ScrollToTop() {
     }
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [lenis]);
+  }, [lenis, paint]);
 
-  const c = 2 * Math.PI * 20;
   return (
     <>
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[91] h-[2px]">
-      <div className="h-full origin-left bg-gradient-to-r from-peri to-deep" style={{ transform: `scaleX(${progress})` }} />
+      <div ref={bar} className="h-full origin-left bg-gradient-to-r from-peri to-deep will-change-transform" style={{ transform: "scaleX(0)" }} />
     </div>
     <AnimatePresence>
       {show && (
@@ -42,7 +58,7 @@ export function ScrollToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 10 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="group fixed bottom-[5.5rem] right-[1.25rem] z-[80] grid size-12 place-items-center rounded-full bg-paper/90 text-deep shadow-[0_10px_30px_-12px_rgb(var(--rgb-ink)/.5)] backdrop-blur sm:bottom-[6.5rem] sm:right-[1.75rem]"
+          className="group fixed bottom-[5.5rem] right-[1.25rem] z-[80] grid size-12 place-items-center rounded-full bg-paper text-deep shadow-[0_10px_30px_-12px_rgb(var(--rgb-ink)/.5)] sm:bottom-[6.5rem] sm:right-[1.75rem]"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden>
             <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="1.5" />
@@ -53,8 +69,8 @@ export function ScrollToTop() {
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
-              strokeDasharray={c}
-              strokeDashoffset={c * (1 - progress)}
+              ref={setRing}
+              strokeDasharray={C}
               strokeLinecap="round"
             />
           </svg>

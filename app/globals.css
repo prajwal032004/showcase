@@ -212,6 +212,11 @@
   animation: shimmer 7s linear infinite;
 }
 
+/* Looping animations pause while their section is off screen (toggled in Providers) */
+[data-offscreen] :is([class*="animate-"]) {
+  animation-play-state: paused !important;
+}
+
 /* ─────────────────────────  LOADER (every full page load)  ───────────────────────── */
 html[data-intro="seen"] [data-loader],
 html[data-intro-skip] [data-loader] {

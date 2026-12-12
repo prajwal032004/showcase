@@ -73,6 +73,8 @@ export default function WorkParticles({ velocity }: { velocity: React.RefObject<
     ro.observe(mount);
 
     let raf = 0,
+      compiled = false,
+      disposed = false,
       visible = false,
       last = performance.now(),
       speed = 0,
@@ -101,17 +103,29 @@ export default function WorkParticles({ velocity }: { velocity: React.RefObject<
       renderer.render(scene, camera);
       raf = requestAnimationFrame(tick);
     };
+    const start = () => {
+      if (!compiled || !visible || raf || document.hidden) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
+      start();
     });
     io.observe(mount);
+    document.addEventListener("visibilitychange", start);
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
+    renderer.compileAsync(scene, camera).then(() => {
+      if (disposed) return;
+      compiled = true;
+      renderer.render(scene, camera); // warm up while still off screen
+      start();
+    });
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", start);
       io.disconnect();
       ro.disconnect();
       geo.dispose();

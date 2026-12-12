@@ -113,9 +113,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
+  // Looping CSS animations (marquee, shimmer, pulses…) only run while their section is on screen.
   useEffect(() => {
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  }, []);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting)),
+      { rootMargin: "100px 0px" }
+    );
+    document.querySelectorAll(".panel").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   const scrollTo = useCallback<ScrollCtx["scrollTo"]>(
     (target, opts) => {

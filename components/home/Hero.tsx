@@ -84,7 +84,7 @@ export function Hero() {
 
       <div ref={content} className="container-x relative flex min-h-[100svh] flex-col pb-10 pt-28 sm:pt-32 lg:pt-36">
         <div data-hero-copy className="max-w-[min(100%,74rem)]">
-          <div data-hero-fade className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink/10 bg-paper/70 py-1.5 pl-2 pr-3.5 text-[0.78rem] text-ink/75 backdrop-blur-sm sm:mb-8 sm:text-sm">
+          <div data-hero-fade className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink/10 bg-paper/90 py-1.5 pl-2 pr-3.5 text-[0.78rem] text-ink/75 sm:mb-8 sm:text-sm">
             <span className="relative grid size-5 shrink-0 place-items-center rounded-full bg-deep/10">
               <span className="animate-pulse-dot size-1.5 rounded-full bg-deep" />
             </span>

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/hooks";
-import { ScrubText } from "@/components/motion/Reveal";
+import { ScrubText, SplitReveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/Section";
 import { MARK } from "@/lib/brand";
 import { site } from "@/lib/site";
@@ -53,14 +53,14 @@ const CHAPTERS = [
   },
 ];
 
-export function AboutStory() {
+export function AboutStory({ index }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useIsoLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to("[data-seal]", { rotate: 90, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.to("[data-seal]", { force3D: true, rotate: 90, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
         gsap.fromTo("[data-quote]", { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top 85%", end: "top 35%", scrub: true } });
         gsap.fromTo("[data-thread]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-chapters]", start: "top 85%", end: "bottom 60%", scrub: true } });
         gsap.from("[data-chapter]", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: "[data-chapters]", start: "top 80%" } });
@@ -81,10 +81,8 @@ export function AboutStory() {
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Left: year + hallmark seal */}
         <div className="lg:col-span-4">
-          <SectionLabel index="01">Our story</SectionLabel>
-          <h2 id="story-title" className="sr-only">
-            Our story
-          </h2>
+          <SectionLabel index={index}>Our story</SectionLabel>
+          <SplitReveal id="story-title" as="h2" text="Why did we start this?" className="display-lg mt-6" />
           <div className="mt-10 flex items-center gap-6 lg:block">
             <div className="relative size-36 shrink-0 sm:size-44 lg:size-64">
               <svg data-seal viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>

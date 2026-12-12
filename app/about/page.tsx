@@ -7,6 +7,8 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { ButtonLink } from "@/components/ui/Button";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutStory } from "@/components/about/AboutStory";
+import { WhatWeDo } from "@/components/about/WhatWeDo";
+import { ClientWork } from "@/components/work/ClientWork";
 import { FounderCard } from "@/components/about/FounderCard";
 import { MessagesSquare, PenTool, ReceiptText, Zap, ScanSearch, Handshake } from "lucide-react";
 
@@ -42,17 +44,15 @@ export default function AboutPage() {
     <>
       <AboutHero />
 
-      <AboutStory />
-
-      {/* Founders */}
+      {/* Who are we? */}
       <section id="founders" aria-labelledby="founders-title" className="panel relative isolate my-3 overflow-hidden bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.2),transparent_62%)]" aria-hidden />
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4 lg:pt-10">
-            <SectionLabel index="02">The founders</SectionLabel>
-            <SplitReveal id="founders-title" as="h2" text="The hands behind the craft." className="display-lg mt-6" />
+            <SectionLabel index="01">The founders</SectionLabel>
+            <SplitReveal id="founders-title" as="h2" text="Who are we?" className="display-lg mt-6" />
             <p className="mt-6 max-w-sm leading-relaxed text-ink/65">
-              Two founders, one standard. You work directly with the people who design and build your website — from the first conversation to launch day.
+              We&apos;re Prajwal and Pratik, the two founders of Crafto. You work directly with the people who design and build your website — from the first conversation to launch day.
             </p>
             <ButtonLink href="/contact" icon className="mt-8">
               Work with us
@@ -68,10 +68,15 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <WhatWeDo index="02" />
+
+      {/* Why did we start? */}
+      <AboutStory index="03" />
+
       {/* Principles */}
       <section id="principles" aria-labelledby="principles-title" className="panel relative isolate my-3 overflow-hidden bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
         <div className="container-x">
-          <SectionLabel index="03">What we believe</SectionLabel>
+          <SectionLabel>What we believe</SectionLabel>
           <SplitReveal id="principles-title" as="h2" text="Six principles we build by." className="display-lg mt-6 max-w-4xl" />
           <Reveal as="ol" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
             {principles.map(([t, d], i) => (
@@ -91,21 +96,24 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <ClientWork index="04" />
+
       <Marquee
         className="panel bg-deep py-7 font-display text-[clamp(1.6rem,3.4vw,3rem)] font-light tracking-[-0.03em] text-lav"
         items={["Direct collaboration", "Hand-crafted design", "Static & secure", "Transparent pricing", "Attention to detail"]}
         duration={45}
       />
 
-      {/* Different */}
+      {/* Why choose us? */}
       <section id="different" aria-labelledby="different-title" className="panel relative isolate my-3 overflow-hidden bg-night py-24 text-lav sm:py-32">
         <div className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-deep)/.7),transparent_62%)]" aria-hidden />
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index="04" light>
+            <SectionLabel index="05" light>
               What makes us different
             </SectionLabel>
-            <SplitReveal id="different-title" as="h2" text="Studio quality, without the agency layers." className="display-md mt-6" />
+            <SplitReveal id="different-title" as="h2" text="Why choose us?" className="display-lg mt-6" />
+            <p className="mt-6 max-w-sm text-base leading-relaxed text-lav/70">Studio quality, without the agency layers. You deal with two people who are accountable for every part of your website.</p>
           </div>
           <Reveal as="ul" className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7" stagger={0.07}>
             {different.map(([t, d], i) => (

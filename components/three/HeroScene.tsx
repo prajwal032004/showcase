@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { ScrollTrigger } from "@/lib/gsap";
+import { adaptiveQuality } from "@/lib/adaptiveQuality";
 
 type Props = {
   ready: boolean;
@@ -134,7 +135,6 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
     const mount = mountRef.current;
     if (!mount) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.innerWidth < 768;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -144,7 +144,9 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
       return;
     }
     // Silk is smooth, so it renders at ~60% resolution and upscales invisibly — a large GPU saving
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1) * 0.6);
+    const base = Math.min(window.devicePixelRatio, 1);
+    const adapt = adaptiveQuality(renderer, [base * 0.6, base * 0.45, base * 0.32]);
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.setAttribute("aria-hidden", "true");
@@ -172,7 +174,7 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
       renderer.setSize(w, h, false);
       uniforms.uRes.value.set(w, h);
       uniforms.uCalmLeft.value = w >= 1024 ? 1 : 0;
-      if (reduce) render();
+      if (reduce && compiled) render();
     };
     const ro = new ResizeObserver(resize);
 
@@ -207,6 +209,8 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
         : null;
 
     let introAt = -1,
+      compiled = false,
+      disposed = false,
       raf = 0,
       visible = true,
       shown = false,
@@ -222,24 +226,27 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
     const tick = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      raf = requestAnimationFrame(tick);
+      adapt(now);
+      // The fabric drifts slowly, so ~30 fps looks identical and halves the shader cost
+      if (now - last < 26) return;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       t += dt;
       uniforms.uTime.value = t;
       for (const p of trail) p.z += dt;
       if (introAt >= 0) uniforms.uIntro.value = Math.min(1, (now - introAt) / 2200);
-      uniforms.uScroll.value += (scrollP - uniforms.uScroll.value) * 0.08;
+      uniforms.uScroll.value += (scrollP - uniforms.uScroll.value) * (1 - Math.exp(-dt * 5));
       render();
-      raf = requestAnimationFrame(tick);
     };
     const start = () => {
-      if (!raf && !reduce && visible && !document.hidden) {
+      if (compiled && !raf && !reduce && visible && !document.hidden) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
     };
     startIntro.current = () => {
-      if (introAt < 0) introAt = performance.now();
+      if (compiled && introAt < 0) introAt = performance.now();
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -251,11 +258,18 @@ export default function HeroScene({ ready, triggerRef, onFail }: Props) {
     resize();
     ro.observe(mount);
     io.observe(mount);
-    if (reduce) render();
-    else start();
-    if (readyRef.current) startIntro.current();
+    // Compile off the main thread first, so the first frame never stalls the page
+    renderer.compileAsync(scene, camera).then(() => {
+      if (disposed) return;
+      compiled = true;
+      if (reduce) render();
+      else start();
+      if (readyRef.current) startIntro.current?.();
+    });
 
     return () => {
+      disposed = true;
+      startIntro.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
