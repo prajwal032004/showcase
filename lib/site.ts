@@ -18,8 +18,8 @@ export const site = {
   craft: "Your Vision. Our Craft.",
   description:
     "Crafto is an independent web design & development studio crafting custom, high-performance static websites — fast, secure and low-maintenance — that help brands stand out, build trust and turn visitors into customers.",
-  /** Resolved in next.config.ts (NEXT_PUBLIC_SITE_URL → Vercel domain → localhost) */
-  url: (process.env.SITE_URL_RESOLVED || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  /** Set in next.config.ts (OFFICIAL_URL; localhost in development) */
+  url: (process.env.SITE_URL_RESOLVED || "http://localhost:3000").replace(/\/$/, ""),
   /** Set NEXT_PUBLIC_STUDIO_EMAIL — the contact form opens Gmail addressed to this inbox */
   email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "crafto@zohomail.in",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide

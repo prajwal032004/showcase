@@ -1,16 +1,12 @@
 import type { NextConfig } from "next";
 
 /**
- * Canonical site URL used for metadata, Open Graph images, sitemap and JSON-LD.
- * Priority: NEXT_PUBLIC_SITE_URL → Vercel production domain → Vercel deployment URL → localhost.
- * Inlined at build time so server and client always agree.
+ * The site's one official address: used for canonical links, Open Graph images, the sitemap and
+ * JSON-LD. Set here on purpose rather than read from the host, so old or preview deployment
+ * domains can never become the canonical one. Change this line when a custom domain goes live.
  */
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) ||
-  "http://localhost:3000"
-).replace(/\/$/, "");
+const OFFICIAL_URL = "https://crafto-official.vercel.app";
+const siteUrl = process.env.NODE_ENV === "production" ? OFFICIAL_URL : "http://localhost:3000";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

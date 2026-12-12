@@ -23,7 +23,6 @@ npm run build && npm start
 Set these in `.env.local` for production (see `.env.example`):
 
 ```
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
 NEXT_PUBLIC_STUDIO_EMAIL=you@your-domain.com
 ```
 
