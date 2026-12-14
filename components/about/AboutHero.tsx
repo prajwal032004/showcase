@@ -7,7 +7,7 @@ import { SectionLabel } from "@/components/ui/Section";
 import { MARK } from "@/lib/brand";
 import { site } from "@/lib/site";
 
-/** About hero: headline rises line by line while a monumental gold "C." draws itself in logo order. */
+/** About hero: headline rises line by line while a monumental "T." draws itself in logo order. */
 export function AboutHero() {
   const root = useRef<HTMLElement>(null);
 
@@ -28,52 +28,34 @@ export function AboutHero() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="about-title" className="panel relative isolate mt-2 overflow-hidden bg-paper pb-20 pt-36 ring-1 ring-inset ring-gold/15 sm:pb-28 sm:pt-44 lg:min-h-[calc(100svh-0.5rem)] lg:pb-16">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute -right-40 top-10 size-[52rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.28),transparent_62%)]" />
-        <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_80%_40%,black,transparent_70%)]" />
-      </div>
+    <section ref={root} aria-labelledby="about-title" data-tone="dark" className="panel dusk relative isolate overflow-hidden pb-20 pt-36 text-lav sm:pb-28 sm:pt-44 lg:min-h-[100svh] lg:pb-16">
 
       {/* The monumental mark */}
       <div data-ah-mark className="pointer-events-none absolute -right-[22%] top-[46%] -z-10 w-[92vw] max-w-[52rem] -translate-y-1/2 opacity-[0.1] sm:-right-[10%] sm:opacity-25 lg:right-[3%] lg:top-1/2 lg:w-[38vw] lg:opacity-100" aria-hidden>
-        <svg viewBox={MARK.viewBox} className="w-full overflow-visible drop-shadow-[0_40px_60px_rgba(154,118,40,.25)]">
-          <defs>
-            <linearGradient id="ahGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#FFF3CF" />
-              <stop offset=".45" stopColor="#E2C276" />
-              <stop offset="1" stopColor="#9A7628" />
-            </linearGradient>
-            <radialGradient id="ahDot" cx=".35" cy=".3" r=".8">
-              <stop offset="0" stopColor="#FFF6DC" />
-              <stop offset=".5" stopColor="#D9B56A" />
-              <stop offset="1" stopColor="#8A6A22" />
-            </radialGradient>
-          </defs>
-          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
-          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
-          <path d={MARK.top} fill="none" stroke="url(#ahGold)" strokeWidth=".35" data-ah-draw pathLength={1} strokeDasharray="1" />
-          <path d={MARK.bottom} fill="none" stroke="url(#ahGold)" strokeWidth=".35" data-ah-draw pathLength={1} strokeDasharray="1" />
-          <circle {...MARK.dot} fill="url(#ahDot)" data-ah-dot style={{ transformOrigin: `${MARK.dot.cx}px ${MARK.dot.cy}px` }} />
+        <svg viewBox={MARK.viewBox} className="w-full overflow-visible drop-shadow-[0_40px_60px_rgba(0,0,0,.45)]">
+          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-lav)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
+          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-peri)" }} strokeWidth={MARK.stroke} data-ah-draw pathLength={1} strokeDasharray="1" />
+          <circle {...MARK.dot} fill="var(--color-ember)" data-ah-dot style={{ transformOrigin: `${MARK.dot.cx}px ${MARK.dot.cy}px` }} />
         </svg>
       </div>
 
       <div className="container-x">
         <div data-ah-fade>
-          <SectionLabel>About the studio</SectionLabel>
+          <SectionLabel light>About the studio</SectionLabel>
         </div>
-        <h1 id="about-title" className="display-xl mt-8 max-w-[64rem] text-[clamp(2.8rem,9.5vw,8.5rem)]! lg:text-[clamp(4rem,6.8vw,10rem)]!">
-          {["Two founders.", "One standard:", "craftsmanship."].map((l, i) => (
+        <h1 id="about-title" className="display-xl mt-8 max-w-[64rem] text-[clamp(3rem,14vw,10rem)]! lg:text-[clamp(5rem,min(8.6vw,17svh),16rem)]!">
+          {["Two founders.", "One standard:", "craftsmanship."].map((l) => (
             <span key={l} className="mask-line">
-              <span data-ah-line className={`block origin-bottom-left ${i === 2 ? "font-extralight italic text-gold-deep" : ""}`}>
+              <span data-ah-line className="fade-light block w-fit origin-bottom-left">
                 {l}
               </span>
             </span>
           ))}
         </h1>
-        <p data-ah-fade className="mt-10 max-w-xl text-lg leading-relaxed text-ink/70 sm:text-xl">
-          {site.name} is an independent web design &amp; development studio from India. We design and hand-build fast, secure static websites for businesses that refuse to look ordinary.
+        <p data-ah-fade className="mt-10 max-w-xl text-lg leading-relaxed text-lav/85 sm:text-xl">
+          {site.name} is a founder-led digital studio in Bengaluru. We combine hands-on technical expertise with a structured approach, from the first discussion to the final handover.
         </p>
-        <div data-ah-fade className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t hairline pt-8 sm:grid-cols-4 lg:max-w-2xl">
+        <div data-ah-fade className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/20 pt-8 sm:grid-cols-4 lg:max-w-2xl">
           {[
             ["02", "Founders, hands-on"],
             ["00", "Templates resold"],
@@ -81,8 +63,8 @@ export function AboutHero() {
             ["01", "Point of contact"],
           ].map(([n, l]) => (
             <div key={l}>
-              <p className="font-display text-4xl font-extralight tracking-[-0.05em] text-ink">{n}</p>
-              <p className="eyebrow mt-1 text-ink/50">{l}</p>
+              <p className="poster text-4xl text-white">{n}</p>
+              <p className="eyebrow mt-1 text-lav/75">{l}</p>
             </div>
           ))}
         </div>

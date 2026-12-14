@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { markSvg } from "@/lib/brand";
 import { site, offer } from "@/lib/site";
@@ -14,35 +16,35 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 const C = {
-  deep: "#22396F",
-  peri: "#5B7DC4",
-  muted: "#8A96B4",
-  mist: "#BFC6D6",
-  lav: "#FDF6E1",
-  paper: "#FFFCF3",
-  ink: "#0D1C42",
-  night: "#010736",
+  deep: "#161616",
+  graphite: "#3C3A3E",
+  stone: "#6B6A6C",
+  mist: "#C9C7CC",
+  fog: "#EEEDE8",
+  lav: "#F7F6F2",
+  paper: "#FFFFFF",
+  ink: "#171717",
+  ember: "#FF6436",
 };
 
-export type OgVariant = "home" | "about" | "services" | "showcase" | "contact" | "legal" | "project";
+/** The site's own typefaces (see assets/fonts/OFL.txt): Anton for titles, Inter Tight for the rest. */
+const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
+
+export type OgVariant = "home" | "about" | "services" | "showcase" | "project";
 
 type OgProps = {
   eyebrow: string;
   title: string[];
-  /** index of the title line rendered in indigo */
-  accent?: number;
   subtitle: string;
   variant: OgVariant;
   project?: Project;
-  dark?: boolean;
 };
 
-const domain = site.url.replace(/^https?:\/\//, "").replace(/^www\./, "");
 
-function Mark({ size = 40, light = false }: { size?: number; light?: boolean }) {
+function Mark({ size = 40 }: { size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img width={size} height={size} alt="" src={`data:image/svg+xml;utf8,${encodeURIComponent(markSvg({ tone: light ? "dark" : "light" }))}`} />
+    <img width={size} height={size} alt="" src={`data:image/svg+xml;utf8,${encodeURIComponent(markSvg({ tone: "dark" }))}`} />
   );
 }
 
@@ -54,13 +56,13 @@ function Browser({ w, h, bg, ink, accent, soft, headline, brand }: { w: number; 
         height: h,
         display: "flex",
         flexDirection: "column",
-        borderRadius: 18,
+        borderRadius: 4,
         overflow: "hidden",
         background: C.paper,
-        boxShadow: "0 40px 80px -30px rgba(13,28,66,.55)",
+        boxShadow: "0 40px 80px -30px rgba(0,0,0,.55)",
       }}
     >
-      <div style={{ height: 26, display: "flex", alignItems: "center", gap: 6, padding: "0 12px", background: "#F4EACC" }}>
+      <div style={{ height: 26, display: "flex", alignItems: "center", gap: 6, padding: "0 12px", background: "#E4E3DE" }}>
         <div style={{ width: 8, height: 8, borderRadius: 9, background: "#ff6159", opacity: 0.7 }} />
         <div style={{ width: 8, height: 8, borderRadius: 9, background: "#ffbd2e", opacity: 0.7 }} />
         <div style={{ width: 8, height: 8, borderRadius: 9, background: "#28c941", opacity: 0.7 }} />
@@ -92,28 +94,15 @@ function Browser({ w, h, bg, ink, accent, soft, headline, brand }: { w: number; 
 
 function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
   if (variant === "home") {
-    const blocks = [
-      { x: 40, y: 300, w: 470, h: 200, c: C.deep },
-      { x: 130, y: 210, w: 380, h: 84, c: C.peri },
-      { x: 220, y: 130, w: 290, h: 74, c: C.muted },
-      { x: 310, y: 60, w: 200, h: 64, c: C.mist },
-    ];
     return (
-      <div style={{ position: "relative", width: 520, height: 520, display: "flex" }}>
-        {blocks.map((b, i) => (
-          <div key={i} style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, background: b.c, borderRadius: 12, boxShadow: "0 40px 80px -30px rgba(34,57,111,.55)", display: "flex" }} />
-        ))}
-        <div style={{ position: "absolute", left: 400, top: 0, width: 56, height: 56, borderRadius: 99, background: C.deep, display: "flex" }} />
-        <div style={{ position: "absolute", left: 0, top: 150, display: "flex" }}>
-          <Browser w={250} h={170} bg="#F6EBCB" ink={C.ink} accent={C.deep} soft={C.mist} headline="Design that performs." brand={site.wordmark} />
-        </div>
+      <div style={{ display: "flex", marginTop: 30 }}>
+        <Mark size={430} />
       </div>
     );
   }
   if (variant === "about") {
     return (
       <div style={{ width: 500, height: 470, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", position: "relative" }}>
-        <div style={{ position: "absolute", width: 440, height: 440, borderRadius: 999, background: "radial-gradient(circle, rgba(91,125,196,.35), rgba(91,125,196,0) 70%)", display: "flex" }} />
         <div style={{ display: "flex" }}>
           {founders.map((f, i) => (
             <div
@@ -123,16 +112,15 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
                 height: 190,
                 borderRadius: 999,
                 marginLeft: i ? -36 : 0,
-                border: `8px solid ${C.lav}`,
-                background: i ? `linear-gradient(150deg, ${C.peri}, ${C.deep})` : `linear-gradient(150deg, ${C.mist}, ${C.peri})`,
-                color: C.lav,
-                fontSize: 70,
-                fontWeight: 300,
-                letterSpacing: -3,
+                border: `8px solid ${C.graphite}`,
+                background: i ? C.mist : C.fog,
+                color: C.ink,
+                fontFamily: "Anton",
+                fontSize: 76,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 30px 60px -20px rgba(13,28,66,.45)",
+                boxShadow: "0 30px 60px -20px rgba(0,0,0,.45)",
               }}
             >
               {f.initials}
@@ -141,23 +129,23 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
         </div>
         <div style={{ marginTop: 28, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           {founders.map((f) => (
-            <div key={f.name} style={{ display: "flex", fontSize: 26, color: C.ink }}>
+            <div key={f.name} style={{ display: "flex", fontSize: 26, color: C.lav }}>
               {f.name}
             </div>
           ))}
-          <div style={{ display: "flex", marginTop: 6, fontSize: 18, color: C.deep, letterSpacing: 3 }}>CO-FOUNDERS</div>
+          <div style={{ display: "flex", marginTop: 6, fontSize: 18, color: C.mist, letterSpacing: 2 }}>CO-FOUNDERS</div>
         </div>
       </div>
     );
   }
   if (variant === "services") {
     return (
-      <div style={{ width: 470, display: "flex", flexDirection: "column", borderRadius: 28, background: C.deep, color: C.lav, padding: 40, boxShadow: "0 40px 90px -30px rgba(34,57,111,.7)" }}>
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 300, letterSpacing: -1 }}>With every website</div>
+      <div style={{ width: 470, display: "flex", flexDirection: "column", background: C.lav, color: C.ink, padding: 40, boxShadow: "0 40px 90px -30px rgba(0,0,0,.7)" }}>
+        <div style={{ display: "flex", fontSize: 34, letterSpacing: -1 }}>With every website</div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 24, gap: 16 }}>
           {offer.stages.slice(1).map((b) => (
             <div key={b.id} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24 }}>
-              <span style={{ display: "flex", width: 10, height: 10, borderRadius: 9, background: "#E2C276" }} />
+              <span style={{ display: "flex", width: 10, height: 10, borderRadius: 9, background: C.ember }} />
               {b.label}
             </div>
           ))}
@@ -172,41 +160,12 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
         {list.map((p, i) => (
           <div key={p.slug} style={{ display: "flex", flexDirection: "column", marginLeft: i % 2 ? 90 : 0 }}>
             <Browser w={400} h={210} bg={p.theme.bg} ink={p.theme.ink} accent={p.theme.accent} soft={p.theme.soft} headline={p.theme.headline} brand={p.theme.brand} />
-            <div style={{ display: "flex", marginTop: 8, fontSize: 18, color: C.ink }}>
+            <div style={{ display: "flex", marginTop: 8, fontSize: 18, color: C.lav }}>
               {p.title}
-              <span style={{ marginLeft: 8, color: "#1f9d6b" }}>● Live</span>
+              <span style={{ marginLeft: 10, width: 9, height: 9, marginTop: 8, borderRadius: 9, background: C.ember, display: "flex" }} />
             </div>
           </div>
         ))}
-      </div>
-    );
-  }
-  if (variant === "contact") {
-    return (
-      <div style={{ width: 480, display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "flex", alignSelf: "flex-end", maxWidth: 380, padding: "18px 22px", borderRadius: 24, borderBottomRightRadius: 6, background: C.deep, color: C.lav, fontSize: 24 }}>
-          We need a website for our café with a menu and bookings.
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: 420, padding: "18px 22px", borderRadius: 24, borderBottomLeftRadius: 6, background: C.paper, color: C.ink, fontSize: 22, boxShadow: "0 20px 50px -25px rgba(13,28,66,.4)" }}>
-          <span style={{ display: "flex" }}>Here&apos;s your project plan</span>
-          <span style={{ display: "flex", marginTop: 8, fontSize: 34, color: C.deep }}>7 pages, 3–4 weeks</span>
-          <span style={{ display: "flex", marginTop: 4, fontSize: 18, color: C.muted }}>Menu, bookings, WhatsApp, map</span>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 8 }}>
-          <div style={{ display: "flex", padding: "16px 28px", borderRadius: 40, background: C.lav, color: C.deep, fontSize: 22, whiteSpace: "nowrap" }}>Start a project</div>
-          <div style={{ display: "flex", fontSize: 19, color: C.lav, opacity: 0.75 }}>{site.email}</div>
-        </div>
-      </div>
-    );
-  }
-  if (variant === "legal") {
-    return (
-      <div style={{ width: 400, height: 470, display: "flex", flexDirection: "column", borderRadius: 26, background: C.paper, padding: 40, boxShadow: "0 40px 90px -30px rgba(13,28,66,.45)" }}>
-        <Mark size={44} />
-        {[90, 70, 84, 60, 78, 50, 88, 66].map((w, i) => (
-          <div key={i} style={{ display: "flex", marginTop: i === 0 ? 34 : 16, width: `${w}%`, height: i % 4 === 0 ? 16 : 10, borderRadius: 8, background: i % 4 === 0 ? C.ink : C.mist }} />
-        ))}
-        <div style={{ display: "flex", marginTop: "auto", alignSelf: "flex-start", padding: "8px 16px", borderRadius: 20, background: "rgba(34,57,111,.1)", color: C.deep, fontSize: 18 }}>Plain-language draft</div>
       </div>
     );
   }
@@ -228,7 +187,7 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
           background: C.ink,
           padding: 7,
           display: "flex",
-          boxShadow: "0 30px 60px -20px rgba(13,28,66,.6)",
+          boxShadow: "0 30px 60px -20px rgba(0,0,0,.6)",
         }}
       >
         <div style={{ flex: 1, borderRadius: 20, background: `linear-gradient(170deg, ${p.theme.bg} 40%, ${p.theme.accent})`, display: "flex" }} />
@@ -237,9 +196,10 @@ function Art({ variant, project }: { variant: OgVariant; project?: Project }) {
   );
 }
 
-export function renderOg({ eyebrow, title, accent, subtitle, variant, project, dark = false }: OgProps) {
-  const fg = dark ? C.lav : C.ink;
-  const titleSize = Math.max(...title.map((t) => t.length)) > 16 ? 62 : 74;
+export async function renderOg({ eyebrow, title, subtitle, variant, project }: OgProps) {
+  const longest = Math.max(...title.map((t) => t.length));
+  const titleSize = longest > 16 ? 72 : longest > 11 ? 98 : 112;
+  const [anton, interTight] = await Promise.all([font("Anton-Regular.ttf"), font("InterTight-Medium.ttf")]);
   return new ImageResponse(
     (
       <div
@@ -248,31 +208,16 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
           height: "100%",
           display: "flex",
           position: "relative",
-          background: dark
-            ? `linear-gradient(150deg, ${C.night} 0%, #0F2150 60%, ${C.deep} 100%)`
-            : "linear-gradient(160deg, #FFFAEE 0%, #FDF6E1 45%, #E0DBCB 100%)",
-          fontFamily: "sans-serif",
-          color: fg,
+          background: "linear-gradient(180deg, #161616 0%, #161616 30%, #3C3A3E 75%, #5F5D63 100%)",
+          fontFamily: "Inter Tight",
+          color: C.lav,
         }}
       >
-        {/* soft grid + glow */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            backgroundImage: `linear-gradient(to right, rgba(34,57,111,${dark ? 0.12 : 0.06}) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,57,111,${dark ? 0.12 : 0.06}) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
-        <div style={{ position: "absolute", right: -120, top: -160, width: 620, height: 620, borderRadius: 999, background: "radial-gradient(circle, rgba(91,125,196,.35), rgba(91,125,196,0) 70%)", display: "flex" }} />
-
         {/* Left: copy */}
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", width: 640, padding: "60px 0 56px 72px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <Mark size={40} light={dark} />
-            <div style={{ display: "flex", fontSize: 28, fontWeight: 600, letterSpacing: -1 }}>{site.wordmark}</div>
-            <div style={{ display: "flex", fontSize: 14, fontWeight: 600, letterSpacing: 3, color: dark ? "#E2C276" : "#9A7628" }}>{site.wordmarkSuffix}</div>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", width: 660, padding: "54px 0 50px 64px" }}>
+          <div style={{ display: "flex", alignItems: "flex-end" }}>
+            <div style={{ display: "flex", fontFamily: "Anton", fontSize: 40, lineHeight: 1 }}>{site.wordmark}</div>
+            <div style={{ display: "flex", width: 9, height: 9, borderRadius: 9, background: C.ember, marginLeft: 6, marginBottom: 1 }} />
           </div>
 
           <div
@@ -280,32 +225,25 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
               display: "flex",
               alignSelf: "flex-start",
               marginTop: 44,
-              padding: "8px 18px",
-              borderRadius: 30,
+              padding: "6px 12px",
               fontSize: 17,
-              letterSpacing: 3,
-              color: dark ? C.lav : C.deep,
-              background: dark ? "rgba(253,246,225,.12)" : "rgba(34,57,111,.09)",
+              letterSpacing: 1,
+              border: "1px solid rgba(255,255,255,.22)",
+              background: "rgba(255,255,255,.07)",
             }}
           >
             {eyebrow.toUpperCase()}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 22, fontSize: titleSize, lineHeight: 1.02, letterSpacing: -3, fontWeight: 300 }}>
-            {title.map((l, i) => (
-              <div key={i} style={{ display: "flex", color: i === accent ? (dark ? C.peri : C.deep) : fg }}>
-                {l}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 20, fontFamily: "Anton", fontSize: titleSize, lineHeight: 1.08 }}>
+            {title.map((l) => (
+              <div key={l} style={{ display: "flex", whiteSpace: "nowrap" }}>
+                {l.toUpperCase()}
               </div>
             ))}
           </div>
 
-          <div style={{ display: "flex", marginTop: 22, fontSize: 23, lineHeight: 1.4, opacity: 0.68, maxWidth: 540 }}>{subtitle}</div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: "auto", fontSize: 19, opacity: 0.75 }}>
-            <span style={{ display: "flex" }}>{domain}</span>
-            <span style={{ display: "flex", width: 6, height: 6, borderRadius: 9, background: dark ? C.peri : C.deep }} />
-            <span style={{ display: "flex" }}>Designed and built by Crafto</span>
-          </div>
+          <div style={{ display: "flex", marginTop: "auto", fontSize: 23, lineHeight: 1.4, letterSpacing: -0.3, color: C.lav, maxWidth: 540 }}>{subtitle}</div>
         </div>
 
         {/* Right: illustration */}
@@ -314,6 +252,12 @@ export function renderOg({ eyebrow, title, accent, subtitle, variant, project, d
         </div>
       </div>
     ),
-    ogSize
+    {
+      ...ogSize,
+      fonts: [
+        { name: "Inter Tight", data: interTight, weight: 500, style: "normal" },
+        { name: "Anton", data: anton, weight: 400, style: "normal" },
+      ],
+    }
   );
 }

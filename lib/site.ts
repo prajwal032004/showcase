@@ -4,42 +4,40 @@
  * ─────────────────────────────────────────────────────────────
  */
 export const site = {
-  name: "Crafto",
-  shortName: "Crafto",
-  /** Public domain — shown in the logo suffix, mockups and social cards */
-  domain: "crafto.in",
+  name: "Tevanza",
+  shortName: "Tevanza",
   /** Used in the logo wordmark */
-  wordmark: "CRAFTO",
-  wordmarkSuffix: ".IN",
+  wordmark: "TEVANZA",
+  /** One-line description of the studio */
+  kind: "Founder-led digital studio",
   /** Primary brand line — loader, hero, footer */
   tagline: "The Craftsmanship You Deserve.",
   /** Supporting lines */
   promise: "What We Promise, We Deliver.",
-  craft: "Your Vision. Our Craft.",
+  craft: "The tech that moves your business ahead.",
   description:
-    "Crafto is an independent web design & development studio crafting custom, high-performance static websites — fast, secure and low-maintenance — that help brands stand out, build trust and turn visitors into customers.",
+    "Tevanza is a founder-led digital development and creative studio. Two founders, a structured process, transparent communication and clear accountability from first discussion to handover.",
   /** Set in next.config.ts (OFFICIAL_URL; localhost in development) */
   url: (process.env.SITE_URL_RESOLVED || "http://localhost:3000").replace(/\/$/, ""),
-  /** Set NEXT_PUBLIC_STUDIO_EMAIL — the contact form opens Gmail addressed to this inbox */
-  email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "crafto@zohomail.in",
+  email: "tevanza@zohomail.in",
+  /** Every "contact" and "start a project" link on this site goes to the enquiry form here */
+  contactUrl: "https://tevanza-portfolio.vercel.app/#contact",
+  /** The studio's work page: the home page's "Our work" section links here */
+  workUrl: "https://tevanza-portfolio.vercel.app/work/",
+  /** The studio's terms of service and privacy policy */
+  termsUrl: "https://tevanza-portfolio.vercel.app/terms/",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide
-  location: "India · Working worldwide", // placeholder
+  location: "Bengaluru, India · Working worldwide",
   locale: "en_IN",
-  themeColor: "#22396F",
+  themeColor: "#161616",
   availability: "Available for select projects",
   founded: "2026",
-  legal: {
-    effectiveDate: "[EFFECTIVE DATE]",
-    jurisdiction: "[JURISDICTION]",
-    entityName: "[LEGAL ENTITY NAME]",
-  },
 } as const;
 
-export const socials = [
-  { label: "Instagram", short: "IG", href: "https://instagram.com/" },
-  { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/" },
-  { label: "Dribbble", short: "DR", href: "https://dribbble.com/" },
-  { label: "GitHub", short: "GH", href: "https://github.com/" },
+/** Client websites linked from the menus and footer */
+export const websites = [
+  { label: "Synkyn Studios", href: "https://synkynstudios.com/" },
+  { label: "BSM Security", href: "https://bsmsecurityagency.com/" },
 ] as const;
 
 export const nav = [
@@ -47,15 +45,14 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Showcase", href: "/showcase" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: site.contactUrl },
 ] as const;
 
 export const legalNav = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Terms & Policy", href: site.termsUrl },
 ] as const;
 
-/** What a Crafto website includes. No amounts here on purpose: every project gets its own written quote. */
+/** What a Tevanza website includes. No amounts here on purpose: every project gets its own written quote. */
 export const offer = {
   summary: "Design, build and launch, handled by the same two people. You get a clear written quote after one short conversation.",
   included: [
@@ -146,15 +143,15 @@ export const offer = {
 } as const;
 
 export const hero = {
-  status: "Independent web design studio",
-  /** Hero headline, split into display lines. `accent` lines render in italic royal.
+  status: "Founder-led digital studio",
+  /** Hero headline, split into display lines.
    *  (The tagline itself lives in the "Our promise" section right below.) */
   headline: [
-    { text: "Websites", accent: false },
-    { text: "crafted", accent: true },
-    { text: "to stand out.", accent: false },
+    { text: "Websites" },
+    { text: "crafted" },
+    { text: "to stand out." },
   ],
-  sub: "We design and build fast, secure websites that help businesses earn trust and turn visitors into customers.",
+  sub: "Hands-on technical expertise with a structured approach. Every website is managed with clarity, accountability and attention to detail.",
 } as const;
 
 export function absoluteUrl(path = "/") {

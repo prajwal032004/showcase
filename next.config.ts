@@ -14,12 +14,20 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
   // Earlier design concepts are no longer shown; send old links to the work page.
-  redirects: async () =>
-    ["maison-aurelle", "flowboard", "ember-roast", "arden-residences", "studio-noor", "kinetic-labs"].map((slug) => ({
+  // Contact, terms and the privacy policy live on the main Tevanza site.
+  redirects: async () => [
+    { source: "/contact", destination: "https://tevanza-portfolio.vercel.app/#contact", permanent: false },
+    ...["/terms", "/terms-and-conditions", "/privacy-policy"].map((source) => ({
+      source,
+      destination: "https://tevanza-portfolio.vercel.app/terms/",
+      permanent: false,
+    })),
+    ...["maison-aurelle", "flowboard", "ember-roast", "arden-residences", "studio-noor", "kinetic-labs"].map((slug) => ({
       source: `/showcase/${slug}`,
       destination: "/showcase",
       permanent: false,
     })),
+  ],
   env: { SITE_URL_RESOLVED: siteUrl },
 };
 

@@ -18,7 +18,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
           </div>
           <div className={cn("absolute right-[12%] top-[30%] h-[52%] w-[40%] rounded-md", card, T, "group-hover:translate-x-2 group-hover:rotate-3")}>
             <div className="m-3 grid grid-cols-3 gap-1.5">
-              {["bg-deep", "bg-peri", "bg-muted", "bg-mist", "bg-lav", "bg-ink"].map((c) => (
+              {["bg-deep", "bg-ember", "bg-muted", "bg-mist", "bg-lav", "bg-ink"].map((c) => (
                 <span key={c} className={cn("aspect-square rounded-sm", c)} />
               ))}
             </div>
@@ -37,12 +37,12 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
             <span className="size-2 rounded-full bg-lav/30" />
           </div>
           {[
-            ["w-[40%]", "bg-peri"],
+            ["w-[40%]", "bg-ember"],
             ["w-[65%]", "bg-lav/30", "ml-4"],
             ["w-[50%]", "bg-mist/60", "ml-4"],
-            ["w-[30%]", "bg-peri/70", "ml-8"],
+            ["w-[30%]", "bg-ember/70", "ml-8"],
             ["w-[55%]", "bg-lav/30", "ml-4"],
-            ["w-[20%]", "bg-peri"],
+            ["w-[20%]", "bg-ember"],
           ].map(([w, c, ml], i) => (
             <div
               key={i}
@@ -50,7 +50,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
               style={{ transitionDelay: `${i * 40}ms` }}
             />
           ))}
-          <span className="absolute bottom-3 right-4 text-peri opacity-0 transition-opacity duration-500 group-hover:opacity-100">✓ build passed</span>
+          <span className="absolute bottom-3 right-4 text-ember opacity-0 transition-opacity duration-500 group-hover:opacity-100">✓ build passed</span>
         </div>
       )}
       {kind === "commerce" && (
@@ -64,7 +64,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
             <div className="h-[60%] rounded bg-gradient-to-br from-lav to-mist" />
             <div className={cn("mt-2 h-2 w-1/2 rounded-full", line)} />
           </div>
-          <div className={cn("absolute right-[10%] top-[16%] grid size-9 place-items-center rounded-full bg-peri text-[0.7rem] font-medium text-white", T, "group-hover:scale-110")}>2</div>
+          <div className={cn("absolute right-[10%] top-[16%] grid size-9 place-items-center rounded-full bg-ember text-[0.7rem] font-medium text-white", T, "group-hover:scale-110")}>2</div>
         </>
       )}
       {kind === "landing" && (
@@ -72,7 +72,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
           <div className={cn("mx-auto h-2 w-1/3 rounded-full", line)} />
           <div className={cn("mx-auto mt-4 h-4 w-4/5 rounded-full", dark ? "bg-lav/50" : "bg-ink/80")} />
           <div className={cn("mx-auto mt-2 h-4 w-3/5 rounded-full", dark ? "bg-lav/50" : "bg-ink/80")} />
-          <div className={cn("mx-auto mt-5 h-6 w-1/3 rounded-full bg-deep", T, "group-hover:w-1/2 group-hover:bg-peri")} />
+          <div className={cn("mx-auto mt-5 h-6 w-1/3 rounded-full bg-deep", T, "group-hover:w-1/2 group-hover:bg-ember")} />
           <div className="mt-5 grid grid-cols-3 gap-2">
             {[0, 1, 2].map((i) => (
               <div key={i} className={cn("h-8 rounded", dark ? "bg-lav/10" : "bg-lav", T)} style={{ transitionDelay: `${i * 60}ms` }} />
@@ -84,7 +84,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
         <div className="absolute inset-0 flex flex-col items-start justify-center gap-2 pl-[18%]">
           {[
             ["w-[70%]", "bg-deep", "group-hover:w-[64%]"],
-            ["w-[48%]", "bg-peri", "group-hover:w-[58%]"],
+            ["w-[48%]", "bg-ember", "group-hover:w-[58%]"],
             ["w-[26%]", "bg-muted", "group-hover:w-[44%]"],
           ].map(([w, c, h], i) => (
             <div key={i} className={cn("h-[16%] rounded-sm", w, c, h, T)} style={{ transitionDelay: `${i * 60}ms` }} />
@@ -101,7 +101,7 @@ export function ServiceVisual({ kind, className, dark = false }: { kind: V; clas
             <div className="h-2 w-2/3 rounded-full bg-lav/50" />
             <div className="mt-2 h-2 w-1/3 rounded-full bg-lav/30" />
           </div>
-          <svg viewBox="0 0 24 24" className={cn("absolute bottom-[12%] left-[22%] size-[16%] text-peri", T, "group-hover:-translate-y-1.5")}>
+          <svg viewBox="0 0 24 24" className={cn("absolute bottom-[12%] left-[22%] size-[16%] text-ember", T, "group-hover:-translate-y-1.5")}>
             <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
           </svg>
         </div>

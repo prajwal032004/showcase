@@ -1,4 +1,4 @@
-# Crafto — website
+# Tevanza — website
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Three.js · GSAP + ScrollTrigger · Lenis · Framer Motion.
 
@@ -12,24 +12,17 @@ npm run build && npm start
 
 | What | File |
 | --- | --- |
-| Studio name, email, URL, availability, pricing, hero copy, socials, nav, legal placeholders | `lib/site.ts` |
+| Studio name, email, contact and terms links, hero copy, nav, legal details | `lib/site.ts` |
 | Services, process, collaboration steps, FAQ | `lib/services.ts` |
 | Showcase projects (add real screenshots via `media`) | `lib/projects.ts` |
-| Founders (role, bio, skills, photo, links) | `lib/founders.ts` |
+| Founders (name, role, photo) | `lib/founders.ts` |
 | Assistant answers / intents | `lib/ai/engine.ts` |
 | Planner feature rules, industries | `lib/ai/estimator.ts` |
 | Colours, type scale, utilities | `app/globals.css` |
 
-Set these in `.env.local` for production (see `.env.example`):
-
-```
-NEXT_PUBLIC_STUDIO_EMAIL=you@your-domain.com
-```
-
 ## Notes
 
-- **Contact form** never sends anything itself. It validates, formats an email, and opens Gmail compose (or the default mail app / clipboard as fallbacks). The visitor presses Send.
+- **Contact** links go to the enquiry form on the main site (`contactUrl` in `lib/site.ts`); `/contact` and `/terms-and-conditions` redirect there.
 - **Assistant & AI planner** run fully in the browser (intent scoring, typo tolerance, context, and a rules-based project planner). No API keys or network calls. The planner suggests pages, features and a timeline; no prices are shown anywhere on the site.
 - **Loader** shows once per browser session and is skipped for reduced-motion users.
-- **Legal pages** are drafts with `[PLACEHOLDERS]` that need legal review before launch.
-- Brand icons aren't bundled; social links are text placeholders in `lib/site.ts`.
+- **Privacy policy** lives here and describes this website only; the terms of service are on the main site.

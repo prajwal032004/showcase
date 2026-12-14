@@ -9,7 +9,7 @@ export async function generateImageMetadata({ params }: { params: Promise<{ slug
       id: "card",
       size: ogSize,
       contentType: ogContentType,
-      alt: `${p.title} — ${p.type} by Crafto`,
+      alt: `${p.title} — ${p.type} by Tevanza`,
     },
   ];
 }
@@ -22,10 +22,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOg({
     eyebrow: `Live project · ${p.industry}`,
     title: [...title, p.type + "."],
-    accent: title.length,
     subtitle: p.summary,
     variant: "project",
     project: p,
-    dark: true,
   });
 }

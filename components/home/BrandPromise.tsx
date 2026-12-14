@@ -8,11 +8,7 @@ import { SectionLabel } from "@/components/ui/Section";
 import { Dial } from "@/components/home/Dial";
 import { DialWarmup } from "@/components/home/DialWarmup";
 
-const LINES = [
-  { text: "The", accent: false },
-  { text: "craftsmanship", accent: true },
-  { text: "you deserve.", accent: false },
-];
+const LINES = ["The", "craftsmanship", "you deserve."];
 
 const PILLARS = [
   ["Hand-crafted design", "Every layout drawn for your brand, never a reskinned template."],
@@ -48,7 +44,7 @@ export function BrandPromise() {
   }, []);
 
   return (
-    <section ref={root} onPointerMove={onMove} id="promise" aria-labelledby="promise-title" className="panel relative isolate my-3 overflow-hidden bg-[#141416] text-lav lg:h-[calc(100svh-1.5rem)] lg:min-h-[40rem]">
+    <section data-tone="dark" ref={root} onPointerMove={onMove} id="promise" aria-labelledby="promise-title" className="panel relative isolate overflow-hidden bg-[#161616] text-lav lg:h-[calc(100svh-1.5rem)] lg:min-h-[40rem]">
       <DialWarmup />
       <Slate />
 
@@ -72,26 +68,26 @@ export function BrandPromise() {
           <h2
             id="promise-title"
             aria-label={site.tagline}
-            className="mt-6 font-display text-[clamp(2.6rem,12.4vw,6.5rem)] font-light leading-[0.92] tracking-[-0.045em] sm:mt-8 md:text-[clamp(5rem,11vw,8.5rem)] lg:text-[min(6.4vw,13svh)]"
+            className="mt-6 display-xl text-[clamp(3.2rem,15.5vw,9rem)]! sm:mt-8 lg:text-[min(6.8vw,15svh)]!"
           >
             {LINES.map((l) => (
-              <span key={l.text} className="mask-line" aria-hidden>
+              <span key={l} className="mask-line" aria-hidden>
                 <span
                   data-promise-line
-                  className={`block origin-bottom-left ${l.accent ? "animate-shimmer bg-[linear-gradient(100deg,var(--color-lav)_10%,var(--color-gold-soft)_35%,var(--color-lav)_55%,var(--color-gold-soft)_80%,var(--color-lav)_100%)] bg-[length:200%_100%] bg-clip-text pr-[0.08em] font-extralight italic text-transparent" : ""}`}
+                  className="fade-light block w-fit origin-bottom-left"
                 >
-                  {l.text}
+                  {l}
                 </span>
               </span>
             ))}
           </h2>
           <p data-promise-fade className="mt-6 max-w-md text-base leading-relaxed text-lav/75 sm:mt-8 sm:text-lg lg:max-w-lg">
-            Precision you can feel. Every pixel considered, every line of code built by hand, every launch delivered when we said it would be — that&apos;s the {site.domain} standard.
+            From the initial discussion to final delivery, every project is managed with clarity, accountability and attention to detail. That&apos;s the {site.name} standard.
           </p>
           <ul data-promise-fade className="mt-10 grid gap-5 border-t border-lav/15 pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-6">
             {PILLARS.map(([t, d], i) => (
               <li key={t} className="flex gap-4 sm:block">
-                <span className="eyebrow shrink-0 pt-1 tabular-nums text-gold-soft sm:block sm:pt-0">0{i + 1}</span>
+                <span className="eyebrow shrink-0 pt-1 tabular-nums text-ember sm:block sm:pt-0">0{i + 1}</span>
                 <div className="sm:mt-3">
                   <h3 className="text-base font-medium tracking-[-0.01em] text-lav sm:text-lg">{t}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-lav/60 sm:text-[0.95rem]">{d}</p>
@@ -107,17 +103,16 @@ export function BrandPromise() {
 
 /**
  * Black slate, generated in-house from fractal noise lit like real rock (pre-rendered once to
- * /images/slate.webp), a warm gold halo behind the dial, and a soft light that follows the cursor.
+ * /images/slate.webp), a soft halo behind the dial, and a soft light that follows the cursor.
  */
 function Slate() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
       {/* Pre-rendered slate texture (generated from fractal noise lit like rock) — a static image, so it costs nothing per frame */}
-      <div className="absolute inset-0 bg-[#141416] bg-[url(/images/slate.webp)] bg-cover bg-center" />
-      {/* Warm gold halo behind the dial (top on phones, right on desktop) */}
-      <div className="absolute left-1/2 top-[22%] size-[46rem] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.32)_0%,rgba(201,162,78,.12)_30%,transparent_62%)] lg:left-auto lg:right-[-8%] lg:top-1/2 lg:translate-x-0 lg:size-[62rem]" />
+      <div className="absolute inset-0 bg-[#161616] bg-[url(/images/slate.webp)] bg-cover bg-center" />
+      {/* Soft halo behind the dial (top on phones, right on desktop) */}
       {/* Light that follows the cursor */}
-      <div className="absolute inset-0 bg-[radial-gradient(34rem_circle_at_var(--sx,70%)_var(--sy,40%),rgba(255,236,190,.09),transparent_60%)] mix-blend-screen" />
+      <div className="absolute inset-0 bg-[radial-gradient(34rem_circle_at_var(--sx,70%)_var(--sy,40%),rgba(255,255,255,.09),transparent_60%)] mix-blend-screen" />
       {/* Deepen the edges so the type stays crisp */}
       <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_8%_100%,rgba(8,8,10,.55),transparent_55%),linear-gradient(180deg,rgba(8,8,10,.25),transparent_25%,transparent_80%,rgba(8,8,10,.4))]" />
     </div>

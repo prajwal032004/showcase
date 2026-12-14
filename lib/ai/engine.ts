@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CRAFTO ASSISTANT — a lightweight, on-device conversational engine.
+ *  TEVANZA ASSISTANT — a lightweight, on-device conversational engine.
  *  • Normalises text (synonyms, light stemming, typo tolerance)
  *  • Scores intents with weighted keywords + phrase similarity
  *  • Keeps short-term context (follow-ups, pending questions)
@@ -12,7 +12,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 import { site, offer, nav } from "@/lib/site";
-import { services, faqs, process } from "@/lib/services";
+import { services, faqs, process, reasons } from "@/lib/services";
 import { projects } from "@/lib/projects";
 import { founders } from "@/lib/founders";
 import { analyzeProject, estimateToText, hasProjectSignal, type Estimate, nextIdeas } from "./estimator";
@@ -197,7 +197,7 @@ const INTENTS: Intent[] = [
     keys: { assistant: 3, bot: 3, ai: 3, you: 1, capable: 2, help: 2 },
     examples: ["what can you do", "who are you", "are you a bot", "are you ai", "how can you help"],
     reply: () => ({
-      text: `I'm an AI assistant that runs inside your browser, so nothing you type is sent anywhere. I can:\n• Turn a rough idea into a website plan, and change it as you go\n• Answer questions about our services, process and timelines\n• Show you the websites we've built\n• Fill in the contact form for you\nYou can type in English or Hinglish.`,
+      text: `I'm an AI assistant that runs inside your browser, so nothing you type is sent anywhere. I can:\n• Turn a rough idea into a website plan, and change it as you go\n• Answer questions about our services, process and timelines\n• Show you the websites we've built\n• Copy your plan so you can send it to the team\nYou can type in English or Hinglish.`,
       chips: ["Plan my project", "How do quotes work?", "Contact the team"],
     }),
   },
@@ -214,7 +214,7 @@ const INTENTS: Intent[] = [
           }
         : {
             text: `Every project is quoted individually, so there's no fixed price list. It depends on how many pages you need, which features, and whether your content is ready.\n\nAfter one short conversation you get the scope, timeline and cost **in writing**, and nothing starts until you agree. If we plan your project here first, the quote comes quicker.`,
-            actions: [{ kind: "navigate", label: "Ask for a quote", href: "/contact" }],
+            actions: [{ kind: "navigate", label: "Ask for a quote", href: site.contactUrl }],
             chips: ["Plan my project", "What's included?", "What's not included?"],
           },
   },
@@ -299,7 +299,7 @@ const INTENTS: Intent[] = [
     keys: { team: 4, about: 2, studio: 2, behind: 2 },
     examples: ["who are the founders", "who is behind this studio", "about you", "who runs this"],
     reply: () => ({
-      text: `${site.name} is an independent studio founded by **${founders.map((f) => f.name).join("** and **")}**. You work directly with the people designing and building your site — no middlemen.`,
+      text: `${site.name} is a founder-led digital studio in Bengaluru, started by **${founders.map((f) => f.name).join("** and **")}**. You work directly with the people who build your project.`,
       actions: [{ kind: "navigate", label: "Meet the founders", href: "/about" }],
       chips: ["What makes you different?", "Contact the team"],
     }),
@@ -309,7 +309,7 @@ const INTENTS: Intent[] = [
     keys: { different: 4, why: 3, choose: 3, better: 2, unique: 2 },
     examples: ["why should i choose you", "what makes you different", "why you"],
     reply: () => ({
-      text: `What sets us apart:\n• Direct collaboration with the founders\n• Custom design for your brand, never a template\n• Scope, timeline and cost agreed in writing\n• Fast, accessible, modern development\n• Attention to detail in every state and screen`,
+      text: `${reasons.map((r) => `• **${r.title}**: ${r.text}`).join("\n")}`,
       chips: ["Show me your work", "How do quotes work?"],
     }),
   },
@@ -322,8 +322,8 @@ const INTENTS: Intent[] = [
   { id: "maintenance", keys: { maintenance: 5, later: 1 }, examples: ["do you provide maintenance", "can i update later", "support after launch"], reply: () => ({ text: `${faqs.find((f) => f.q.includes("maintenance"))!.a} ${faqs.find((f) => f.q.includes("update the website"))!.a}`, chips: ["How do quotes work?", "Contact the team"] }) },
   { id: "responsive", keys: { responsive: 5, work: 1 }, examples: ["will it work on mobile", "is it responsive"], reply: () => ({ text: "Yes — every site we build is designed and tested for phones, tablets, laptops and large screens. Mobile layouts are designed intentionally, not just shrunk down.", chips: ["SEO", "How do quotes work?"] }) },
   { id: "seo", keys: { seo: 5 }, examples: ["do you do seo", "will i rank on google"], reply: () => ({ text: "Every website includes a basic SEO setup: semantic markup, page titles and descriptions, sitemap, robots, social previews and fast performance. Ongoing SEO campaigns or advanced strategy can be scoped separately. No one can honestly guarantee rankings, but we give you a strong technical foundation.", chips: ["What's included?", "Plan my project"] }) },
-  { id: "revisions", keys: { revisions: 5 }, examples: ["how many revisions", "can i request changes"], reply: () => ({ text: "Revisions are included within the agreed scope — the number of rounds is stated in your proposal. We collect consolidated, structured feedback at each milestone so changes are efficient. We don't promise unlimited revisions, but we do promise to listen.", chips: ["What's your process?"] }) },
-  { id: "payment", keys: { payment: 5 }, examples: ["how do payments work", "do you take advance", "payment terms"], reply: () => ({ text: "Typically an advance confirms the project slot, with the balance due at agreed milestones or before launch. Exact terms are written into your proposal before work starts.", actions: [{ kind: "navigate", label: "Read terms", href: "/terms-and-conditions" }], chips: ["How do quotes work?"] }) },
+  { id: "revisions", keys: { revisions: 5 }, examples: ["how many revisions", "can i request changes"], reply: () => ({ text: "Each project includes **two rounds of revisions**. Please send the feedback for a round together, within 7 days of us sharing the work. Anything beyond that gets its own written quote first.", chips: ["What's your process?"] }) },
+  { id: "payment", keys: { payment: 5 }, examples: ["how do payments work", "do you take advance", "payment terms"], reply: () => ({ text: "An advance confirms your slot before work starts, and the balance is due before the website goes live. Larger projects can follow a milestone schedule. It is all written in your proposal.", actions: [{ kind: "navigate", label: "Read terms", href: site.termsUrl }], chips: ["How do quotes work?"] }) },
   { id: "international", keys: { international: 5, india: 1 }, examples: ["do you work with clients outside india", "can you work with international clients"], reply: () => ({ text: faqs.find((f) => f.q.includes("outside India"))!.a, chips: ["Contact the team", "How do quotes work?"] }) },
   { id: "stack", keys: { stack: 5 }, examples: ["what technology do you use", "do you use wordpress", "react or wordpress"], reply: () => ({ text: "We usually build with modern, well-supported tools — Next.js, React, TypeScript and Tailwind CSS — with motion via GSAP/Framer Motion and 3D via Three.js where it adds value. Every site we deliver is a static website — fast, secure and cheap to host. We recommend whatever fits your goals.", chips: ["Plan my project", "Show me your work"] }) },
   {
@@ -331,9 +331,9 @@ const INTENTS: Intent[] = [
     keys: { contact: 5, start: 2, project: 1, hire: 3 },
     examples: ["how can i contact you", "i want to talk to someone", "start a project", "what's your email"],
     reply: () => ({
-      text: `You can reach us at **${site.email}**, or use the contact form — it prepares a ready-to-send email in Gmail for you. After you get in touch, we'll reply to arrange a short call and then share a written scope and quote.`,
+      text: `You can reach us at **${site.email}**, or fill in the enquiry form, which goes straight to our inbox. After you get in touch, we'll reply to arrange a short call and then share a written scope and quote.`,
       actions: [
-        { kind: "navigate", label: "Open the contact form", href: "/contact" },
+        { kind: "navigate", label: "Open the contact form", href: site.contactUrl },
         { kind: "copy", label: "Copy email address", text: site.email },
       ],
       chips: ["Plan my project first"],
@@ -343,7 +343,7 @@ const INTENTS: Intent[] = [
     id: "after-contact",
     keys: { after: 3, happens: 3, next: 2 },
     examples: ["what happens after i contact you", "what are the next steps"],
-    reply: () => ({ text: faqs.find((f) => f.q.startsWith("What happens"))!.a, actions: [{ kind: "navigate", label: "Contact us", href: "/contact" }] }),
+    reply: () => ({ text: faqs.find((f) => f.q.startsWith("What happens"))!.a, actions: [{ kind: "navigate", label: "Contact us", href: site.contactUrl }] }),
   },
   {
     id: "estimate",
@@ -355,7 +355,7 @@ const INTENTS: Intent[] = [
     }),
   },
   { id: "thanks", keys: { thanks: 5 }, examples: ["thank you", "thanks a lot", "great"], reply: () => ({ text: "You're welcome! Anything else I can help with?", chips: ["Plan my project", "Contact the team"] }) },
-  { id: "bye", keys: { bye: 5 }, examples: ["bye", "see you"], reply: () => ({ text: "Thanks for stopping by — whenever you're ready, we'd love to hear about your project. 👋", actions: [{ kind: "navigate", label: "Start a project", href: "/contact" }] }) },
+  { id: "bye", keys: { bye: 5 }, examples: ["bye", "see you"], reply: () => ({ text: "Thanks for stopping by — whenever you're ready, we'd love to hear about your project. 👋", actions: [{ kind: "navigate", label: "Start a project", href: site.contactUrl }] }) },
 ];
 
 projects.forEach((p) => INTENTS.push(projectIntent(p)));
@@ -376,7 +376,7 @@ KNOWLEDGE.forEach((k) =>
 function navigationReply(input: string): BotReply | null {
   const t = input.toLowerCase();
   if (!/\b(go|take|open|navigate|show|visit|bring)\b/.test(t)) return null;
-  const target = [...nav, { label: "Privacy", href: "/privacy-policy" }, { label: "Terms", href: "/terms-and-conditions" }].find((n) =>
+  const target = [...nav, { label: "Privacy", href: site.termsUrl }, { label: "Terms", href: site.termsUrl }].find((n) =>
     t.includes(n.label.toLowerCase())
   );
   if (target) return { text: `Sure — taking you to **${target.label}**.`, actions: [{ kind: "navigate", label: `Go to ${target.label}`, href: target.href }] };
@@ -604,7 +604,7 @@ export function respond(input: string, ctx: Context, hint?: Hint): { reply: BotR
         suggestions.length ? "Did you mean one of these?" : "Try one of these:"
       }`,
       chips: suggestions.length ? suggestions : ["Plan my project", "How do quotes work?", "What do you offer?"],
-      actions: [{ kind: "navigate", label: "Talk to a human", href: "/contact" }],
+      actions: [{ kind: "navigate", label: "Talk to a human", href: site.contactUrl }],
     },
     ctx: next,
   };

@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { legalNav, nav, site, socials } from "@/lib/site";
+import { legalNav, nav, site, websites } from "@/lib/site";
 import { services } from "@/lib/services";
-import { LogoMark, Wordmark } from "@/components/ui/Logo";
+import { Wordmark } from "@/components/ui/Logo";
 import { useSmoothScroll, useToast } from "./Providers";
 import { copyText } from "@/lib/utils";
 
@@ -14,28 +14,26 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mx-2 overflow-hidden rounded-t-[2.5rem] bg-night text-lav sm:mx-3" aria-labelledby="footer-heading">
+    <footer data-tone="dark" className="relative overflow-hidden bg-night text-lav" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-[0.35] invert" />
       <div className="container-x relative pt-20 sm:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
-              <LogoMark className="size-10" mono />
-              <Wordmark className="text-2xl" dark />
+              <Wordmark className="text-5xl" dark />
             </Link>
-            <p className="mt-8 font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-light leading-[1.05] tracking-[-0.035em] text-lav">
-              The <span className="font-extralight italic text-gold-soft">craftsmanship</span> you deserve.
+            <p className="mt-8 font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.035em] text-lav">
+              The craftsmanship you deserve.
             </p>
             <p className="mt-4 max-w-sm text-lav/60">
-              An independent studio designing and building thoughtful, high-performance websites.
+              {site.craft}
             </p>
             <button
               type="button"
               onClick={async () => toast((await copyText(site.email)) ? "Email copied to clipboard" : "Couldn't copy — please copy manually", "ok")}
-              className="group mt-8 inline-flex items-center gap-3 font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-light tracking-[-0.03em] text-lav"
+              className="group mt-8 inline-flex items-center gap-3 font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-medium tracking-[-0.03em] text-lav"
               aria-label={`Copy email address ${site.email}`}
             >
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[var(--ease-out-expo)] group-hover:bg-[length:100%_1px]">
@@ -71,9 +69,9 @@ export function Footer() {
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <p className="eyebrow mb-5 text-lav/40">Connect</p>
+              <p className="eyebrow mb-5 text-lav/40">Websites</p>
               <ul className="space-y-3">
-                {socials.map((s) => (
+                {websites.map((s) => (
                   <li key={s.label}>
                     <a
                       href={s.href}
@@ -87,8 +85,8 @@ export function Footer() {
                   </li>
                 ))}
                 <li>
-                  <Link href="/contact" className="text-lav/75 transition-colors hover:text-lav">
-                    Contact form
+                  <Link href={site.contactUrl} className="text-lav/75 transition-colors hover:text-lav">
+                    Start a project
                   </Link>
                 </li>
               </ul>
@@ -96,7 +94,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-lav/10 py-8 text-sm text-lav/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-20 flex flex-col gap-6 border-t border-lav/10 eyebrow py-8 text-lav/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
@@ -122,9 +120,10 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none relative -mb-[0.18em] select-none overflow-hidden">
-        <p className="whitespace-nowrap text-center font-display text-[25vw] font-extralight leading-[0.8] tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgb(var(--rgb-lav)/.16)]">
-          {site.wordmark}
+      <div aria-hidden className="container-x pointer-events-none select-none pb-8">
+        <p className="poster flex items-end justify-center gap-[0.05em] whitespace-nowrap text-[clamp(5rem,15vw,22rem)]">
+          <span className="fade-light">{site.wordmark}</span>
+          <span className="mb-[0.16em] size-[0.12em] shrink-0 rounded-full bg-ember" />
         </p>
       </div>
     </footer>

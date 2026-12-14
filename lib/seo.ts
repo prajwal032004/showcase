@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { founders } from "./founders";
 import { absoluteUrl, site } from "./site";
 
 export const keywords = [
@@ -69,7 +70,7 @@ export function organizationJsonLd() {
         email: site.email,
         logo: absoluteUrl("/icon.svg"),
         description: site.description,
-        founder: [{ "@type": "Person", name: "Prajwal A Bhandagi" }, { "@type": "Person", name: "Pratik P Gaonkar" }],
+        founder: founders.map((f) => ({ "@type": "Person", name: f.name })),
       },
       {
         "@type": "WebSite",

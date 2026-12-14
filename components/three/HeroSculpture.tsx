@@ -9,7 +9,7 @@ import { adaptiveQuality } from "@/lib/adaptiveQuality";
 
 type Props = { ready: boolean; triggerRef: React.RefObject<HTMLElement | null> };
 
-const COLORS = { royal: 0x0f1f49, navy: 0x091431, gold: 0xd9b56a, goldDeep: 0xb8913f };
+const COLORS = { top: 0xf4f3ef, stem: 0xd2d0d5, steel: 0x9a989e, ember: 0xff5a28 };
 
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp01(t), 4);
@@ -35,66 +35,191 @@ function radialTexture(stops: [number, string][], size = 256) {
   return t;
 }
 
-/** The orbiting screens: real client websites, each linking to its case study. */
-const SCREENS: { src: string; phone?: boolean; width: number; off: number; label: string; href: string }[] = [
-  { src: "/projects/bsm-v2-home-sm.webp", width: 2.15, off: 0, label: "BSM Security", href: "/showcase/bsm-security-agency" },
-  { src: "/projects/bsm-v2-mobile-sm.webp", phone: true, width: 0.72, off: 2.1, label: "BSM on mobile", href: "/showcase/bsm-security-agency" },
-  { src: "/projects/synkyn-home-sm.webp", width: 2.0, off: 4.2, label: "Synkyn Studios", href: "/showcase/synkyn-studios" },
+type ScreenKind = "web" | "phone" | "code" | "perf";
+
+/** The four orbiting screens: what clients get, each a real link to its service. */
+const SCREENS: { kind: ScreenKind; width: number; off: number; label: string; href: string }[] = [
+  { kind: "web", width: 1.9, off: 0, label: "Website Design", href: "/services#website-design" },
+  { kind: "phone", width: 0.78, off: 1.6, label: "Landing Pages", href: "/services#landing-pages" },
+  { kind: "code", width: 1.5, off: 3.2, label: "Development", href: "/services#website-development" },
+  { kind: "perf", width: 1.22, off: 4.75, label: "Speed & SEO", href: "/services#business-websites" },
 ];
 
-const loadImage = (src: string) =>
-  new Promise<HTMLImageElement | null>((resolve) => {
-    const img = new Image();
-    img.onload = () => img.decode().then(() => resolve(img), () => resolve(img));
-    img.onerror = () => resolve(null);
-    img.src = src;
-  });
-
-/** A rounded, gold-edged device frame; `paint` draws the screenshot in once it has loaded. */
-function screenTexture(phone: boolean, aniso: number) {
-  const [w, h] = phone ? [420, 880] : [1040, 690];
-  const pad = 24;
+/** Small drawn "screens" for what clients get: a website, a mobile page, clean code, a perfect score. No images to download. */
+function screenTexture(kind: ScreenKind, aniso: number, fonts: { sans: string; poster: string; mono: string }) {
+  const [w, h] = kind === "web" ? [680, 460] : kind === "phone" ? [300, 560] : kind === "code" ? [600, 420] : [520, 360];
+  const K = 2; // drawn at 2x so the screens stay crisp on large displays
+  const pad = 26;
   const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  c.width = w * K;
+  c.height = h * K;
   const g = c.getContext("2d")!;
-  const iw = w - pad * 2,
-    ih = h - pad * 2,
-    R = phone ? 52 : 24;
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = aniso;
-  const paint = (img: HTMLImageElement | null) => {
-    g.clearRect(0, 0, w, h);
-    g.shadowColor = "rgba(13,28,66,.35)";
-    g.shadowBlur = 20;
-    g.shadowOffsetY = 8;
+  const rr = (x: number, y: number, ww: number, hh: number, r: number) => {
     g.beginPath();
-    g.roundRect(pad, pad, iw, ih, R);
-    g.fillStyle = "#0B0B0C";
-    g.fill();
-    g.shadowColor = "transparent";
-    if (img) {
-      g.save();
-      g.clip();
-      const k = Math.max(iw / img.naturalWidth, ih / img.naturalHeight);
-      g.drawImage(img, pad + (iw - img.naturalWidth * k) / 2, pad, img.naturalWidth * k, img.naturalHeight * k);
-      g.restore();
-    }
-    g.lineWidth = 4;
-    g.strokeStyle = "#E2C276";
-    g.beginPath();
-    g.roundRect(pad, pad, iw, ih, R);
-    g.stroke();
-    t.needsUpdate = true;
+    g.roundRect(x, y, ww, hh, r);
   };
+  const iw = w - pad * 2,
+    ih = h - pad * 2,
+    R = kind === "phone" ? 38 : 10,
+    X = pad,
+    Y = pad;
+  const dark = kind === "code" || kind === "perf";
+  const paint = () => {
+  g.setTransform(K, 0, 0, K, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.textAlign = "left";
+  g.shadowColor = "rgba(0,0,0,.45)";
+  g.shadowBlur = 22;
+  g.shadowOffsetY = 10;
+  rr(X, Y, iw, ih, R);
+  g.fillStyle = dark ? "#161616" : "#F7F6F2";
+  g.fill();
+  g.shadowColor = "transparent";
+  g.save();
+  rr(X, Y, iw, ih, R);
+  g.clip();
+  if (kind === "web") {
+    g.fillStyle = "#FFFFFF";
+    g.fillRect(X, Y, iw, 36);
+    g.fillStyle = "rgba(23,23,23,.08)";
+    g.fillRect(X, Y + 36, iw, 1);
+    ["#C9C7CC", "#C9C7CC", "#C9C7CC"].forEach((col, i) => {
+      g.fillStyle = col;
+      g.beginPath();
+      g.arc(X + 22 + i * 17, Y + 18, 4.5, 0, Math.PI * 2);
+      g.fill();
+    });
+    g.fillStyle = "rgba(23,23,23,.06)";
+    rr(X + iw / 2 - 110, Y + 9, 220, 18, 9);
+    g.fill();
+    g.fillStyle = "#171717";
+    g.font = `400 50px ${fonts.poster}`;
+    g.fillText("DESIGN THAT", X + 30, Y + 112);
+    g.fillText("PERFORMS", X + 30, Y + 164);
+    const tw = g.measureText("PERFORMS").width;
+    g.fillStyle = "#FF6436";
+    g.beginPath();
+    g.arc(X + 30 + tw + 11, Y + 158, 6, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "rgba(23,23,23,.2)";
+    rr(X + 30, Y + 186, iw * 0.36, 8, 4);
+    g.fill();
+    rr(X + 30, Y + 202, iw * 0.27, 8, 4);
+    g.fill();
+    g.fillStyle = "#161616";
+    rr(X + 30, Y + 228, 124, 36, 18);
+    g.fill();
+    g.fillStyle = "#FF6436";
+    g.beginPath();
+    g.arc(X + 30 + 106, Y + 246, 5, 0, Math.PI * 2);
+    g.fill();
+    const grad = g.createLinearGradient(X + iw * 0.6, Y + 64, X + iw - 30, Y + 264);
+    grad.addColorStop(0, "#77757B");
+    grad.addColorStop(1, "#161616");
+    g.fillStyle = grad;
+    rr(X + iw * 0.6, Y + 64, iw * 0.4 - 30, 200, 6);
+    g.fill();
+    g.fillStyle = "#FF6436";
+    g.beginPath();
+    g.arc(X + iw * 0.8 - 15, Y + 164, 26, 0, Math.PI * 2);
+    g.fill();
+    for (let i = 0; i < 3; i++) {
+      g.fillStyle = "#EEEDE8";
+      rr(X + 30 + i * ((iw - 60 + 12) / 3), Y + 292, (iw - 60 + 12) / 3 - 12, 92, 4);
+      g.fill();
+    }
+  } else if (kind === "phone") {
+    g.fillStyle = "#161616";
+    rr(X + iw / 2 - 38, Y + 14, 76, 18, 9);
+    g.fill();
+    const grad = g.createLinearGradient(0, Y + 56, 0, Y + 256);
+    grad.addColorStop(0, "#161616");
+    grad.addColorStop(1, "#77757B");
+    g.fillStyle = grad;
+    rr(X + 18, Y + 52, iw - 36, 204, 16);
+    g.fill();
+    g.fillStyle = "#FF6436";
+    g.beginPath();
+    g.arc(X + iw - 52, Y + 222, 14, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#171717";
+    g.font = `400 34px ${fonts.poster}`;
+    g.fillText("HELLO, WORLD", X + 20, Y + 304);
+    g.fillStyle = "rgba(23,23,23,.2)";
+    [0, 1, 2].forEach((i) => {
+      rr(X + 20, Y + 326 + i * 22, iw - 40 - i * 32, 8, 4);
+      g.fill();
+    });
+    g.fillStyle = "#161616";
+    rr(X + 18, Y + ih - 68, iw - 36, 44, 22);
+    g.fill();
+    g.fillStyle = "#FF6436";
+    g.beginPath();
+    g.arc(X + iw - 42, Y + ih - 46, 5, 0, Math.PI * 2);
+    g.fill();
+  } else if (kind === "code") {
+    const cols = ["#FF6436", "#F7F6F2", "#A2A2A2", "#6B6A6C"];
+    g.fillStyle = "rgba(255,255,255,.06)";
+    g.fillRect(X, Y, iw, 46);
+    g.font = `500 19px ${fonts.mono}`;
+    g.fillStyle = "rgba(247,246,242,.6)";
+    g.fillText("crafted.tsx", X + 22, Y + 30);
+    for (let i = 0; i < 8; i++) {
+      const indent = [0, 1, 2, 3, 3, 2, 1, 0][i] * 26;
+      let x = X + 58 + indent;
+      g.fillStyle = "rgba(247,246,242,.2)";
+      g.fillRect(X + 22, Y + 75 + i * 34, 14, 6);
+      const segs = 1 + ((i * 7) % 3);
+      for (let k = 0; k < segs; k++) {
+        const sw = 40 + ((i * 37 + k * 53) % 110);
+        g.fillStyle = cols[(i + k) % cols.length];
+        g.globalAlpha = 0.9;
+        rr(x, Y + 71 + i * 34, sw, 13, 6.5);
+        g.fill();
+        x += sw + 12;
+      }
+      g.globalAlpha = 1;
+    }
+  } else {
+    g.fillStyle = "rgba(247,246,242,.6)";
+    g.font = `500 19px ${fonts.mono}`;
+    g.fillText("PERFORMANCE", X + 26, Y + 42);
+    const cx = X + iw / 2,
+      cy = Y + ih / 2 + 22,
+      r = 94;
+    g.lineWidth = 12;
+    g.strokeStyle = "rgba(247,246,242,.1)";
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.stroke();
+    g.strokeStyle = "#FF6436";
+    g.lineCap = "round";
+    g.beginPath();
+    g.arc(cx, cy, r, -Math.PI / 2, Math.PI * 1.5 - 0.01);
+    g.stroke();
+    g.fillStyle = "#FFFFFF";
+    g.font = `400 84px ${fonts.poster}`;
+    g.textAlign = "center";
+    g.fillText("100", cx, cy + 31);
+  }
+  g.restore();
+  g.lineWidth = 1.5;
+  g.strokeStyle = dark ? "rgba(255,255,255,.3)" : "rgba(255,255,255,.9)";
+  rr(X, Y, iw, ih, R);
+  g.stroke();
+  t.needsUpdate = true;
+  };
+  paint();
   return { t, aspect: w / h, paint };
 }
 
 /**
- * Desktop hero sculpture (transparent layer over the silk): the Crafto "C." is built
- * pixel by pixel, materialises as navy lacquer with gilded edges and a mirror-gold full
- * stop, then our live client websites orbit it.
+ * Desktop hero sculpture (transparent layer over the silk): the Tevanza "T." is built
+ * pixel by pixel, materialises as white lacquer with steel edges and an ember full
+ * stop, then four screens orbit it: website, mobile page, code, a perfect score.
  * Turns toward the cursor, opens its joint on hover, rotates away on scroll.
  */
 export default function HeroSculpture({ ready, triggerRef }: Props) {
@@ -142,18 +267,18 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     camera.position.set(0, 0.2, 15);
     camera.lookAt(0, 0, 0);
 
-    scene.add(new THREE.HemisphereLight(0xfffaf0, 0xe8dcc0, 0.3));
-    const key = new THREE.DirectionalLight(0xfff4e0, 1.7);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x3c3a3e, 0.35));
+    const key = new THREE.DirectionalLight(0xffffff, 1.7);
     key.position.set(-6, 8, 9);
-    const rim = new THREE.DirectionalLight(0x9fb4f0, 1.6);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.6);
     rim.position.set(7, 3, -6);
-    const fill = new THREE.PointLight(0xf3d58e, 9, 18, 1.6);
+    const fill = new THREE.PointLight(0xffffff, 6, 18, 1.6);
     fill.position.set(3, -2, 5);
     scene.add(key, rim, fill);
     // A large soft "studio softbox": long, realistic highlights across the lacquer
     RectAreaLightUniformsLib.init();
     // overhead, so it rims the top bevels instead of washing the front faces
-    const softbox = new THREE.RectAreaLight(0xfff6e6, 3.2, 8, 3);
+    const softbox = new THREE.RectAreaLight(0xffffff, 3.2, 8, 3);
     softbox.position.set(-1.5, 8.5, 1.2);
     softbox.lookAt(0, 0, 0);
     scene.add(softbox);
@@ -166,54 +291,52 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       solidMats.push(m);
       return m;
     };
-    // brushed real gold (anisotropic highlights)
-    const goldEdge = new THREE.MeshPhysicalMaterial({ color: 0xf1c977, metalness: 1, roughness: 0.24, anisotropy: 0.6, anisotropyRotation: Math.PI / 2, envMapIntensity: 1.5, transparent: true, opacity: 0 });
-    solidMats.push(goldEdge);
-    const mirrorGold = new THREE.MeshPhysicalMaterial({ color: 0xf5cf7e, metalness: 1, roughness: 0.08, envMapIntensity: 1.7 });
+    // brushed steel (anisotropic highlights)
+    const steelEdge = new THREE.MeshPhysicalMaterial({ color: 0x8d8b92, metalness: 1, roughness: 0.3, anisotropy: 0.6, anisotropyRotation: Math.PI / 2, envMapIntensity: 1.5, transparent: true, opacity: 0 });
+    solidMats.push(steelEdge);
+    // the ember full stop: glossy enamel
+    const emberMat = new THREE.MeshPhysicalMaterial({ color: COLORS.ember, roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.6 });
 
     const art = new THREE.Group();
     const sculpture = new THREE.Group();
     art.add(sculpture);
     scene.add(art);
 
-    const S = 0.088,
-      DEPTH = 9,
-      CXg = 20.8 - 24;
-    const sector = (a0: number, a1: number) => {
+    const S = 0.098,
+      DEPTH = 7.5,
+      // the mark spans 6…40 on its 48 grid: nudge it so the T and its full stop sit centred
+      SHIFT = 0.95;
+    const block = (x0: number, x1: number, y0: number, y1: number) => {
       const sh = new THREE.Shape();
-      const r0 = (a0 * Math.PI) / 180,
-        r1 = (a1 * Math.PI) / 180;
-      sh.absarc(CXg, 0, 17.75, r0, r1, false);
-      sh.absarc(CXg, 0, 8.25, r1, r0, true);
+      sh.moveTo(x0, y0);
+      sh.lineTo(x1, y0);
+      sh.lineTo(x1, y1);
+      sh.lineTo(x0, y1);
       sh.closePath();
-      const g = new THREE.ExtrudeGeometry(sh, { depth: DEPTH, bevelEnabled: true, bevelThickness: 1.1, bevelSize: 0.75, bevelSegments: 12, curveSegments: 128 });
+      const g = new THREE.ExtrudeGeometry(sh, { depth: DEPTH, bevelEnabled: true, bevelThickness: 1.1, bevelSize: 0.75, bevelSegments: 12 });
       g.translate(0, 0, -DEPTH / 2);
       return g;
     };
-    // ExtrudeGeometry groups: 0 = faces, 1 = sides → lacquered faces, gilded edges
-    const topPiece = new THREE.Mesh(sector(38, 213.5), [lacquer(COLORS.royal), goldEdge]);
-    const botPiece = new THREE.Mesh(sector(218.5, 322), [lacquer(COLORS.navy), goldEdge]);
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(4.6, 96, 72), mirrorGold);
-    const DOT_HOME = new THREE.Vector3(40.4 - 24, 48 - 37.15 - 24, 0);
+    // ExtrudeGeometry groups: 0 = faces, 1 = sides → lacquered faces, steel edges
+    const topPiece = new THREE.Mesh(block(-17.4, 9.4, 7.1, 15.2), [lacquer(COLORS.top), steelEdge]);
+    const botPiece = new THREE.Mesh(block(-8.1, 0.1, -16.9, 4.3), [lacquer(COLORS.stem), steelEdge]);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(4.6, 96, 72), emberMat);
+    const DOT_HOME = new THREE.Vector3(35.5 - 24, 24 - 36.9, 0);
     dot.position.copy(DOT_HOME);
     const markGroup = new THREE.Group();
     markGroup.add(topPiece, botPiece, dot);
     markGroup.scale.setScalar(S);
+    markGroup.position.x = SHIFT * S;
     sculpture.add(markGroup);
     const dir = (deg: number) => new THREE.Vector3(Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180), 0);
-    const TOP_OPEN = dir(125).multiplyScalar(2.6);
-    const BOT_OPEN = dir(270).multiplyScalar(2.6);
+    const TOP_OPEN = dir(90).multiplyScalar(1.8);
+    const BOT_OPEN = dir(270).multiplyScalar(1.8);
 
     /* "Built pixel by pixel": blocks swirl in from a vortex and assemble the mark */
     const PIX = 1500;
     const partAt = (x: number, y: number) => {
-      const r = Math.hypot(x - CXg, y);
-      let a = (Math.atan2(y, x - CXg) * 180) / Math.PI;
-      if (a < 0) a += 360;
-      if (r >= 8.7 && r <= 17.3) {
-        if (a >= 39.5 && a <= 212) return 1;
-        if (a >= 220 && a <= 320.5) return 2;
-      }
+      if (x >= -17.4 && x <= 9.4 && y >= 7.1 && y <= 15.2) return 1;
+      if (x >= -8.1 && x <= 0.1 && y >= -16.9 && y <= 4.3) return 2;
       if (Math.hypot(x - DOT_HOME.x, y - DOT_HOME.y) <= 4.3) return 3;
       return 0;
     };
@@ -234,9 +357,9 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
         const a = Math.random() * Math.PI * 2,
           r = 45 + Math.random() * 45;
         froms.set([Math.cos(a) * r, (Math.random() - 0.5) * 64, Math.sin(a) * r - 12], n * 3);
-        const ang = (Math.atan2(y, x - CXg) * 180) / Math.PI;
-        delays[n] = (part === 3 ? 0.85 : ((ang + 360 - 38) % 360) / 360) * 0.75 + Math.random() * 0.3;
-        col.setHex(part === 3 || Math.random() < 0.09 ? COLORS.gold : part === 1 ? COLORS.royal : COLORS.navy);
+        // drawn like handwriting: crossbar left to right, then down the stem, then the full stop
+        delays[n] = (part === 3 ? 0.95 : part === 1 ? ((x + 18) / 28) * 0.45 : 0.45 + ((5 - y) / 22) * 0.4) * 0.75 + Math.random() * 0.3;
+        col.setHex(part === 3 ? COLORS.ember : Math.random() < 0.09 ? COLORS.steel : part === 1 ? COLORS.top : COLORS.stem);
         pixels.setColorAt(n, col);
         n++;
       }
@@ -276,31 +399,36 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       pixels.instanceMatrix.needsUpdate = true;
     };
 
-    /* Orbit: one gold ring carries the client websites */
-    const RING_R = 2.95;
-    const ORBIT_SPAN = 15.6; // width of the whole orbit, screens included: (px × camera z) / canvas height
+    /* Orbit: one steel ring carries the screens */
+    const RING_R = 3.2;
+    const ORBIT_SPAN = 16.6; // width of the whole orbit, screens included: (px × camera z) / canvas height
     const ringPivot = new THREE.Group();
-    ringPivot.rotation.set(1.18, 0.32, -0.22);
-    const ringMat = new THREE.MeshPhysicalMaterial({ color: COLORS.gold, metalness: 1, roughness: 0.25, envMapIntensity: 1.6, transparent: true, opacity: 0 });
+    ringPivot.rotation.set(Math.PI - 1.18, 0.32, -0.22);
+    const ringMat = new THREE.MeshPhysicalMaterial({ color: COLORS.steel, metalness: 1, roughness: 0.25, envMapIntensity: 1.6, transparent: true, opacity: 0 });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.011, 12, 240), ringMat);
     ringPivot.add(ring);
     sculpture.add(ringPivot);
-    /* Client websites, in orbit */
-    const screens = SCREENS.map(({ src, phone, width, off }) => {
-      const { t, aspect, paint } = screenTexture(!!phone, aniso);
+    /* What clients get, in orbit (drawn once the brand fonts are ready) */
+    const css = getComputedStyle(document.body);
+    const fam = (v: string, fallback: string) => `${css.getPropertyValue(v).trim() || fallback}, ${fallback}`;
+    const fonts = { sans: fam("--font-body", "system-ui, sans-serif"), poster: fam("--font-logo", "Impact, sans-serif"), mono: fam("--font-mono", "ui-monospace, monospace") };
+    const screens = SCREENS.map(({ kind, width, off }) => {
+      const { t, aspect, paint } = screenTexture(kind, aniso, fonts);
+      // redraw once the brand fonts have really loaded (canvas text does not update by itself)
+      Promise.all([document.fonts?.load(`400 50px ${fonts.poster}`), document.fonts?.load(`500 19px ${fonts.mono}`)]).then(() => !disposed && paint(), () => {});
       const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(width, width / aspect), mat);
       m.renderOrder = 2;
       scene.add(m);
-      return { m, mat, off, width, height: width / aspect, hover: 0, loaded: loadImage(src).then(paint) };
+      return { m, mat, off, width, height: width / aspect, hover: 0 };
     });
 
-    /* Atmosphere: warm glow, soft contact shadow, gold dust */
+    /* Atmosphere: soft glow, contact shadow, fine dust */
     const glowMat = new THREE.SpriteMaterial({
       map: radialTexture([
-        [0, "rgba(233,207,138,.5)"],
-        [0.4, "rgba(233,207,138,.16)"],
-        [1, "rgba(233,207,138,0)"],
+        [0, "rgba(255,255,255,.16)"],
+        [0.4, "rgba(255,255,255,.05)"],
+        [1, "rgba(255,255,255,0)"],
       ]),
       transparent: true,
       depthWrite: false,
@@ -312,9 +440,9 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
     art.add(glow);
     const shadowMat = new THREE.MeshBasicMaterial({
       map: radialTexture([
-        [0, "rgba(13,28,66,.3)"],
-        [0.5, "rgba(13,28,66,.1)"],
-        [1, "rgba(13,28,66,0)"],
+        [0, "rgba(0,0,0,.5)"],
+        [0.5, "rgba(0,0,0,.18)"],
+        [1, "rgba(0,0,0,0)"],
       ]),
       transparent: true,
       depthWrite: false,
@@ -340,9 +468,9 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       size: 0.075,
       map: radialTexture(
         [
-          [0, "rgba(255,236,190,1)"],
-          [0.35, "rgba(226,194,118,.8)"],
-          [1, "rgba(226,194,118,0)"],
+          [0, "rgba(255,255,255,.8)"],
+          [0.35, "rgba(255,255,255,.4)"],
+          [1, "rgba(255,255,255,0)"],
         ],
         64
       ),
@@ -587,8 +715,6 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
       hidden.forEach((o) => (o.visible = false));
     };
     (async () => {
-      await Promise.all(screens.map((sc) => sc.loaded));
-      if (disposed) return;
       await solidVariant(false);
       if (disposed) return;
       await solidVariant(true);
@@ -643,14 +769,14 @@ export default function HeroSculpture({ ready, triggerRef }: Props) {
           onPointerLeave={() => (hoverRef.current = -1)}
           onFocus={() => (hoverRef.current = i)}
           onBlur={() => (hoverRef.current = -1)}
-          className="group absolute left-0 top-0 rounded-[0.9rem] opacity-0 outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-gold-soft"
+          className="group absolute left-0 top-0 rounded-md opacity-0 outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-ember"
           style={{ pointerEvents: "none" }}
-          aria-label={`${s.label} — see the project`}
+          aria-label={`${s.label}: explore the service`}
         >
-          <span className="absolute inset-0 rounded-[0.9rem] ring-0 ring-gold-soft/90 transition-[box-shadow] duration-300 group-hover:ring-2" />
-          <span className="absolute left-1/2 top-full mt-2.5 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink/90 py-1.5 pl-3.5 pr-3 text-[0.8rem] font-medium text-lav shadow-[0_10px_24px_-12px_rgba(13,28,66,.7)] ring-1 ring-gold-soft/30 transition-transform duration-300 group-hover:-translate-y-0.5">
+          <span className="absolute inset-0 rounded-md ring-0 ring-white/80 transition-[box-shadow] duration-300 group-hover:ring-2" />
+          <span className="absolute left-1/2 top-full mt-2.5 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink/90 py-1.5 pl-3.5 pr-3 text-[0.8rem] font-medium text-lav shadow-[0_10px_24px_-12px_rgba(0,0,0,.7)] ring-1 ring-white/15 transition-transform duration-300 group-hover:-translate-y-0.5">
             {s.label}
-            <span className="text-gold-soft transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+            <span className="text-ember transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </span>
         </a>
       ))}

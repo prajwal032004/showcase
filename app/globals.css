@@ -3,20 +3,29 @@
 
 /* ─────────────────────────  DESIGN TOKENS  ───────────────────────── */
 @theme {
-  --color-deep: #22396F; /* Royal navy — primary brand */
-  --color-peri: #5B7DC4; /* Bright royal — accents on dark */
-  --color-muted: #8A96B4; /* Slate blue */
-  --color-mist: #CDCCC8; /* Warm stone — soft fills on cream */
-  --color-lav: #FDF6E1; /* Cream — page background, text on dark */
-  --color-paper: #FFFCF3; /* Warm card surface (never pure white) */
-  --color-ink: #0D1C42; /* Navy — body text */
-  --color-night: #010736; /* Midnight — deepest sections */
-  --color-gold: #C9A24E; /* Gold — logo full stop, fills */
-  --color-gold-soft: #E2C276; /* Light gold — accents on dark sections */
-  --color-gold-deep: #9A7628; /* Deep gold — gold text on cream */
+  /* Tevanza palette: onyx to fog greys, white, and one ember accent */
+  --color-deep: #161616; /* Onyx — buttons, strong fills */
+  --color-ink: #171717; /* Text on light */
+  --color-night: #161616; /* Dark sections */
+  --color-graphite: #3C3A3E; /* Headings on light, raised fills on dark */
+  --color-stone: #6B6A6C; /* Secondary text on light */
+  --color-muted: #6B6A6C;
+  --color-peri: #A2A2A2; /* Ash */
+  --color-mist: #C9C7CC;
+  --color-fog: #EEEDE8; /* Alternate section background */
+  --color-lav: #F7F6F2; /* Canvas — page background, text on dark */
+  --color-paper: #FFFFFF;
+  --color-ember: #FF6436; /* The full stop. The only accent. */
+
+  /* Square corners on cards and panels; pills stay round */
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-poster: var(--font-logo), Impact, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -50,6 +59,8 @@
   }
   body {
     font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.01em;
     overflow-x: clip;
     min-height: 100svh;
   }
@@ -58,7 +69,7 @@
     color: var(--color-lav);
   }
   :focus-visible {
-    outline: 2px solid var(--color-peri);
+    outline: 2px solid var(--color-ember);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -97,33 +108,52 @@
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Poster type: Anton capitals */
+@utility poster {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.004em;
   text-transform: uppercase;
 }
 
 @utility display-xl {
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  font-size: clamp(2.6rem, 5.6vw, 11rem);
+  font-family: var(--font-poster);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 7.4vw, 13rem);
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-size: clamp(2.4rem, 4.4vw, 7.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.4rem, 4.5vw, 7.5rem);
 }
 
 @utility display-md {
   font-family: var(--font-display);
-  font-weight: 350;
+  font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.035em;
-  font-size: clamp(2rem, 3.1vw, 5rem);
+  font-size: clamp(2.1rem, 3.3vw, 5rem);
+}
+
+/* White falling to grey, for poster type on dark */
+@utility fade-light {
+  color: transparent;
+  background-image: linear-gradient(180deg, #fff 22%, #a9a7ad 100%);
+  background-clip: text;
 }
 
 @utility hairline {
@@ -143,11 +173,17 @@
   }
 }
 
+/* Onyx falling to grey: the top of every page */
+@utility dusk {
+  background-image: linear-gradient(180deg, #161616 0%, #161616 22%, #3c3a3e 68%, #77757b 100%);
+}
+
 @utility mask-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for descenders (g, y) inside the mask */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 @utility grid-lines {
@@ -168,7 +204,7 @@
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-peri) 55%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-ember) 55%, transparent); }
   50% { box-shadow: 0 0 0 6px transparent; }
 }
 @utility animate-pulse-dot {
@@ -183,18 +219,6 @@
   animation: float-y 6s ease-in-out infinite;
 }
 
-/* Slow drifting light (mobile hero backdrop) */
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-8%, 6%, 0) scale(1.12); }
-}
-@utility animate-drift {
-  animation: drift 14s ease-in-out infinite;
-}
-@utility animate-drift-slow {
-  animation: drift 22s ease-in-out infinite reverse;
-}
-
 /* Light sweep across imagery */
 @keyframes sweep {
   0% { transform: translate3d(0, 0, 0); }
@@ -202,14 +226,6 @@
 }
 @utility animate-sweep {
   animation: sweep 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-/* Slow drifting gold on gradient text */
-@keyframes shimmer {
-  to { background-position: -200% 0; }
-}
-@utility animate-shimmer {
-  animation: shimmer 7s linear infinite;
 }
 
 /* Looping animations pause while their section is off screen (toggled in Providers) */
@@ -227,44 +243,6 @@ html:not([data-intro="seen"]) body {
 }
 html[data-intro="done"] body {
   overflow: visible;
-}
-
-/* Prose for legal pages */
-.prose-legal h2 {
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  margin-top: 3rem;
-  margin-bottom: 0.9rem;
-  scroll-margin-top: 7rem;
-}
-.prose-legal p,
-.prose-legal li {
-  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
-  line-height: 1.75;
-}
-.prose-legal p + p {
-  margin-top: 0.9rem;
-}
-.prose-legal ul {
-  margin-top: 0.75rem;
-  padding-left: 1.2rem;
-  list-style: square;
-}
-.prose-legal li + li {
-  margin-top: 0.35rem;
-}
-.prose-legal li::marker {
-  color: var(--color-peri);
-}
-.prose-legal a {
-  color: var(--color-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prose-legal strong {
-  color: var(--color-ink);
-  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -291,42 +269,16 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* Rounded, inset "panel" sections */
 /* RGB channels of the brand tokens, for translucent shadows/glows: rgb(var(--rgb-ink)/.4) */
 :root {
-  --rgb-ink: 13 28 66;
-  --rgb-deep: 34 57 111;
-  --rgb-night: 1 7 54;
-  --rgb-lav: 253 246 225;
-  --rgb-peri: 91 125 196;
+  --rgb-ink: 23 23 23;
+  --rgb-deep: 22 22 22;
+  --rgb-night: 22 22 22;
+  --rgb-lav: 247 246 242;
+  --rgb-peri: 162 162 162;
 }
 
-/* ── Phone palette: forest & sage with gold ─────────────────────────────
-   Phones get their own palette — deep forest green, soft sage and the same
-   gold. Every surface, text colour, shadow and logo stroke follows these
-   tokens, so the whole site re-skins below 768px; tablets & desktop keep
-   midnight, navy and cream. */
-@media (max-width: 767.98px) {
-  :root {
-    --color-deep: #1F5A3F; /* forest — primary, buttons, logo arc */
-    --color-peri: #7DB592; /* light green — accents on dark */
-    --color-muted: #8AA796; /* sage grey */
-    --color-mist: #C9D8CB; /* pale sage */
-    --color-lav: #EAF3E5; /* light sage — page background, text on dark */
-    --color-paper: #F6FAF2; /* panel surface */
-    --color-ink: #0F2E21; /* dark green — body text, logo arc */
-    --color-night: #071C13; /* deepest green — dark sections */
-    --color-gold-deep: #8A6820; /* a touch deeper for contrast on sage */
-    --rgb-ink: 15 46 33;
-    --rgb-deep: 31 90 63;
-    --rgb-night: 7 28 19;
-    --rgb-lav: 234 243 229;
-    --rgb-peri: 125 181 146;
-  }
-}
-
+/* Full-width section */
 @utility panel {
-  margin-inline: clamp(0.5rem, 1.2vw, 1rem);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
   overflow: clip;
 }

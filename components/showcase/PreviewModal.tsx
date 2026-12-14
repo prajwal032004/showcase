@@ -38,7 +38,7 @@ export function PreviewModal() {
               <p className="eyebrow text-ink/50">
                 {project.industry}
               </p>
-              <h2 className="mt-3 font-display text-4xl font-light tracking-[-0.04em] sm:text-5xl">{project.title}</h2>
+              <h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{project.title}</h2>
             </div>
             <div role="tablist" aria-label="Preview device" className="flex rounded-full bg-paper p-1 ring-1 ring-ink/[0.06]">
               {(

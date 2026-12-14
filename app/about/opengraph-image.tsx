@@ -1,6 +1,6 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "About Crafto — meet the founders";
+export const alt = "About Tevanza — meet the founders";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -8,12 +8,11 @@ export default function Image() {
   return renderOg({
     "eyebrow": "About the studio",
     "title": [
-      "Small team.",
-      "Big ideas.",
-      "Thoughtful websites."
+      "Two founders.",
+      "One standard:",
+      "craftsmanship."
     ],
-    "accent": 1,
-    "subtitle": "An independent studio where you work directly with the founders who design and build your site.",
+    "subtitle": "A founder-led studio where you work directly with the founders who design and build your site.",
     "variant": "about"
   });
 }

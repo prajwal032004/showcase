@@ -65,7 +65,7 @@ export function moderate(input: string): Moderation {
     if (AMBIGUOUS.has(w) || AMBIGUOUS.has(c)) {
       // "this is dumb" is an opinion; "you dumb" / "dumb bot" is aimed at someone
       const near = words.slice(Math.max(0, i - 3), i + 3).join(" ");
-      if (/\b(you|u|ur|your|youre|bot|assistant|crafto|team|tum|tu|tera|teri|tere|yaar|bhai|abe|kya|hai|kyu|kyun|saale)\b/.test(near) || words.length <= 2) return { flagged: true, kind: "abuse" };
+      if (/\b(you|u|ur|your|youre|bot|assistant|tevanza|team|tum|tu|tera|teri|tere|yaar|bhai|abe|kya|hai|kyu|kyun|saale)\b/.test(near) || words.length <= 2) return { flagged: true, kind: "abuse" };
       continue;
     }
     if (WORDS.has(w) || WORDS.has(c)) return { flagged: true, kind: "profanity" };

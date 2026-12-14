@@ -7,19 +7,16 @@ import { SectionLabel } from "./Section";
 import { cn } from "@/lib/utils";
 import { MARK } from "@/lib/brand";
 
-/** Editorial page header (framed panel) with masked line reveal and the Crafto mark split into floating pieces. */
+/** Editorial page header (framed panel) with masked line reveal and the Tevanza mark split into floating pieces. */
 export function PageHero({
   label,
   title,
-  accent,
   intro,
   children,
   className,
 }: {
   label: string;
   title: string[];
-  /** index of the line rendered in italic gold */
-  accent?: number;
   intro?: string;
   children?: React.ReactNode;
   className?: string;
@@ -42,43 +39,34 @@ export function PageHero({
   }, []);
 
   return (
-    <section ref={root} className={cn("panel relative isolate mt-2 overflow-hidden bg-paper pb-20 pt-36 ring-1 ring-inset ring-gold/15 sm:pb-28 sm:pt-44", className)}>
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" aria-hidden />
-      <div className="pointer-events-none absolute -right-24 top-0 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(226,194,118,.25),transparent_62%)]" aria-hidden />
+    <section ref={root} data-tone="dark" className={cn("panel dusk relative isolate overflow-hidden pb-20 pt-36 text-lav sm:pb-28 sm:pt-44", className)}>
       {/* The mark, split into its pieces — each drifts at its own parallax speed */}
       <div className="pointer-events-none absolute right-[5%] top-1/2 hidden aspect-square w-[min(30vw,26rem)] -translate-y-[42%] lg:block" aria-hidden>
         <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible drop-shadow-[0_30px_40px_rgb(var(--rgb-ink)/.25)]">
-          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-deep)" }} strokeWidth={MARK.stroke} />
+          <path d={MARK.top} fill="none" style={{ stroke: "var(--color-lav)" }} strokeWidth={MARK.stroke} />
         </svg>
         <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible drop-shadow-[0_30px_40px_rgb(var(--rgb-night)/.3)]">
-          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-ink)" }} strokeWidth={MARK.stroke} />
+          <path d={MARK.bottom} fill="none" style={{ stroke: "var(--color-peri)" }} strokeWidth={MARK.stroke} />
         </svg>
         <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible">
-          <defs>
-            <radialGradient id="ph-sphere" cx="35%" cy="30%" r="75%">
-              <stop offset="0" stopColor="#FFF3CF" />
-              <stop offset=".55" stopColor="#C9A24E" />
-              <stop offset="1" stopColor="#7A5A1C" />
-            </radialGradient>
-          </defs>
-          <circle {...MARK.dot} fill="url(#ph-sphere)" />
+          <circle {...MARK.dot} fill="var(--color-ember)" />
         </svg>
       </div>
       <div className="container-x relative">
         <div data-ph-fade>
-          <SectionLabel>{label}</SectionLabel>
+          <SectionLabel light>{label}</SectionLabel>
         </div>
-        <h1 className="display-xl mt-8 max-w-[92rem] text-[clamp(2.6rem,5.4vw,9.5rem)]!">
+        <h1 className="display-xl mt-8 max-w-[92rem] text-[clamp(3rem,7.4vw,13rem)]!">
           {title.map((l, i) => (
             <span key={i} className="mask-line">
-              <span data-ph-line className={cn("block origin-bottom-left", i === accent && "font-extralight italic text-gold-deep")}>
+              <span data-ph-line className="fade-light block w-fit origin-bottom-left">
                 {l}
               </span>
             </span>
           ))}
         </h1>
         {intro && (
-          <p data-ph-fade className="mt-10 max-w-2xl text-lg leading-relaxed text-ink/70 sm:text-xl">
+          <p data-ph-fade className="mt-10 max-w-2xl text-lg leading-relaxed text-lav/85 sm:text-xl">
             {intro}
           </p>
         )}

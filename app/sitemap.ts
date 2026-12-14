@@ -9,9 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/services", 0.9, "monthly"],
     ["/showcase", 0.8, "weekly"],
     ["/about", 0.7, "monthly"],
-    ["/contact", 0.8, "yearly"],
-    ["/privacy-policy", 0.2, "yearly"],
-    ["/terms-and-conditions", 0.2, "yearly"],
   ];
   return [
     ...pages.map(([path, priority, changeFrequency]) => ({ url: absoluteUrl(path), lastModified: now, changeFrequency, priority })),

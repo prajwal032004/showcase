@@ -1,7 +1,8 @@
 import { services } from "@/lib/services";
 import { projects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
-/** Mega-menu content for every top-level nav item — kept short on purpose (the logo links home). */
+/** Mega-menu content for every top-level nav item. */
 export type NavLink = { label: string; href: string; desc?: string };
 export type NavMenu = {
   href: string;
@@ -13,9 +14,27 @@ export type NavMenu = {
 
 export const navMenus: NavMenu[] = [
   {
+    href: "/",
+    label: "Home",
+    intro: "Websites crafted to stand out.",
+    feature: "home",
+    columns: [
+      {
+        title: "On this page",
+        links: [
+          { label: "Our promise", href: "/#promise", desc: "The craftsmanship you deserve" },
+          { label: "What we do", href: "/#what-we-do", desc: "Services at a glance" },
+          { label: "Our work", href: "/#work", desc: "BSM & Synkyn Studios" },
+          { label: "Our process", href: "/#process", desc: "Six steps" },
+          { label: "Why Tevanza", href: "/#why-us", desc: "Six reasons" },
+        ],
+      },
+    ],
+  },
+  {
     href: "/about",
     label: "About",
-    intro: "Two founders, one standard: craftsmanship.",
+    intro: "You work directly with the people who build it.",
     feature: "founders",
     columns: [
       {
@@ -63,7 +82,7 @@ export const navMenus: NavMenu[] = [
     ],
   },
   {
-    href: "/contact",
+    href: site.contactUrl,
     label: "Contact",
     intro: "Tell us what you're building.",
     feature: "contact",
@@ -71,9 +90,9 @@ export const navMenus: NavMenu[] = [
       {
         title: "Get in touch",
         links: [
-          { label: "Start a project", href: "/contact", desc: "Guided inquiry form" },
-          { label: "AI project planner", href: "/contact#planner-title", desc: "Pages, features, timeline" },
-          { label: "Book a consultation", href: "/contact?type=Consultation", desc: "Offline or online" },
+          { label: "Start a project", href: site.contactUrl, desc: "Enquiry form" },
+          { label: "AI project planner", href: "/services#planner", desc: "Pages, features, timeline" },
+          { label: "Book a consultation", href: site.contactUrl, desc: "Offline or online" },
         ],
       },
     ],

@@ -1,6 +1,6 @@
 import { renderOg, ogSize, ogContentType } from "@/lib/og";
 
-export const alt = "Crafto showcase — live client websites";
+export const alt = "Tevanza showcase — live client websites";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -12,7 +12,6 @@ export default function Image() {
       "Designed to",
       "perform."
     ],
-    "accent": 1,
     "subtitle": "Websites we designed and built for real clients, online right now.",
     "variant": "showcase"
   });

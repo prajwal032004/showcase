@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarClock, ChevronDown, Clock, Copy, Globe2, Mail, MessageSquareText, Sparkles } from "lucide-react";
-import { site, socials } from "@/lib/site";
+import { site, websites } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { DesktopMockup } from "@/components/showcase/SiteMockup";
 import { founders } from "@/lib/founders";
@@ -20,10 +20,10 @@ import { copyText, cn } from "@/lib/utils";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const CONTACT_TILES: { icon: typeof Sparkles; title: string; text: string; href?: string; chat?: boolean; dark?: boolean }[] = [
-  { icon: ArrowUpRight, title: "Start a project", text: "Guided inquiry, ready-made email", href: "/contact", dark: true },
-  { icon: Sparkles, title: "AI project planner", text: "Pages, features, timeline", href: "/contact#planner-title" },
+  { icon: ArrowUpRight, title: "Start a project", text: "Tell us about it, we reply by email", href: site.contactUrl, dark: true },
+  { icon: Sparkles, title: "AI project planner", text: "Pages, features, timeline", href: "/services#planner" },
   { icon: MessageSquareText, title: "Ask the assistant", text: "Services, process, anything", chat: true },
-  { icon: CalendarClock, title: "Book a consultation", text: "Offline or online", href: "/contact?type=Consultation" },
+  { icon: CalendarClock, title: "Book a consultation", text: "Offline or online", href: site.contactUrl },
 ];
 
 export function Navbar() {
@@ -32,6 +32,7 @@ export function Navbar() {
   const { lenis, stop, start } = useSmoothScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [dark, setDark] = useState(true); // tone of the section under the header
   const [open, setOpen] = useState(false); // mobile menu
   const [mega, setMega] = useState<string | null>(null); // desktop hover menu
   const lastY = useRef(0);
@@ -39,10 +40,21 @@ export function Navbar() {
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  // The header takes the tone of the section it is passing over
+  const readTone = useCallback(() => {
+    setDark(
+      Array.from(document.querySelectorAll('[data-tone="dark"]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 32 && r.bottom > 32;
+      })
+    );
+  }, []);
+
   // Show / hide on scroll direction
   useEffect(() => {
     const onScroll = (y: number) => {
       setScrolled(y > 24);
+      readTone();
       const delta = y - lastY.current;
       if (Math.abs(delta) > 6) {
         setHidden(delta > 0 && y > 420);
@@ -59,12 +71,13 @@ export function Navbar() {
     window.addEventListener("scroll", h, { passive: true });
     h();
     return () => window.removeEventListener("scroll", h);
-  }, [lenis]);
+  }, [lenis, readTone]);
 
   useEffect(() => {
     setOpen(false);
     setMega(null);
-  }, [pathname]);
+    readTone();
+  }, [pathname, readTone]);
 
   // Desktop hover intent (small delay so moving to the panel doesn't close it)
   const openMega = useCallback((key: string) => {
@@ -114,6 +127,7 @@ export function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const current = navMenus.find((m) => m.href === mega);
   const solid = (scrolled || !!mega) && !open;
+  const light = (dark && !mega) || open; // light text over a dark section
 
   return (
     <>
@@ -121,22 +135,21 @@ export function Navbar() {
         initial={{ y: -24, opacity: 0 }}
         animate={ready ? { y: hidden && !open && !mega ? -110 : 0, opacity: 1 } : { y: -24, opacity: 0 }}
         transition={{ duration: 0.8, ease: EASE, delay: ready && !scrolled ? 0.5 : 0 }}
-        className="fixed inset-x-0 top-0 z-[99] px-3 pt-3 sm:px-5 sm:pt-4"
+        className="fixed inset-x-0 top-0 z-[99]"
         onMouseLeave={scheduleClose}
       >
-        <div className="relative mx-auto max-w-[132rem]">
+        <div className="relative">
           <nav
             aria-label="Primary"
             className={cn(
-              "relative z-[2] flex h-14 items-center justify-between rounded-full pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 sm:h-16 sm:pl-6",
-              solid
-                ? "border border-ink/[0.07] bg-lav/[0.97] shadow-[0_12px_40px_-24px_rgb(var(--rgb-ink)/.45)]"
-                : "border border-transparent bg-transparent"
+              "relative z-[2] flex h-14 items-center justify-between px-[var(--gutter)] transition-colors duration-300 sm:h-16",
+              light ? "text-lav" : "text-ink",
+              solid && (light ? "bg-night/95" : "bg-lav/[0.97]")
             )}
           >
-            <Logo mono={open} className={cn("relative z-[2] transition-colors", open ? "text-lav" : "text-ink")} />
+            <Logo mono={light} className="relative z-[2]" />
 
-            <ul className="hidden items-center gap-0.5 lg:flex">
+            <ul className="hidden items-center gap-1 lg:flex">
               {navMenus.map((item) => {
                 const active = isActive(item.href);
                 const expanded = mega === item.href;
@@ -148,19 +161,20 @@ export function Navbar() {
                       aria-expanded={expanded}
                       aria-haspopup="true"
                       className={cn(
-                        "relative flex items-center gap-1 rounded-full px-4 py-2 text-[1.05rem] transition-colors duration-300",
-                        active ? "text-deep" : expanded ? "text-ink" : "text-ink/70 hover:text-ink"
+                        "eyebrow flex h-8 items-center gap-2 rounded-full border px-3.5 transition-colors duration-300",
+                        active || expanded
+                          ? light
+                            ? "border-lav bg-lav text-ink"
+                            : "border-ink bg-ink text-lav"
+                          : light
+                            ? "border-lav/25 hover:border-lav"
+                            : "border-ink/20 hover:border-ink"
                       )}
                     >
-                      {(active || expanded) && (
-                        <motion.span
-                          layoutId={active ? "nav-active" : "nav-hover"}
-                          className={cn("absolute inset-0 -z-[1] rounded-full", active ? "bg-deep/[0.09]" : "bg-ink/[0.05]")}
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        />
-                      )}
+                      <span aria-hidden className={cn("inline-block transition-transform duration-300", expanded && "rotate-45")}>
+                        +
+                      </span>
                       {item.label}
-                      <ChevronDown className={cn("size-3.5 opacity-50 transition-transform duration-300", expanded && "rotate-180 opacity-90")} aria-hidden />
                     </Link>
                   </li>
                 );
@@ -171,12 +185,12 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => openChat("Plan my project")}
-                className="hidden h-11 items-center gap-2 rounded-full px-4 text-[1.05rem] text-ink/70 transition-colors hover:bg-ink/[0.05] hover:text-deep xl:flex"
+                className={cn("eyebrow hidden h-8 items-center gap-2 rounded-full border px-3.5 transition-colors xl:flex", light ? "border-lav/25 hover:border-lav" : "border-ink/20 hover:border-ink")}
               >
-                <Sparkles className="size-4" aria-hidden /> AI planner
+                <Sparkles className="size-3.5" aria-hidden /> AI planner
               </button>
               <span className="hidden sm:block">
-                <ButtonLink href="/contact" size="sm" icon className="h-11 text-[1.05rem]">
+                <ButtonLink href={site.contactUrl} size="sm" icon variant={light ? "light" : "primary"}>
                   Start a project
                 </ButtonLink>
               </span>
@@ -189,7 +203,7 @@ export function Navbar() {
                 aria-label={open ? "Close menu" : "Open menu"}
                 className={cn(
                   "relative z-[2] flex h-11 items-center gap-2.5 rounded-full pl-4 pr-3.5 text-sm font-medium transition-colors lg:hidden",
-                  open ? "bg-lav text-deep" : "bg-deep text-lav"
+                  light ? "bg-lav text-ink" : "bg-ink text-lav"
                 )}
               >
                 <span>{open ? "Close" : "Menu"}</span>
@@ -222,9 +236,9 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.99, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.35, ease: EASE }}
-                className="absolute inset-x-0 top-full hidden pt-2 lg:block"
+                className="absolute inset-x-0 top-full hidden lg:block"
               >
-                <div className="overflow-hidden rounded-[2rem] bg-paper/95 shadow-[0_40px_100px_-40px_rgb(var(--rgb-ink)/.55)] ring-1 ring-ink/[0.07] backdrop-blur-xl">
+                <div className="overflow-hidden border-t border-ink/10 bg-lav shadow-[0_40px_60px_-40px_rgb(var(--rgb-ink)/.5)]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={current.href}
@@ -268,10 +282,10 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
   const toast = useToast();
   const cols = menu.columns;
   return (
-    <div className="grid grid-cols-12 gap-8 p-8">
+    <div className="container-x grid grid-cols-12 gap-8 py-8">
       <div className="col-span-3 flex flex-col">
         <p className="eyebrow text-ink/45">{menu.label}</p>
-        <p className="mt-3 font-display text-2xl font-light leading-snug tracking-[-0.03em] text-ink">{menu.intro}</p>
+        <p className="mt-3 font-display text-2xl font-medium leading-snug tracking-[-0.03em] text-ink">{menu.intro}</p>
         {menu.feature === "contact" && (
           <ul className="mt-5 space-y-3 text-sm text-ink/65">
             <li className="flex items-center gap-2.5">
@@ -317,14 +331,14 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
             {CONTACT_TILES.map((t) => {
               const inner = (
                 <>
-                  <t.icon className={cn("size-5", t.dark ? "text-peri" : "text-deep")} aria-hidden />
+                  <t.icon className={cn("size-5", t.dark ? "text-ember" : "text-deep")} aria-hidden />
                   <span className="mt-6 block font-medium">{t.title}</span>
                   <span className={cn("mt-0.5 block text-sm", t.dark ? "text-lav/65" : "text-ink/55")}>{t.text}</span>
                 </>
               );
               const cls = cn(
                 "block h-full w-full rounded-2xl p-4 text-left transition-all duration-300 hover:-translate-y-0.5",
-                t.dark ? "bg-deep text-lav hover:bg-ink" : "bg-lav text-ink ring-1 ring-ink/[0.05] hover:ring-deep/30"
+                t.dark ? "bg-deep text-lav hover:bg-ink" : "bg-paper text-ink ring-1 ring-ink/[0.05] hover:ring-deep/30"
               );
               return t.chat ? (
                 <button
@@ -339,7 +353,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
                   {inner}
                 </button>
               ) : (
-                <Link key={t.title} href={t.href ?? "/contact"} onClick={onNavigate} className={cls}>
+                <Link key={t.title} href={t.href ?? site.contactUrl} onClick={onNavigate} className={cls}>
                   {inner}
                 </Link>
               );
@@ -354,7 +368,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
             <ul className={cn("grid gap-0.5", cols.length === 1 && col.links.length > 4 && "grid-cols-2")}>
               {col.links.map((l) => (
                 <li key={l.href + l.label}>
-                  <Link href={l.href} onClick={onNavigate} className="group block rounded-xl px-3 py-2.5 transition-colors hover:bg-lav">
+                  <Link href={l.href} onClick={onNavigate} className="group block rounded-xl px-3 py-2.5 transition-colors hover:bg-paper">
                     <span className="flex items-center gap-1.5 text-[1.05rem] font-medium text-ink group-hover:text-deep">
                       {l.label}
                       <ArrowUpRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
@@ -373,8 +387,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
       <div className="col-span-4">
         {menu.feature === "offer" && (
           <div className="relative h-full overflow-hidden rounded-3xl bg-deep p-6 text-lav">
-            <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-peri/40 blur-2xl" aria-hidden />
-            <p className="font-display text-3xl font-light leading-tight tracking-[-0.03em]">Not sure what you need?</p>
+            <p className="font-display text-3xl font-medium leading-tight tracking-[-0.03em]">Not sure what you need?</p>
             <p className="mt-3 text-sm leading-relaxed text-lav/75">Describe your business in a sentence. The AI planner suggests pages, features and a timeline.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link href="/services#included" onClick={onNavigate} className="rounded-full bg-lav px-4 py-2 text-sm font-medium text-deep hover:bg-paper">
@@ -394,12 +407,12 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
           </div>
         )}
         {menu.feature === "founders" && (
-          <div className="h-full rounded-3xl bg-lav p-6">
+          <div className="h-full rounded-3xl bg-paper p-6">
             <p className="eyebrow text-ink/45">Founded by</p>
             <ul className="mt-4 space-y-3">
               {founders.map((f) => (
                 <li key={f.name} className="flex items-center gap-3">
-                  <span className="relative size-12 shrink-0 rounded-full bg-[conic-gradient(from_200deg,#8a6a22,#f6e3ae,#b8913f,#fff3cf,#9a7628,#e2c276,#8a6a22)] p-[2px] shadow-[0_10px_22px_-12px_rgb(var(--rgb-ink)/.6)]">
+                  <span className="relative size-12 shrink-0 rounded-full bg-mist">
                     {f.photo ? (
                       <Image src={f.photo} alt={`Portrait of ${f.name}`} width={96} height={96} className="size-full rounded-full object-cover object-top" />
                     ) : (
@@ -408,7 +421,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
                   </span>
                   <span className="leading-tight">
                     <span className="block font-medium text-ink">{f.name}</span>
-                    <span className="text-xs text-gold-deep">Co-founder</span>
+                    <span className="text-xs text-stone">Co-founder</span>
                   </span>
                 </li>
               ))}
@@ -421,7 +434,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
         {menu.feature === "contact" && (
           <div className="h-full rounded-3xl bg-deep p-6 text-lav">
             <p className="eyebrow text-lav/60">Email us directly</p>
-            <p className="mt-2 break-words font-display text-2xl font-light tracking-[-0.03em]">{site.email}</p>
+            <p className="mt-2 break-words font-display text-2xl font-medium tracking-[-0.03em]">{site.email}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -442,27 +455,24 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
               </button>
             </div>
             <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 border-t border-lav/15 pt-4 text-sm text-lav/60">
-              {socials.map((so) => (
+              {websites.map((so) => (
                 <a key={so.label} href={so.href} target="_blank" rel="noopener noreferrer" className="hover:text-lav">
                   {so.label}
                 </a>
               ))}
             </div>
             <div className="mt-3 flex gap-4 text-xs text-lav/45">
-              <Link href="/privacy-policy" onClick={onNavigate} className="hover:text-lav">
-                Privacy
-              </Link>
-              <Link href="/terms-and-conditions" onClick={onNavigate} className="hover:text-lav">
-                Terms
+              <Link href={site.termsUrl} onClick={onNavigate} className="hover:text-lav">
+                Terms & Policy
               </Link>
             </div>
           </div>
         )}
         {menu.feature === "home" && (
-          <div className="relative h-full overflow-hidden rounded-3xl bg-lav p-6">
+          <div className="relative h-full overflow-hidden rounded-3xl bg-paper p-6">
             <LogoMark className="absolute -bottom-6 -right-6 size-40 opacity-20" />
             <p className="eyebrow text-ink/45">{site.availability}</p>
-            <p className="mt-3 max-w-[16rem] font-display text-2xl font-light tracking-[-0.03em] text-ink">Have an idea? Get an instant plan.</p>
+            <p className="mt-3 max-w-[16rem] font-display text-2xl font-medium tracking-[-0.03em] text-ink">Have an idea? Get an instant plan.</p>
             <button
               type="button"
               onClick={() => {
@@ -535,10 +545,10 @@ function MobileMenu({
                 }}
                 className="flex flex-col items-start gap-3 rounded-2xl bg-lav/10 p-4 text-left ring-1 ring-lav/10 active:scale-[0.98]"
               >
-                <Sparkles className="size-5 text-gold-soft" aria-hidden />
+                <Sparkles className="size-5 text-ember" aria-hidden />
                 <span className="text-sm font-medium leading-tight">Plan with AI</span>
               </button>
-              <Link href="/contact" onClick={onClose} className="flex flex-col items-start gap-3 rounded-2xl bg-lav p-4 text-deep active:scale-[0.98]">
+              <Link href={site.contactUrl} onClick={onClose} className="flex flex-col items-start gap-3 rounded-2xl bg-lav p-4 text-deep active:scale-[0.98]">
                 <ArrowUpRight className="size-5" aria-hidden />
                 <span className="text-sm font-medium leading-tight">Start a project</span>
               </Link>
@@ -562,10 +572,10 @@ function MobileMenu({
                         href={item.href}
                         onClick={onClose}
                         aria-current={isActive(item.href) ? "page" : undefined}
-                        className="flex flex-1 items-baseline gap-4 py-4 font-display text-[clamp(2rem,9vw,3.2rem)] font-light leading-none tracking-[-0.04em]"
+                        className="flex flex-1 items-baseline gap-4 py-4 font-display text-[clamp(2rem,9vw,3.2rem)] font-medium leading-none tracking-[-0.04em]"
                       >
                         <span className="font-mono text-xs tracking-normal text-lav/40">0{i + 1}</span>
-                        <span className={cn(isActive(item.href) && "italic text-gold-soft")}>{item.label}</span>
+                        <span className={cn(isActive(item.href) && "text-ember")}>{item.label}</span>
                       </Link>
                       <button
                         type="button"
@@ -611,13 +621,13 @@ function MobileMenu({
                 className="flex w-full items-center justify-between gap-3 rounded-2xl bg-lav/10 px-4 py-3.5 text-left"
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <Mail className="size-4 shrink-0 text-peri" aria-hidden />
+                  <Mail className="size-4 shrink-0 text-ember" aria-hidden />
                   <span className="truncate text-sm">{site.email}</span>
                 </span>
                 <Copy className="size-4 shrink-0 text-lav/60" aria-hidden />
               </button>
               <div className="mt-5 flex flex-wrap gap-2">
-                {socials.map((s) => (
+                {websites.map((s) => (
                   <a
                     key={s.label}
                     href={s.href}

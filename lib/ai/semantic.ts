@@ -64,7 +64,7 @@ export function loadSemantic(): Promise<boolean> {
       setStatus("ready");
       return true;
     } catch (e) {
-      console.warn("[crafto-ai] on-device model unavailable, using rule-based engine.", e);
+      console.warn("[tevanza-ai] on-device model unavailable, using rule-based engine.", e);
       setStatus("unavailable");
       return false;
     }

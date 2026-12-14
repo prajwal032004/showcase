@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CRAFTO PROJECT PLANNER — runs 100% in the browser.
+ *  TEVANZA PROJECT PLANNER — runs 100% in the browser.
  *  Reads a free-text project description and works out the project
  *  type, industry, features, pages, effort and timeline.
  *  It never produces a price: quotes are written by the team.
@@ -44,7 +44,7 @@ const FEATURES: Feature[] = [
   { id: "compare", label: "Comparison / filter for listings", re: /\b(filter (by|listings|products|properties)|filtering|search (bar|listings|properties)|sort by|compare (plans|products|properties))\b/, days: 2, weight: 6 },
   { id: "calculator", label: "Interactive calculator", re: /\b(calculators?|emi calc\w*|quote calc\w*|cost estimator|bmi)\b/, days: 2, weight: 6 },
   { id: "tour", label: "360° / virtual tour embed", re: /\b(360|virtual tour|walkthrough|3d tour|matterport)\b/, days: 1, weight: 4 },
-  { id: "speed", label: "Performance tuning (90+ Lighthouse)", re: /\b(fast(er)? loading|speed|performance|lighthouse|core web vitals|page ?speed)\b/, days: 0, weight: 1, note: "Every Crafto site is built static-first for 90+ Lighthouse scores — no extra charge." },
+  { id: "speed", label: "Performance tuning (90+ Lighthouse)", re: /\b(fast(er)? loading|speed|performance|lighthouse|core web vitals|page ?speed)\b/, days: 0, weight: 1, note: "Every Tevanza site is built static-first for 90+ Lighthouse scores — no extra charge." },
   { id: "forms", label: "Enquiry / lead forms", re: /\b(forms?|enquir(y|ies)|inquir(y|ies)|leads?|quote requests?|contact)\b/, days: 0, weight: 2 },
 ];
 

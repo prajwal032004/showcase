@@ -4,8 +4,8 @@ import { MARK, MARK_COLORS } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 /**
- * The Crafto mark — "C." A geometric C in two jointed pieces with a gold full stop.
- * `mono` renders for dark backgrounds (C in currentColor, gold full stop).
+ * The Tevanza mark — "T." A crossbar and a stem with the ember full stop.
+ * `mono` renders for dark backgrounds (T in currentColor).
  */
 export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
   const c = MARK_COLORS[mono ? "dark" : "light"];
@@ -18,20 +18,20 @@ export function LogoMark({ className, mono = false }: { className?: string; mono
   );
 }
 
+/** The TEVANZA wordmark: condensed capitals with the ember full stop on the baseline. */
 export function Wordmark({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
-    <span className={cn("flex items-baseline gap-[0.12em] leading-none", className)}>
-      <span className="font-display text-[1.15em] font-medium tracking-[-0.04em]">{site.wordmark}</span>
-      <span className={cn("font-mono text-[0.55em] font-medium tracking-[0.14em]", dark ? "text-gold-soft" : "text-gold-deep")}>{site.wordmarkSuffix}</span>
+    <span className={cn("inline-flex items-end font-poster uppercase leading-none tracking-[0.004em]", dark ? "text-lav" : "text-graphite", className)}>
+      {site.wordmark}
+      <span className="mb-[0.13em] ml-[0.15em] size-[0.21em] shrink-0 rounded-full bg-ember" aria-hidden />
     </span>
   );
 }
 
 export function Logo({ className, mono = false, onClick }: { className?: string; mono?: boolean; onClick?: () => void }) {
   return (
-    <Link href="/" onClick={onClick} className={cn("group inline-flex items-center gap-2.5", className)} aria-label={`${site.name} — home`}>
-      <LogoMark mono={mono} className="size-7 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-105" />
-      <Wordmark className="text-base" />
+    <Link href="/" onClick={onClick} className={cn("group inline-flex items-center", className)} aria-label={`${site.name} — home`}>
+      <Wordmark dark={mono} className="text-[1.75rem]" />
     </Link>
   );
 }

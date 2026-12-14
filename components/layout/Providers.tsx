@@ -44,7 +44,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const setReady = useCallback(() => {
     try {
-      sessionStorage.setItem("crafto-intro", "1");
+      sessionStorage.setItem("tevanza-intro", "1");
     } catch {}
     document.documentElement.dataset.intro = "done";
     setReadyState(true);
@@ -55,13 +55,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const instance = new Lenis({
-      duration: 1.15,
+      duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       // Touch keeps native momentum (feels best on phones/tablets), Lenis still drives ScrollTrigger sync.
       syncTouch: false,
       touchMultiplier: 1.2,
-      wheelMultiplier: 1,
+      // a touch under 1:1, so long pinned sections glide instead of rushing past
+      wheelMultiplier: 0.85,
       anchors: { offset: -96 },
     });
     instance.on("scroll", ScrollTrigger.update);
@@ -175,7 +176,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center gap-2 rounded-full bg-night px-4 py-2.5 text-sm text-lav shadow-[0_12px_40px_-12px_rgb(var(--rgb-night)/.6)]"
                   >
-                    {t.tone === "ok" ? <Check className="size-4 text-peri" aria-hidden /> : <CircleAlert className="size-4 text-mist" aria-hidden />}
+                    {t.tone === "ok" ? <Check className="size-4 text-ember" aria-hidden /> : <CircleAlert className="size-4 text-mist" aria-hidden />}
                     {t.message}
                   </motion.div>
                 ))}

@@ -23,7 +23,7 @@ const vertex = /* glsl */ `
 `;
 
 /**
- * Liquid silk — ivory satin with a gold sheen, drifting in slow folds. The cursor's
+ * Liquid silk — onyx satin falling to grey, drifting in slow folds. The cursor's
  * recent path is passed in as a trail of points; each leaves a ripple that spreads
  * and fades through the fabric. All procedural: no textures, one draw call.
  */
@@ -96,20 +96,14 @@ const fragment = /* glsl */ `
     float sheen = pow(sqrt(max(0.0, 1.0 - th * th)), 16.0);
     float spec = pow(max(dot(n, H), 0.0), 55.0);
 
-    vec3 ivory = vec3(0.992, 0.965, 0.882);   // #FDF6E1
-    vec3 fold = vec3(0.935, 0.885, 0.78);     // whisper-soft warm shadow in the folds
-    vec3 deep = vec3(0.8, 0.78, 0.8);         // barely-there hint of navy in the creases
-    vec3 gold = vec3(0.95, 0.83, 0.55);
-
-    float shade = diff;
-    vec3 col = mix(fold, ivory, smoothstep(0.35, 0.98, shade));
-    col = mix(deep, col, smoothstep(0.05, 0.5, shade) * 0.45 + 0.55);
-    col += gold * sheen * 0.12 * amp + vec3(1.0, 0.97, 0.9) * spec * 0.05 * amp;
-
-    // soft vignette + intro fade from flat ivory
-    vec2 vv = vUv - 0.5;
-    col *= 1.0 - dot(vv, vv) * 0.18;
-    col = mix(ivory, col, uIntro);
+    // onyx at the top, falling to grey at the foot of the section
+    float fall = 1.0 - vUv.y;
+    vec3 base = mix(vec3(0.086), vec3(0.235, 0.228, 0.243), smoothstep(0.2, 0.7, fall));
+    base = mix(base, vec3(0.467, 0.459, 0.482), smoothstep(0.6, 1.0, fall));
+    float light = 0.35 + fall * 0.65;
+    vec3 col = base * mix(0.62, 1.14, smoothstep(0.3, 0.98, diff));
+    col += vec3(sheen * 0.10 + spec * 0.06) * amp * light;
+    col = mix(base, col, uIntro);
 
     // fine grain so gradients never band
     col += (hash(vUv * uRes + uTime) - 0.5) * 0.012;

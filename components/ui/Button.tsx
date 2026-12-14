@@ -2,41 +2,52 @@
 
 import Link from "next/link";
 import { forwardRef, useRef } from "react";
-import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[color,background-color,border-color,box-shadow,transform] duration-500 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-60 select-none";
+  "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[color,background-color,border-color,transform] duration-500 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-60 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-deep text-lav shadow-[0_10px_30px_-12px_rgb(var(--rgb-deep)/.7)] hover:shadow-[0_18px_40px_-14px_rgb(var(--rgb-deep)/.85)]",
-  secondary: "bg-paper text-ink border border-ink/10 hover:border-deep/30",
+  primary: "bg-ink text-white",
+  secondary: "border border-ink/20 text-ink hover:border-ink",
   ghost: "text-ink hover:bg-ink/5",
-  light: "bg-lav text-deep hover:bg-paper",
-  "outline-light": "border border-lav/30 text-lav hover:border-lav/70",
+  light: "bg-white text-ink",
+  "outline-light": "border border-white/35 text-white hover:border-white",
 };
 const fills: Record<Variant, string> = {
-  primary: "bg-ink",
-  secondary: "bg-deep",
+  primary: "bg-graphite",
+  secondary: "bg-ink",
   ghost: "bg-transparent",
-  light: "bg-peri",
-  "outline-light": "bg-lav",
+  light: "bg-mist",
+  "outline-light": "bg-white",
 };
 const hoverText: Record<Variant, string> = {
   primary: "",
-  secondary: "group-hover/btn:text-lav",
+  secondary: "group-hover/btn:text-white",
   ghost: "",
-  light: "group-hover/btn:text-lav",
-  "outline-light": "group-hover/btn:text-deep",
+  light: "",
+  "outline-light": "group-hover/btn:text-ink",
+};
+/** The round arrow chip at the end of a button */
+const chips: Record<Variant, string> = {
+  primary: "bg-white text-ink",
+  secondary: "bg-ink text-white group-hover/btn:bg-white group-hover/btn:text-ink",
+  ghost: "bg-ink text-white",
+  light: "bg-ink text-white",
+  "outline-light": "bg-white text-ink group-hover/btn:bg-ink group-hover/btn:text-white",
 };
 const sizes: Record<Size, string> = {
   sm: "h-10 px-4 text-sm",
   md: "h-12 px-6 text-[0.95rem]",
   lg: "h-14 px-7 text-base sm:h-16 sm:px-8 sm:text-lg",
 };
+/** With the chip, the right padding matches the gap above and below it. */
+const iconSizes: Record<Size, string> = { sm: "pr-1.5", md: "pr-1.5", lg: "pr-2 sm:pr-2" };
+const chipSizes: Record<Size, string> = { sm: "size-7", md: "size-9", lg: "size-10 sm:size-12" };
 
 type CommonProps = {
   variant?: Variant;
@@ -48,7 +59,7 @@ type CommonProps = {
   magnetic?: boolean;
 };
 
-function Inner({ variant = "primary", icon, iconNode, children, loading }: CommonProps & { loading?: boolean }) {
+function Inner({ variant = "primary", size = "md", icon, iconNode, children, loading }: CommonProps & { loading?: boolean }) {
   return (
     <>
       <span
@@ -63,14 +74,14 @@ function Inner({ variant = "primary", icon, iconNode, children, loading }: Commo
         {children}
         {iconNode ??
           (icon ? (
-            <span className="relative grid size-4 place-items-center overflow-hidden">
-              <ArrowUpRight
+            <span className={cn("relative ml-1 grid shrink-0 place-items-center overflow-hidden rounded-full transition-colors duration-500", chipSizes[size], chips[variant])}>
+              <ArrowRight
                 aria-hidden
-                className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:-translate-y-4 group-hover/btn:translate-x-4"
+                className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-10"
               />
-              <ArrowUpRight
+              <ArrowRight
                 aria-hidden
-                className="absolute size-4 -translate-x-4 translate-y-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0 group-hover/btn:translate-y-0"
+                className="absolute size-4 -translate-x-10 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0"
               />
             </span>
           ) : null)}
@@ -98,7 +109,7 @@ type LinkProps = CommonProps & { href: string; external?: boolean; onClick?: () 
 
 export function ButtonLink({ href, external, variant = "primary", size = "md", className, magnetic = true, ...rest }: LinkProps) {
   const m = useMagnet(magnetic);
-  const cls = cn(base, variants[variant], sizes[size], className);
+  const cls = cn(base, variants[variant], sizes[size], rest.icon && iconSizes[size], className);
   if (external) {
     return (
       <a
@@ -112,7 +123,7 @@ export function ButtonLink({ href, external, variant = "primary", size = "md", c
         onClick={rest.onClick}
         aria-label={rest["aria-label"]}
       >
-        <Inner variant={variant} {...rest} />
+        <Inner variant={variant} size={size} {...rest} />
       </a>
     );
   }
@@ -126,7 +137,7 @@ export function ButtonLink({ href, external, variant = "primary", size = "md", c
       onClick={rest.onClick}
       aria-label={rest["aria-label"]}
     >
-      <Inner variant={variant} {...rest} />
+      <Inner variant={variant} size={size} {...rest} />
     </Link>
   );
 }
@@ -143,13 +154,13 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button(
     <button
       ref={m.ref as React.Ref<HTMLButtonElement>}
       type={type}
-      className={cn(base, variants[variant], sizes[size], className)}
+      className={cn(base, variants[variant], sizes[size], icon && iconSizes[size], className)}
       onPointerMove={m.onMove}
       onPointerLeave={m.onLeave}
       aria-busy={loading || undefined}
       {...props}
     >
-      <Inner variant={variant} icon={icon} iconNode={iconNode} loading={loading}>
+      <Inner variant={variant} size={size} icon={icon} iconNode={iconNode} loading={loading}>
         {children}
       </Inner>
     </button>

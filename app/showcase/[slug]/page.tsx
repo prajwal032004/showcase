@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return pageMetadata({
     title: `${p.title} — Case Study`,
-    description: `${p.summary} A live project by Crafto: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
+    description: `${p.summary} A live project by Tevanza: ${p.features.slice(0, 3).join(", ").toLowerCase()}.`.slice(0, 160),
     path: `/showcase/${p.slug}`,
   });
 }
@@ -36,18 +36,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article data-project-slug={p.slug}>
-      <header className="panel relative mt-2 bg-paper pb-16 pt-32 ring-1 ring-inset ring-gold/15 sm:pt-40">
+      <header data-tone="dark" className="panel dusk relative text-lav pb-16 pt-32 sm:pt-40">
         <div className="container-x">
-          <Link href="/showcase" className="group inline-flex items-center gap-2 text-sm text-ink/60 hover:text-deep">
+          <Link href="/showcase" className="group inline-flex items-center gap-2 text-sm text-lav/75 hover:text-white">
             <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden /> Back to our work
           </Link>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
             <div>
-              <SectionLabel>
+              <SectionLabel light>
                 {p.industry}
               </SectionLabel>
-              <h1 className="display-xl mt-6">{p.title}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{p.summary}</p>
+              <h1 className="fade-light display-xl mt-6 w-fit">{p.title}</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-lav/85">{p.summary}</p>
             </div>
             <dl className="grid grid-cols-3 gap-8 text-sm">
               {[
@@ -56,8 +56,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 ["Status", "Live"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="eyebrow text-ink/45">{k}</dt>
-                  <dd className="mt-2 text-ink/80">{v}</dd>
+                  <dt className="eyebrow text-lav/60">{k}</dt>
+                  <dd className="mt-2 text-white">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section aria-label="Desktop and mobile preview" className="pb-16 pt-10 sm:pb-24">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-[2rem] p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, var(--color-mist) 55%, var(--color-muted))` }}>
+          <div className="relative overflow-hidden p-5 sm:p-12 lg:p-20" style={{ background: `linear-gradient(150deg, ${p.theme.soft}, var(--color-mist) 55%, var(--color-muted))` }}>
             <div className="grid-lines absolute inset-0 opacity-40" aria-hidden />
             <div className="relative">
               <DesktopMockup project={p} />
@@ -97,10 +97,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : null}
 
-      <section aria-labelledby="overview" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
+      <section aria-labelledby="overview" className="panel relative bg-paper py-24 sm:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel index="01">Overview</SectionLabel>
+            <SectionLabel>Overview</SectionLabel>
             <h2 id="overview" className="display-md mt-6">
               The idea
             </h2>
@@ -145,11 +145,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <nav aria-label="Next project" className="panel my-3 bg-lav ring-1 ring-inset ring-gold/15">
+      <nav aria-label="Next project" className="panel bg-lav">
         <Link href={`/showcase/${next.slug}`} className="group container-x flex items-center justify-between gap-6 py-12 sm:py-16">
           <span>
             <span className="text-sm text-ink/60">Next project</span>
-            <span className="mt-2 block font-display text-3xl font-light tracking-[-0.04em] sm:text-5xl">{next.title}</span>
+            <span className="mt-2 block font-display text-3xl font-medium tracking-[-0.04em] sm:text-5xl">{next.title}</span>
           </span>
           <ArrowRight className="size-7 shrink-0 text-deep transition-transform duration-500 group-hover:translate-x-2" aria-hidden />
         </Link>

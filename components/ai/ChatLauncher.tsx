@@ -9,7 +9,7 @@ import { useIntro } from "@/components/layout/Providers";
 // The chat panel (engine + UI) loads only when first opened — zero cost on page load.
 const ChatPanel = dynamic(() => import("./ChatPanel"), { ssr: false });
 
-export const CHAT_OPEN_EVENT = "crafto:chat-open";
+export const CHAT_OPEN_EVENT = "tevanza:chat-open";
 
 export function ChatLauncher() {
   const { ready } = useIntro();
@@ -22,7 +22,7 @@ export function ChatLauncher() {
       setMounted(true);
       setOpen(true);
       const q = (e as CustomEvent<string | undefined>).detail;
-      if (q) setTimeout(() => window.dispatchEvent(new CustomEvent("crafto:chat-ask", { detail: q })), 400);
+      if (q) setTimeout(() => window.dispatchEvent(new CustomEvent("tevanza:chat-ask", { detail: q })), 400);
     };
     window.addEventListener(CHAT_OPEN_EVENT, on);
     return () => window.removeEventListener(CHAT_OPEN_EVENT, on);
@@ -33,14 +33,14 @@ export function ChatLauncher() {
     if (!ready) return;
     let seen = false;
     try {
-      seen = !!sessionStorage.getItem("crafto-chat-hint");
+      seen = !!sessionStorage.getItem("tevanza-chat-hint");
     } catch {}
     // on phones the bubble would cover the page, so the button speaks for itself
     if (seen || window.innerWidth < 768) return;
     const t = setTimeout(() => {
       setHint(true);
       try {
-        sessionStorage.setItem("crafto-chat-hint", "1");
+        sessionStorage.setItem("tevanza-chat-hint", "1");
       } catch {}
     }, 9000);
     const t2 = setTimeout(() => setHint(false), 17000);
@@ -78,7 +78,7 @@ export function ChatLauncher() {
         <motion.button
           type="button"
           onClick={toggle}
-          aria-label={open ? "Close assistant" : "Open Crafto assistant"}
+          aria-label={open ? "Close assistant" : "Open Tevanza assistant"}
           aria-expanded={open}
           initial={{ scale: 0, opacity: 0 }}
           animate={ready ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
@@ -87,7 +87,6 @@ export function ChatLauncher() {
           whileTap={{ scale: 0.94 }}
           className="group relative grid size-14 place-items-center rounded-full bg-deep text-lav shadow-[0_16px_40px_-12px_rgb(var(--rgb-deep)/.9)]"
         >
-          <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,var(--color-peri),var(--color-deep),var(--color-mist),var(--color-peri))] opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70" aria-hidden />
           <span className="absolute inset-0 rounded-full bg-deep" aria-hidden />
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -101,7 +100,7 @@ export function ChatLauncher() {
               {open ? <X className="size-5" aria-hidden /> : <Sparkles className="size-5" aria-hidden />}
             </motion.span>
           </AnimatePresence>
-          {!open && <span className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-lav bg-peri" aria-hidden />}
+          {!open && <span className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-lav bg-ember" aria-hidden />}
         </motion.button>
       </div>
     </>

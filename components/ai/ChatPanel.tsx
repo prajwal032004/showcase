@@ -8,7 +8,7 @@ import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Eye, Maximize2, Minimiz
 import { respondSmart, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
 import { useSemanticStatus } from "@/components/ai/useSemantic";
 import type { Estimate } from "@/lib/ai/estimator";
-import { applyEstimateToDraft } from "@/lib/ai/prefill";
+import { planText } from "@/lib/ai/planText";
 import { openProjectPreview } from "@/components/showcase/previewBus";
 import { useToast } from "@/components/layout/Providers";
 import { copyText, cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ import { site } from "@/lib/site";
 import { getProject } from "@/lib/projects";
 
 type Msg = { id: number; role: "user" | "bot"; text: string; reply?: BotReply; streamed?: boolean };
-const STORE = "crafto-chat-2";
+const STORE = "tevanza-chat-2";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Tiny markdown: **bold**, *italic*, line breaks, bullet lines. */
@@ -53,7 +53,7 @@ function PlanCard({ e }: { e: Estimate }) {
     <div className="mt-3 overflow-hidden rounded-2xl bg-[linear-gradient(150deg,var(--color-deep),var(--color-ink))] p-4 text-lav">
       <div className="flex items-end justify-between gap-4">
         <p className="font-display text-lg font-normal leading-tight tracking-[-0.02em]">{e.industry ?? e.type}</p>
-        <p className="shrink-0 text-right font-display text-lg font-light leading-tight tracking-[-0.02em] text-gold-soft">
+        <p className="shrink-0 text-right font-display text-lg font-medium leading-tight tracking-[-0.02em] text-ember">
           {e.weeks[0]}–{e.weeks[1]} weeks
         </p>
       </div>
@@ -71,7 +71,7 @@ function PlanCard({ e }: { e: Estimate }) {
           <ul className="mt-1.5 space-y-1.5">
             {features.map((f) => (
               <li key={f.id} className="flex items-start gap-2 text-[0.82rem] leading-snug">
-                <Check className="mt-0.5 size-3.5 shrink-0 text-gold-soft" aria-hidden />
+                <Check className="mt-0.5 size-3.5 shrink-0 text-ember" aria-hidden />
                 {f.label}
               </li>
             ))}
@@ -205,14 +205,15 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
 
   useEffect(() => {
     const on = (e: Event) => ask((e as CustomEvent<string>).detail);
-    window.addEventListener("crafto:chat-ask", on);
-    return () => window.removeEventListener("crafto:chat-ask", on);
+    window.addEventListener("tevanza:chat-ask", on);
+    return () => window.removeEventListener("tevanza:chat-ask", on);
   }, [ask]);
 
   const runAction = async (a: ChatAction) => {
     switch (a.kind) {
       case "navigate":
-        router.push(a.href);
+        if (a.href.startsWith("http")) window.open(a.href, "_blank", "noopener,noreferrer");
+        else router.push(a.href);
         if (window.innerWidth < 640) onClose();
         break;
       case "preview":
@@ -222,10 +223,10 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         toast((await copyText(a.text)) ? "Copied to clipboard" : "Couldn't copy", "ok");
         break;
       case "prefill":
-        applyEstimateToDraft(a.estimate, a.description);
-        toast("Contact form pre-filled with your project");
-        router.push("/contact");
-        if (window.innerWidth < 640) onClose();
+        if (await copyText(planText(a.estimate, a.description))) {
+          toast("Plan copied. Paste it into the enquiry form.");
+          window.open(site.contactUrl, "_blank", "noopener,noreferrer");
+        } else toast("Couldn't copy the plan", "error");
         break;
       case "link":
         window.open(a.href, "_blank", "noopener,noreferrer");
@@ -259,16 +260,15 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           transition={{ duration: 0.45, ease: EASE }}
           style={{ transformOrigin: "bottom right" }}
           className={cn(
-            "fixed inset-x-2 bottom-20 top-20 z-[96] flex flex-col overflow-hidden rounded-[1.75rem] bg-lav shadow-[0_40px_100px_-30px_rgb(var(--rgb-night)/.65)] ring-1 ring-ink/[0.08] transition-[width,height] duration-500 ease-[var(--ease-out-expo)] sm:inset-auto sm:bottom-24 sm:right-6",
+            "fixed inset-x-2 bottom-20 top-20 z-[96] flex flex-col overflow-hidden bg-lav shadow-[0_40px_100px_-30px_rgb(var(--rgb-night)/.65)] ring-1 ring-ink/[0.08] transition-[width,height] duration-500 ease-[var(--ease-out-expo)] sm:inset-auto sm:bottom-24 sm:right-6",
             expanded ? "sm:h-[calc(100svh-13rem)] sm:w-[min(820px,calc(100vw-3rem))]" : "sm:h-[min(680px,calc(100svh-9rem))] sm:w-[430px]"
           )}
         >
           {/* Header */}
           <div className="relative flex items-center gap-3 overflow-hidden bg-deep px-5 py-4 text-lav">
-            <div className="pointer-events-none absolute -right-10 -top-16 size-40 rounded-full bg-peri/40 blur-2xl" aria-hidden />
             <span className="relative grid size-10 place-items-center rounded-full bg-lav/15">
               <Sparkles className="size-5" aria-hidden />
-              <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-deep bg-[#5be0a0]" />
+              <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-deep bg-ember" />
             </span>
             <div className="relative min-w-0 flex-1">
               <p className="font-display text-lg font-medium leading-tight tracking-[-0.02em]">{site.shortName} Assistant</p>
@@ -276,7 +276,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                 <span
                   className={cn(
                     "inline-block size-1.5 rounded-full",
-                    ai === "ready" ? "bg-gold-soft" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40"
+                    ai === "ready" ? "bg-ember" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40"
                   )}
                   aria-hidden
                 />
@@ -391,7 +391,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             }}
             className="border-t border-ink/[0.07] bg-paper/70 p-3"
           >
-            <div className="flex items-end gap-2 rounded-2xl bg-paper p-1.5 pl-4 ring-1 ring-ink/10 focus-within:ring-2 focus-within:ring-peri">
+            <div className="flex items-end gap-2 rounded-2xl bg-paper p-1.5 pl-4 ring-1 ring-ink/10 focus-within:ring-2 focus-within:ring-ember">
               <label htmlFor="chat-input" className="sr-only">
                 Message
               </label>

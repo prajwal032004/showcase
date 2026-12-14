@@ -132,16 +132,50 @@ export const consultation = {
   note: "Meet us in person or online — whichever suits you.",
 } as const;
 
-export const process: { step: string; title: string; text: string; badge?: string }[] = [
+/** Six steps, from first discussion to final delivery. `short` labels the steps on the process diagram. */
+export const process: { step: string; title: string; short: string; text: string; items: string[] }[] = [
   {
     step: "01",
-    title: "Discover",
-    text: "We learn about your business, audience and goals over an in-person or online consultation, and define what success looks like.",
-    badge: consultation.badge,
+    title: "Understanding the requirements",
+    short: "Understand",
+    text: "We begin by understanding your objectives, expectations, project scope and business requirements.",
+    items: ["In person or online", "Goals and audience", "Project scope"],
   },
-  { step: "02", title: "Design", text: "We shape the structure and visual direction, then design key pages for your review." },
-  { step: "03", title: "Develop", text: "We build a fast, responsive website with clean code and careful attention to detail." },
-  { step: "04", title: "Deliver", text: "We test, refine and help you launch — then hand over everything agreed." },
+  {
+    step: "02",
+    title: "Planning and strategy",
+    short: "Plan",
+    text: "We define the project roadmap, deliverables, milestones and estimated timelines before execution begins.",
+    items: ["Roadmap", "Milestones", "Written proposal"],
+  },
+  {
+    step: "03",
+    title: "Design and development",
+    short: "Design & build",
+    text: "We bring the plan to life through clearly defined development phases, keeping the work aligned with the agreed requirements.",
+    items: ["Page designs", "Responsive build", "Progress updates"],
+  },
+  {
+    step: "04",
+    title: "Review and refinement",
+    short: "Review",
+    text: "We share progress, gather feedback and incorporate revisions agreed within the project scope.",
+    items: ["Preview link", "Two rounds of revisions"],
+  },
+  {
+    step: "05",
+    title: "Testing and quality assurance",
+    short: "Test",
+    text: "Before delivery, we review the project's functionality, performance and overall quality to ensure it meets the agreed requirements.",
+    items: ["Major browsers", "Phones and desktops", "Performance"],
+  },
+  {
+    step: "06",
+    title: "Final delivery and handover",
+    short: "Handover",
+    text: "We deliver the completed project with the necessary handover, documentation and the support included in the agreement.",
+    items: ["Launch", "Full handover", "30 days of bug fixes"],
+  },
 ];
 
 export const collaboration = [
@@ -190,13 +224,12 @@ export const collaboration = [
 ];
 
 export const reasons = [
-  { title: "Direct communication", text: "You talk to the people designing and building your site. No account managers, no relay." },
-  { title: "Custom designs", text: "Every layout is designed for your brand. We don't resell templates as bespoke work." },
-  { title: "No unnecessary complexity", text: "We recommend what your goals actually need — nothing bloated, nothing upsold." },
-  { title: "Responsive by default", text: "Designed and tested for phones, tablets, laptops and large screens." },
-  { title: "Performance-conscious", text: "Lean code, optimised assets and careful animation keep things fast." },
-  { title: "One clear quote", text: "Scope, timeline and cost in writing before we start, with no surprise line items." },
-  { title: "Thoughtful collaboration", text: "Structured check-ins and honest advice from first call to launch." },
+  { title: "Structured project execution", text: "Every project follows a clear workflow, with milestones, deliverables and responsibilities set from the outset." },
+  { title: "Transparent communication", text: "Regular updates and scheduled discussions. You know where the project stands and what comes next." },
+  { title: "Phase-wise development", text: "Work is divided into manageable phases, each with clear objectives, so progress is easy to follow." },
+  { title: "Commitment to timelines", text: "We work towards agreed deadlines. If something affects the schedule, we say so and agree on the next steps." },
+  { title: "Hands-on expertise", text: "Our founders stay directly involved. You work closely with the people shaping and delivering your project." },
+  { title: "Accountability beyond delivery", text: "Dependable communication and support throughout, including a clear handover at completion." },
 ];
 
 export const faqs = [
@@ -210,7 +243,7 @@ export const faqs = [
   },
   {
     q: "How do I get a quote?",
-    a: "Send us a few lines about your project, or describe it to the AI planner on the contact page. After one short conversation you get a written document with the scope, timeline and cost. Nothing starts until you agree.",
+    a: "Send us a few lines about your project, or describe it to the AI planner on the services page. After one short conversation you get a written document with the scope, timeline and cost. Nothing starts until you agree.",
   },
   {
     q: "How long does a website take?",
@@ -234,7 +267,7 @@ export const faqs = [
   },
   {
     q: "Do you provide backend services?",
-    a: "No. We're a design and frontend development studio — we don't build or maintain backends such as custom servers, databases, user logins, admin dashboards or APIs. If your project needs that, we can recommend trusted third-party tools and build the frontend around them.",
+    a: "No. We focus on design and frontend development — we don't build or maintain backends such as custom servers, databases, user logins, admin dashboards or APIs. If your project needs that, we can recommend trusted third-party tools and build the frontend around them.",
   },
   {
     q: "Do you provide hosting?",
@@ -242,7 +275,7 @@ export const faqs = [
   },
   {
     q: "Do you provide maintenance?",
-    a: "Ongoing maintenance or updates can be arranged separately. Let us know what you need and we'll suggest a sensible arrangement.",
+    a: "For 30 days after launch we fix defects in our own work at no cost. After that, changes and maintenance are handled per request or under a monthly plan, whichever suits you.",
   },
   {
     q: "Can I update the website later?",

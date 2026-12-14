@@ -67,12 +67,12 @@ export function Collaboration() {
   const step = collaboration[active];
 
   return (
-    <section id="collaboration" aria-labelledby="collab-title" className="panel relative my-3 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
+    <section id="collaboration" aria-labelledby="collab-title" className="panel relative bg-paper py-24 sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-12">
         {/* Sticky journey panel */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-7.5rem)] lg:flex-col lg:justify-center">
-            <SectionLabel index="03">How we collaborate</SectionLabel>
+            <SectionLabel>How we collaborate</SectionLabel>
             <SplitReveal id="collab-title" as="h2" text="From first hello to handover." className="display-md mt-5" />
             <p className="mt-5 max-w-md leading-relaxed text-ink/65">
               A clear, structured process so you always know what is happening, what we need from you and what comes next.
@@ -96,7 +96,7 @@ export function Collaboration() {
                   </AnimatePresence>
                 </div>
                 <p className="flex shrink-0 items-baseline gap-1.5 font-display tabular-nums" aria-live="polite">
-                  <span className="relative inline-block h-[3.6rem] overflow-hidden text-6xl font-extralight leading-none tracking-[-0.06em] text-deep">
+                  <span className="relative inline-block h-[3.6rem] overflow-hidden text-6xl font-medium leading-none tracking-[-0.06em] text-deep">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
                         key={step.step}

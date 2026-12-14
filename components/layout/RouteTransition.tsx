@@ -22,7 +22,7 @@ function labelFor(path: string) {
 }
 
 /**
- * Page-to-page transition: internal link clicks are intercepted, five indigo
+ * Page-to-page transition: internal link clicks are intercepted, five onyx
  * columns rise in a staircase (with the destination name), the route changes,
  * then the columns lift away to reveal the new page.
  */
@@ -82,7 +82,7 @@ export function RouteTransition() {
         <motion.div
           key={i}
           className="h-full flex-1"
-          style={{ marginLeft: i ? -1 : 0, background: i % 2 ? "var(--color-deep)" : "var(--color-deep)" }}
+          style={{ marginLeft: i ? -1 : 0, background: "var(--color-deep)" }}
           initial={false}
           animate={{ y }}
           transition={phase === "idle" ? { duration: 0 } : { duration: phase === "cover" ? 0.5 : 0.75, ease: CURTAIN, delay: i * 0.05 }}
@@ -105,7 +105,7 @@ export function RouteTransition() {
           <path d={MARK.bottom} fill="none" stroke={MARK_COLORS.dark.bottom} strokeWidth={MARK.stroke} />
           <circle {...MARK.dot} fill={MARK_COLORS.dark.dot} />
         </svg>
-        <p className="mt-5 font-display text-[clamp(2rem,4vw,4rem)] font-light tracking-[-0.04em]">{label}</p>
+        <p className="mt-5 poster text-[clamp(2.4rem,5vw,5rem)]">{label}</p>
       </motion.div>
     </div>
   );

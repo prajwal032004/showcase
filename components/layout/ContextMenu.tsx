@@ -171,9 +171,9 @@ export function ContextMenu() {
         { id: "about", label: "About", icon: User, action: () => router.push("/about") },
         { id: "services", label: "Services", icon: Layers, action: () => router.push("/services") },
         { id: "showcase", label: "Showcase", icon: LayoutTemplate, action: () => router.push("/showcase") },
-        { id: "contact", label: "Start a project", icon: Mail, action: () => router.push("/contact") },
+        { id: "contact", label: "Start a project", icon: Mail, action: () => window.location.assign(site.contactUrl) },
       ].filter((it) => {
-        const href = it.id === "home" ? "/" : it.id === "contact" ? "/contact" : `/${it.id}`;
+        const href = it.id === "home" ? "/" : it.id === "contact" ? site.contactUrl : `/${it.id}`;
         return href === "/" ? pathname !== "/" : !pathname.startsWith(href);
       });
       groups.push({ title: "Go to", items: pages });
@@ -291,7 +291,7 @@ export function ContextMenu() {
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="flex items-center gap-2 px-2.5 pb-2 pt-1.5">
-            <span className="size-1.5 rounded-full bg-peri" />
+            <span className="size-1.5 rounded-full bg-ember" />
             <span className="eyebrow text-[0.62rem] text-ink/45">{site.name}</span>
           </div>
           {state.groups.map((g, gi) => (

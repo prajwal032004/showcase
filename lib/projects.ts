@@ -25,7 +25,7 @@ export type Project = {
   features: string[];
   technologies: string[];
   liveUrl: string;
-  media: { desktop: string; mobile: string; gallery?: string[] };
+  media: { desktop: string; mobile: string; gallery?: string[]; /** short names for the gallery screens, in the same order */ galleryNames?: string[] };
   /** How they are introduced in "Who have we worked for?" on the About page. */
   client: { intro: string; industry: string; location: string; work: string };
   launchPhotos?: LaunchPhoto[];
@@ -68,6 +68,7 @@ export const projects: Project[] = [
       desktop: "/projects/bsm-v2-home.webp",
       mobile: "/projects/bsm-v2-mobile.webp",
       gallery: ["/projects/bsm-v2-clients.webp", "/projects/bsm-v2-about.webp"],
+      galleryNames: ["Clients", "About"],
     },
     // Launch-day photos: put the files in /public/projects/bsm-launch/ and list them here, best one first, e.g.
     // { src: "/projects/bsm-launch/1.webp", alt: "The BSM team at the website launch", caption: "Launch day, Goa" }
@@ -110,6 +111,7 @@ export const projects: Project[] = [
       desktop: "/projects/synkyn-home.webp",
       mobile: "/projects/synkyn-mobile.webp",
       gallery: ["/projects/synkyn-pipeline.webp"],
+      galleryNames: ["Pipeline"],
     },
     client: {
       intro:

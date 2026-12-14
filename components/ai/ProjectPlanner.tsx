@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Sparkles, Wand2 } from "lucide-react";
 import { analyzeProject, type Estimate } from "@/lib/ai/estimator";
-import { applyEstimateToDraft } from "@/lib/ai/prefill";
-import { useSmoothScroll, useToast } from "@/components/layout/Providers";
-import { cn } from "@/lib/utils";
+import { planText } from "@/lib/ai/planText";
+import { site } from "@/lib/site";
+import { useToast } from "@/components/layout/Providers";
+import { cn, copyText } from "@/lib/utils";
 import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
 import { detectFeatures, semanticReady } from "@/lib/ai/semantic";
 import { useSemanticStatus } from "@/components/ai/useSemantic";
@@ -25,10 +26,9 @@ export function ProjectPlanner() {
   const [text, setText] = useState("");
   const [stage, setStage] = useState(-1);
   const [result, setResult] = useState<Estimate | null>(null);
-  const [applied, setApplied] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [placeholder, setPlaceholder] = useState("");
   const toast = useToast();
-  const { scrollTo } = useSmoothScroll();
   const timers = useRef<number[]>([]);
   const [engaged, setEngaged] = useState(false);
   const ai = useSemanticStatus(engaged); // the model starts loading once the visitor engages
@@ -95,7 +95,7 @@ export function ProjectPlanner() {
     setEngaged(true);
     timers.current.forEach(clearTimeout);
     setResult(null);
-    setApplied(false);
+    setCopied(false);
     setStage(0);
     STAGES.forEach((_, i) => timers.current.push(window.setTimeout(() => setStage(i), i * 380)));
     // Understand the description with the on-device model (waits briefly if it is still loading)
@@ -109,31 +109,26 @@ export function ProjectPlanner() {
     setStage(-1);
   };
 
-  const apply = () => {
+  const send = async () => {
     if (!result) return;
-    applyEstimateToDraft(result, text);
-    setApplied(true);
-    toast("Form pre-filled — review and adjust anything");
-    setTimeout(() => {
-      const el = document.getElementById("f-name");
-      if (el) scrollTo(el, { offset: -180 });
-    }, 150);
+    const ok = await copyText(planText(result, text));
+    setCopied(ok);
+    toast(ok ? "Plan copied. Paste it into the enquiry form." : "Couldn't copy the plan", ok ? "ok" : "error");
+    if (ok) window.open(site.contactUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <section aria-labelledby="planner-title" className="relative mb-14 overflow-hidden rounded-[2rem] bg-deep p-6 text-lav sm:p-9">
-      <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-peri/40 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -bottom-24 left-10 size-56 rounded-full bg-mist/20 blur-3xl" aria-hidden />
+    <section aria-labelledby="planner-title" className="relative overflow-hidden bg-deep p-6 text-lav sm:p-9">
       <div className="relative">
         <p className="eyebrow flex items-center gap-2 text-lav/60">
           <Sparkles className="size-3.5" aria-hidden /> AI project planner
         </p>
-        <h2 id="planner-title" className="mt-3 font-display text-2xl font-light tracking-[-0.03em] sm:text-3xl">
+        <h2 id="planner-title" className="mt-3 font-display text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
           Describe your idea and get a website plan.
         </h2>
-        <p className="mt-2 max-w-lg text-sm text-lav/65">Runs privately in your browser. Apply the result to pre-fill the form below.</p>
+        <p className="mt-2 max-w-lg text-sm text-lav/65">Runs privately in your browser. Copy the plan and send it to us for a written quote.</p>
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lav/10 px-3 py-1 text-[0.7rem] text-lav/70" aria-live="polite">
-          <span className={cn("size-1.5 rounded-full", ai === "ready" ? "bg-gold-soft" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40")} aria-hidden />
+          <span className={cn("size-1.5 rounded-full", ai === "ready" ? "bg-ember" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40")} aria-hidden />
           {ai === "ready"
             ? "AI ready, just write naturally"
             : ai === "loading"
@@ -143,7 +138,7 @@ export function ProjectPlanner() {
                 : "The AI loads when you start typing"}
         </p>
 
-        <div className="mt-6 rounded-2xl bg-lav/10 p-1.5 ring-1 ring-lav/15 focus-within:ring-2 focus-within:ring-peri">
+        <div className="mt-6 rounded-2xl bg-lav/10 p-1.5 ring-1 ring-lav/15 focus-within:ring-2 focus-within:ring-ember">
           <label htmlFor="planner-input" className="sr-only">
             Describe your project
           </label>
@@ -184,7 +179,7 @@ export function ProjectPlanner() {
             <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap items-center gap-1.5 text-xs" aria-live="polite">
               <span className="text-lav/55">Understood so far:</span>
               {live.map((f) => (
-                <span key={f} className="rounded-full bg-gold-soft/15 px-2.5 py-1 text-gold-soft ring-1 ring-gold-soft/25">
+                <span key={f} className="rounded-full bg-ember/15 px-2.5 py-1 text-ember ring-1 ring-lav/15">
                   {f}
                 </span>
               ))}
@@ -199,7 +194,7 @@ export function ProjectPlanner() {
                 {STAGES.map((s, i) => (
                   <li key={s} className={cn("flex items-center gap-2.5 transition-opacity duration-300", i <= stage ? "opacity-100" : "opacity-30")}>
                     {i < stage ? (
-                      <Check className="size-4 text-peri" aria-hidden />
+                      <Check className="size-4 text-ember" aria-hidden />
                     ) : (
                       <span className={cn("size-4 rounded-full border-2 border-lav/30", i === stage && "animate-spin border-t-lav")} />
                     )}
@@ -237,7 +232,7 @@ export function ProjectPlanner() {
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.2 + i * 0.05 }}
                           title={aiIds.has(f.id) ? "Understood by the on-device AI from your wording" : undefined}
-                          className={cn("rounded-full px-2.5 py-1 text-xs", aiIds.has(f.id) ? "bg-gold-soft/20 text-gold-soft ring-1 ring-gold-soft/30" : "bg-peri/30")}
+                          className={cn("rounded-full px-2.5 py-1 text-xs", aiIds.has(f.id) ? "bg-ember/20 text-ember ring-1 ring-lav/15" : "bg-ember/30")}
                         >
                           {aiIds.has(f.id) && <span aria-hidden>✦ </span>}
                           {f.label}
@@ -246,12 +241,12 @@ export function ProjectPlanner() {
                     </ul>
                   </div>
                 </div>
-                {aiIds.size > 0 && <p className="mt-3 text-[0.7rem] text-gold-soft/80">✦ understood from your wording by the on-device AI</p>}
+                {aiIds.size > 0 && <p className="mt-3 text-[0.7rem] text-ember/80">✦ understood from your wording by the on-device AI</p>}
                 {result.notes.length > 0 && <p className="mt-4 text-xs leading-relaxed text-lav/55">{result.notes.join(" ")}</p>}
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button type="button" onClick={apply} className="inline-flex items-center gap-2 rounded-full bg-lav px-5 py-2.5 text-sm font-medium text-deep hover:bg-paper">
-                    {applied ? <Check className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
-                    {applied ? "Applied to the form" : "Apply to the form"}
+                  <button type="button" onClick={send} className="inline-flex items-center gap-2 rounded-full bg-lav px-5 py-2.5 text-sm font-medium text-deep hover:bg-paper">
+                    {copied ? <Check className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
+                    {copied ? "Copied, paste it into the form" : "Copy plan and contact us"}
                   </button>
                   <p className="text-xs text-lav/70">A starting point. Your written quote follows a short conversation.</p>
                 </div>
@@ -271,7 +266,7 @@ function Stat({ label, value, bar }: { label: string; value: string; bar?: numbe
       <p className="mt-1 font-display text-lg font-normal tracking-[-0.02em]">{value}</p>
       {bar !== undefined && (
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-lav/15">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-mist to-peri" initial={{ width: 0 }} animate={{ width: `${bar}%` }} transition={{ duration: 1, ease: EASE }} />
+          <motion.div className="h-full rounded-full bg-ember" initial={{ width: 0 }} animate={{ width: `${bar}%` }} transition={{ duration: 1, ease: EASE }} />
         </div>
       )}
     </div>

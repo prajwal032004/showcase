@@ -15,7 +15,7 @@ export function ProjectStages() {
   const [open, setOpen] = useState<string | null>(offer.stages[0].id);
 
   return (
-    <section id="stages" aria-labelledby="stages-title" className="panel relative my-3 scroll-mt-24 bg-paper py-24 ring-1 ring-inset ring-gold/15 sm:py-32">
+    <section id="stages" aria-labelledby="stages-title" className="panel relative scroll-mt-24 bg-paper py-24 sm:py-32">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -36,11 +36,11 @@ export function ProjectStages() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-lav/60 sm:px-6"
                     >
-                      <span className="w-6 shrink-0 font-display text-lg font-light text-gold-deep">{i + 1}</span>
+                      <span className="w-6 shrink-0 font-display text-lg font-medium text-stone">{i + 1}</span>
                       <span className="flex-1">
-                        <span className="font-display text-xl font-light tracking-[-0.02em] text-ink sm:text-2xl">{it.label}</span>
+                        <span className="font-display text-xl font-medium tracking-[-0.02em] text-ink sm:text-2xl">{it.label}</span>
                         {"provider" in it && it.provider && (
-                          <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#1BDBDB]/15 px-2 py-0.5 align-middle text-[0.7rem] font-semibold text-[#0b6f6f]">
+                          <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-ember/15 px-2 py-0.5 align-middle text-[0.7rem] font-semibold text-ink">
                             <Globe className="size-3" aria-hidden /> via {it.provider}
                           </span>
                         )}
@@ -60,7 +60,7 @@ export function ProjectStages() {
                             <ul className="space-y-1.5 text-[0.95rem] text-ink/65">
                               {it.details.map((d) => (
                                 <li key={d} className="flex gap-2">
-                                  <span className="text-gold">—</span>
+                                  <span className="text-ember">—</span>
                                   {d}
                                 </li>
                               ))}
@@ -120,7 +120,7 @@ function DomainGuide() {
     <div className="mt-5 rounded-2xl bg-lav p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-2 font-medium text-ink">
-          <span className="grid size-8 place-items-center rounded-full bg-[#1BDBDB]/20 text-[#0b6f6f]">
+          <span className="grid size-8 place-items-center rounded-full bg-ember/20 text-ink">
             <Globe className="size-4" aria-hidden />
           </span>
           How to buy your domain on GoDaddy

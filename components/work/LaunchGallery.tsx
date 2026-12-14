@@ -10,16 +10,16 @@ export function LaunchGallery({ photos, tone = "light", className }: { photos?: 
   const only = photos.length === 1;
   return (
     <div className={className}>
-      <h3 className={cn("font-display text-3xl font-light tracking-[-0.03em] sm:text-4xl", dark ? "text-lav" : "text-ink")}>
-        From <span className={cn("font-extralight italic", dark ? "text-gold-soft" : "text-gold-deep")}>launch day.</span>
+      <h3 className={cn("font-display text-3xl font-medium tracking-[-0.03em] sm:text-4xl", dark ? "text-lav" : "text-ink")}>
+        From <span className={cn(dark ? "text-ember" : "text-stone")}>launch day.</span>
       </h3>
       <Reveal className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" stagger={0.07}>
         {photos.map((p, i) => (
           <figure key={p.src} className={cn(i === 0 && "col-span-2 lg:row-span-2", only && "lg:col-span-4")}>
             <div
               className={cn(
-                "group relative overflow-hidden rounded-[1.5rem] ring-1",
-                dark ? "ring-gold-soft/20" : "ring-gold/25",
+                "group relative overflow-hidden ring-1",
+                dark ? "ring-lav/15" : "ring-ink/12",
                 only ? "aspect-[4/3] lg:aspect-[21/9]" : "aspect-[4/3]"
               )}
               data-ctx-image

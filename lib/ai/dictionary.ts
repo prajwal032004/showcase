@@ -1,6 +1,6 @@
 /**
  * ═════════════════════════════════════════════════════════════
- *  CRAFTO ASSISTANT DICTIONARY — edit freely.
+ *  TEVANZA ASSISTANT DICTIONARY — edit freely.
  *
  *  1. SYNONYMS  → maps many words/typos onto one canonical token.
  *                 Canonical tokens are what `keys` below match on.
@@ -14,6 +14,8 @@
  *  Add an entry, save, and the assistant learns it immediately.
  * ═════════════════════════════════════════════════════════════
  */
+import { site } from "@/lib/site";
+
 
 export const SYNONYMS: Record<string, string> = {
   // ── money
@@ -190,8 +192,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     id: "refund",
     keys: { refund: 5 },
     examples: ["what is your refund policy", "can i cancel the project"],
-    answer: "Either side can cancel in writing; work completed up to that point is billed. Refund terms for advances are set out in your project agreement.",
-    link: { label: "Read the terms", href: "/terms-and-conditions" },
+    answer: "You can cancel in writing at any time, and pay for the work done up to that date. The advance is adjusted against it. Once work has started, the advance itself is non-refundable.",
+    link: { label: "Read the terms", href: site.termsUrl },
   },
   {
     id: "urgent",
@@ -214,7 +216,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     keys: { webapp: 5 },
     examples: ["can you build a web app", "do you build dashboards", "saas development"],
     answer:
-      "We're a design & frontend studio — we **do not provide backend services** (servers, databases, logins, admin dashboards or APIs). If you need that functionality, we can recommend trusted third-party tools and build a great frontend around them.",
+      "We focus on design and frontend — we **do not provide backend services** (servers, databases, logins, admin dashboards or APIs). If you need that functionality, we can recommend trusted third-party tools and build a great frontend around them.",
     chips: ["Plan my project"],
   },
   {
@@ -345,14 +347,14 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     keys: { legal: 5 },
     examples: ["do you sign a contract", "will you sign an nda", "agreement"],
     answer: "Yes. Every project has a written agreement covering scope, timeline and payments, and we are happy to sign a reasonable NDA.",
-    link: { label: "Read our terms", href: "/terms-and-conditions" },
+    link: { label: "Read our terms", href: site.termsUrl },
   },
   {
     id: "privacy",
     keys: { privacy: 5 },
     examples: ["what do you do with my data", "privacy policy", "is my data safe"],
     answer: "This website doesn't track you or store form submissions. This chat runs in your browser and nothing you type is sent to a server.",
-    link: { label: "Privacy policy", href: "/privacy-policy" },
+    link: { label: "Privacy policy", href: site.termsUrl },
   },
   {
     id: "ownership",
@@ -365,20 +367,20 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     keys: { meeting: 5 },
     examples: ["can we have a call", "schedule a meeting", "google meet", "do you offer offline consultation", "can we meet in person"],
     answer: "Of course — offline consultation is available. We can meet in person, or set up a video or phone call if that's easier. Send us a quick message with your project details and preferred times.",
-    link: { label: "Contact us", href: "/contact" },
+    link: { label: "Contact us", href: site.contactUrl },
   },
   {
     id: "hours",
     keys: { hours: 5 },
     examples: ["what are your working hours", "are you available on weekends", "when do you reply"],
-    answer: "We usually reply within a couple of working days. For time-sensitive projects, mention your deadline in the message.",
+    answer: "We work Monday to Saturday, 10 AM to 7 PM IST, except public holidays. For a tight deadline, mention the date in your message.",
   },
   {
     id: "location",
     keys: { location: 5 },
     examples: ["where are you located", "where is your office", "which city are you in", "can I come to your office"],
-    answer: "We're an independent studio based in India and work with clients everywhere. Offline consultation is available — we're happy to meet in person, or over a video or phone call if that's easier.",
-    link: { label: "Book a consultation", href: "/contact?type=Consultation" },
+    answer: "We're based in Bengaluru, India, and work with clients everywhere. Offline consultation is available — we're happy to meet in person, or over a video or phone call if that's easier.",
+    link: { label: "Book a consultation", href: site.contactUrl },
     chips: ["Do you work with international clients?"],
   },
   {
@@ -420,7 +422,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     id: "warranty",
     keys: { warranty: 6 },
     examples: ["do you fix bugs after launch", "is there a warranty", "what if something breaks"],
-    answer: "If something we built breaks after launch, tell us and we look into it. The support period is written into your agreement, and later changes can be arranged separately.",
+    answer: "Yes. For **30 days after launch** we fix defects in our own work at no cost. That covers anything that doesn't work as agreed. New features and content changes are quoted separately.",
     chips: ["Maintenance", "What's included?"],
   },
   {
@@ -502,7 +504,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     examples: ["how soon will you reply", "how fast do you respond"],
     answer: "We usually reply within a couple of working days. If you have a deadline, mention it in your message.",
     chips: ["Contact you"],
-    link: { label: "Start a project", href: "/contact" },
+    link: { label: "Start a project", href: site.contactUrl },
   },
   {
     id: "tour",

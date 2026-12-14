@@ -1,13 +1,10 @@
 import { cn } from "@/lib/utils";
-import { MARK } from "@/lib/brand";
+import { EMBER, MARK } from "@/lib/brand";
 
-export function SectionLabel({ index, children, className, light = false }: { index?: string; children: React.ReactNode; className?: string; light?: boolean }) {
+/** Small mono tag above a section heading: onyx on light, outlined on dark. */
+export function SectionLabel({ children, className, light = false }: { children: React.ReactNode; className?: string; light?: boolean }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-3", light ? "text-lav/60" : "text-ink/55", className)}>
-      {index && <span className={cn("tabular-nums", light ? "text-gold-soft" : "text-deep")}>{index}</span>}
-      <span className={cn("h-px w-8", light ? "bg-lav/30" : "bg-ink/20")} />
-      {children}
-    </p>
+    <p className={cn("eyebrow w-fit px-1.5 py-0.5", light ? "border border-lav/15 bg-lav/[0.06] text-lav/85" : "bg-ink text-lav", className)}>{children}</p>
   );
 }
 
@@ -20,7 +17,7 @@ export function Marquee({ items, className, duration = 38, reverse = false }: { 
           <svg viewBox={MARK.viewBox} className="size-[0.55em] opacity-60" aria-hidden>
             <path d={MARK.top} fill="none" stroke="currentColor" strokeWidth={MARK.stroke} />
             <path d={MARK.bottom} fill="none" stroke="currentColor" strokeOpacity={0.6} strokeWidth={MARK.stroke} />
-            <circle {...MARK.dot} style={{ fill: "var(--color-gold)" }} />
+            <circle {...MARK.dot} fill={EMBER} />
           </svg>
         </span>
       ))}
