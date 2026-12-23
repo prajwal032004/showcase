@@ -10,13 +10,13 @@ export function FAQ({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
-    <div className="border-t hairline">
+    <div className="border-t hairline lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:border-t-0">
       {items.map((it, i) => {
         const isOpen = open === i;
         const btnId = `${base}-b-${i}`;
         const panelId = `${base}-p-${i}`;
         return (
-          <div key={it.q} className="border-b hairline">
+          <div key={it.q} className="border-b hairline lg:[&:nth-child(-n+2)]:border-t">
             <h3>
               <button
                 id={btnId}
@@ -24,9 +24,9 @@ export function FAQ({ items }: { items: { q: string; a: string }[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group flex w-full items-center justify-between gap-6 py-6 text-left sm:py-7"
+                className="group flex w-full items-center justify-between gap-6 py-6 text-left sm:py-7 lg:py-[min(1.25rem,1.7svh)]"
               >
-                <span className={cn("font-display text-lg font-normal tracking-[-0.02em] transition-colors sm:text-2xl", isOpen ? "text-deep" : "text-ink group-hover:text-deep")}>
+                <span className={cn("font-display text-lg font-normal tracking-[-0.02em] transition-colors sm:text-2xl lg:text-[clamp(1.2rem,1.3vw,1.8rem)]", isOpen ? "text-deep" : "text-ink group-hover:text-deep")}>
                   {it.q}
                 </span>
                 <span
@@ -52,7 +52,7 @@ export function FAQ({ items }: { items: { q: string; a: string }[] }) {
                   className="overflow-hidden"
                   onAnimationComplete={() => ScrollTrigger.refresh()}
                 >
-                  <p className="max-w-3xl pb-7 pr-14 leading-relaxed text-ink/65">{it.a}</p>
+                  <p className="max-w-3xl pb-7 pr-14 leading-relaxed text-ink/65 lg:pb-4">{it.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

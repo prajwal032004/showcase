@@ -34,7 +34,7 @@ export function FinalCTA({
   }, []);
 
   return (
-    <section ref={root} data-tone="dark" aria-labelledby="cta-title" className="panel relative bg-night py-28 text-lav sm:py-40">
+    <section ref={root} data-tone="dark" aria-labelledby="cta-title" className="panel relative bg-night py-28 text-lav sm:py-40 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)] lg:items-center">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         {/* floating pieces of the logo */}
         <svg data-block viewBox="0 0 48 48" className="absolute -left-16 bottom-[-4rem] w-[22rem] opacity-90 sm:left-[4%] sm:w-[26rem]">

@@ -39,20 +39,20 @@ export function ServicesPreview() {
   };
 
   return (
-    <section id="what-we-do" aria-labelledby="services-title" className="panel relative bg-paper py-20 sm:py-28">
-      <div className="container-x">
+    <section id="what-we-do" aria-labelledby="services-title" className="panel relative bg-paper py-20 sm:py-28 lg:flex lg:h-svh lg:min-h-[46rem] lg:flex-col lg:pb-8 lg:pt-[calc(var(--header-h)+2.5rem)]">
+      <div className="container-x lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <SectionLabel>What we do</SectionLabel>
-            <SplitReveal id="services-title" as="h2" text="Services shaped around outcomes." className="display-lg mt-6 max-w-4xl" />
+            <SplitReveal id="services-title" as="h2" text="Services shaped around outcomes." className="display-lg mt-6 max-w-4xl lg:mt-4 lg:max-w-none lg:text-[clamp(2.4rem,3.6vw,6rem)]" />
           </div>
           <ButtonLink href="/services" variant="secondary" icon>
             All services
           </ButtonLink>
         </div>
 
-        <div onPointerMove={onMove}>
-          <Reveal className="mt-14 grid auto-rows-[minmax(21rem,auto)] gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-5" stagger={0.08}>
+        <div onPointerMove={onMove} className="lg:min-h-0 lg:flex-1">
+          <Reveal className="mt-14 grid auto-rows-[minmax(21rem,auto)] gap-4 sm:mt-16 md:grid-cols-2 lg:mt-8 lg:h-full lg:grid-cols-12 lg:grid-rows-[repeat(3,minmax(0,1fr))] lg:gap-4" stagger={0.08}>
             {featuredServices.map((s) => {
               const l = LAYOUT[s.slug] ?? { span: "lg:col-span-4", tone: "fog" as const };
               const dark = l.tone === "onyx";
@@ -63,7 +63,7 @@ export function ServicesPreview() {
                   href={`/services#${s.slug}`}
                   data-tile
                   className={cn(
-                    "group relative isolate flex flex-col overflow-hidden p-6 ring-1 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_40px_80px_-40px_rgb(var(--rgb-ink)/.55)] sm:p-8",
+                    "group relative isolate flex min-h-0 flex-col overflow-hidden p-6 ring-1 transition-[transform,box-shadow] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_40px_80px_-40px_rgb(var(--rgb-ink)/.55)] sm:p-8 lg:p-6 xl:p-7",
                     TONE[l.tone],
                     l.span
                   )}
@@ -81,7 +81,7 @@ export function ServicesPreview() {
                   <span aria-hidden className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-transparent transition-[box-shadow] duration-500 group-hover:ring-lav/30" />
 
                   <div className="flex items-center justify-between">
-                    <span className="poster text-5xl">{s.index}</span>
+                    <span className={cn("poster", hero ? "text-5xl" : "text-5xl lg:text-4xl")}>{s.index}</span>
                     <span
                       className={cn(
                         "grid size-10 place-items-center rounded-full ring-1 transition-all duration-500 group-hover:rotate-45",
@@ -92,12 +92,12 @@ export function ServicesPreview() {
                     </span>
                   </div>
 
-                  <div className={cn("relative my-5 flex flex-1 items-center justify-center", hero ? "min-h-[15rem] lg:min-h-0" : "min-h-[9rem]")}>
+                  <div className={cn("relative my-5 flex flex-1 items-center justify-center", hero ? "min-h-[15rem] lg:min-h-0" : "min-h-[9rem] lg:pointer-events-none lg:absolute lg:bottom-6 lg:right-5 lg:top-16 lg:my-0 lg:w-[46%] lg:min-h-0")}>
                     <Scene slug={s.slug} />
                   </div>
 
-                  <h3 className={cn("font-display font-medium leading-[1.02] tracking-[-0.035em]", hero ? "text-[clamp(2rem,3.2vw,3.4rem)]" : "text-[1.7rem] sm:text-[1.9rem]")}>{s.title}</h3>
-                  <p className={cn("mt-2.5 max-w-md text-[0.95rem] leading-relaxed", dark ? "text-lav/65" : "text-ink/60")}>{s.short}</p>
+                  <h3 className={cn("font-display font-medium leading-[1.02] tracking-[-0.035em]", !hero && "lg:mt-auto lg:max-w-[50%]", hero ? "text-[clamp(2rem,3.2vw,3.4rem)]" : "text-[1.7rem] sm:text-[1.9rem] lg:text-[clamp(1.5rem,1.6vw,2.2rem)]")}>{s.title}</h3>
+                  <p className={cn("mt-2.5 max-w-md text-[0.95rem] leading-relaxed", !hero && "lg:line-clamp-3 lg:max-w-[50%]", dark ? "text-lav/65" : "text-ink/60")}>{s.short}</p>
                   <span className={cn("mt-5 inline-flex items-center gap-1.5 text-sm font-medium", dark ? "text-lav" : "text-ink")}>
                     Learn more
                     <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>

@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 /** "What do we do?" — every service as one readable line, each linking to its full description. */
 export function WhatWeDo() {
   return (
-    <section id="what-we-do" aria-labelledby="what-title" className="panel relative isolate overflow-hidden bg-paper py-24 sm:py-32">
+    <section id="what-we-do" aria-labelledby="what-title" className="panel relative isolate overflow-hidden bg-paper py-24 sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <SectionLabel>Our services</SectionLabel>

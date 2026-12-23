@@ -39,7 +39,7 @@ export function PageHero({
   }, []);
 
   return (
-    <section ref={root} data-tone="dark" className={cn("panel dusk relative isolate overflow-hidden pb-20 pt-36 text-lav sm:pb-28 sm:pt-44", className)}>
+    <section ref={root} data-tone="dark" className={cn("panel dusk relative isolate overflow-hidden pb-20 pt-36 text-lav sm:pb-28 sm:pt-44 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-16 lg:pt-[calc(var(--header-h)+4rem)]", className)}>
       {/* The mark, split into its pieces — each drifts at its own parallax speed */}
       <div className="pointer-events-none absolute right-[5%] top-1/2 hidden aspect-square w-[min(30vw,26rem)] -translate-y-[42%] lg:block" aria-hidden>
         <svg data-ph-block viewBox={MARK.viewBox} className="absolute inset-0 size-full overflow-visible drop-shadow-[0_30px_40px_rgb(var(--rgb-ink)/.25)]">

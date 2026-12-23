@@ -88,14 +88,10 @@
   }
 }
 
+/* Desktop: the rem scale follows whichever is tighter, width or height, so every section
+   fits one screen from a 1280×720 laptop to a 4K monitor (12px at 1440×900). */
 @media (min-width: 1024px) {
-  html { font-size: 12px; }
-}
-@media (min-width: 1680px) {
-  html { font-size: 13px; }
-}
-@media (min-width: 2200px) {
-  html { font-size: 15px; }
+  html { font-size: clamp(9.5px, min(100vw / 120, 100svh / 75), 18px); }
 }
 
 /* ─────────────────────────  UTILITIES  ───────────────────────── */

@@ -43,7 +43,7 @@ export function AboutHero() {
         <div data-ah-fade>
           <SectionLabel light>About the studio</SectionLabel>
         </div>
-        <h1 id="about-title" className="display-xl mt-8 max-w-[64rem] text-[clamp(3rem,14vw,10rem)]! lg:text-[clamp(5rem,min(8.6vw,17svh),16rem)]!">
+        <h1 id="about-title" className="display-xl mt-8 max-w-[64rem] text-[clamp(3rem,14vw,10rem)]! lg:max-w-[min(54vw,96svh)] lg:text-[clamp(4rem,min(7.4vw,13.5svh),16rem)]!">
           {["Two founders.", "One standard:", "craftsmanship."].map((l) => (
             <span key={l} className="mask-line">
               <span data-ah-line className="fade-light block w-fit origin-bottom-left">

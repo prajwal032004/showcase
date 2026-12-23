@@ -10,7 +10,7 @@ const TONES = ["bg-paper", "bg-night text-lav", "bg-lav", "bg-paper", "bg-lav", 
 /** Why Tevanza: six numbered cards on fog, under the section name in giant poster type. */
 export function WhyUs() {
   return (
-    <section id="why-us" aria-labelledby="why-title" className="panel relative isolate bg-fog pb-20 pt-20 sm:pb-28 sm:pt-28">
+    <section id="why-us" aria-labelledby="why-title" className="panel relative isolate bg-fog pb-20 pt-20 sm:pb-28 sm:pt-28 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
       <p className="poster pointer-events-none absolute inset-x-0 top-6 -z-10 select-none whitespace-nowrap text-center text-[17.5vw] text-white" aria-hidden>
         Why Tevanza
       </p>

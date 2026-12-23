@@ -72,7 +72,7 @@ export function AboutStory() {
   const names = founders.map((f) => f.name.split(" ")[0]).join(" & ");
 
   return (
-    <section ref={root} id="story" aria-labelledby="story-title" className="panel relative isolate overflow-hidden bg-fog py-24 sm:py-32">
+    <section ref={root} id="story" aria-labelledby="story-title" className="panel relative isolate overflow-hidden bg-fog py-24 sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
 
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Left: year + hallmark seal */}

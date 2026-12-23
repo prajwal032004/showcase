@@ -67,17 +67,17 @@ export default function ServicesPage() {
       </PageHero>
 
       {/* Service details */}
-      <section aria-labelledby="svc-list-title" className="panel relative bg-paper py-24 sm:py-32">
+      <section aria-labelledby="svc-list-title" className="panel relative bg-paper py-24 sm:py-32 lg:pb-0 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x">
           <SectionLabel>What we do</SectionLabel>
           <SplitReveal id="svc-list-title" as="h2" text="Six ways we help businesses grow online." className="display-lg mt-6 max-w-4xl" />
 
-          <div className="mt-20 space-y-24 sm:space-y-32">
+          <div className="mt-20 space-y-24 sm:space-y-32 lg:mt-10 lg:space-y-0">
             {services.map((s, i) => (
-              <article key={s.slug} id={s.slug} className="group grid scroll-mt-28 gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-16" aria-labelledby={`${s.slug}-t`}>
+              <article key={s.slug} id={s.slug} className="group grid scroll-mt-28 gap-10 border-t hairline pt-10 lg:min-h-[calc(100svh-var(--header-h))] lg:scroll-mt-[var(--header-h)] lg:grid-cols-12 lg:content-center lg:items-center lg:gap-16 lg:py-10" aria-labelledby={`${s.slug}-t`}>
                 <div className="lg:col-span-5">
-                  <div className="lg:sticky lg:top-28">
-                    <span className="poster text-7xl text-ink sm:text-8xl">{s.index}</span>
+                  <div>
+                    <span className="poster text-7xl text-ink sm:text-8xl lg:text-[clamp(4rem,min(6vw,11svh),8rem)]">{s.index}</span>
                     <h3 id={`${s.slug}-t`} className="mt-4 font-display text-4xl font-medium tracking-[-0.04em] sm:text-5xl">
                       {s.title}
                     </h3>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
       </section>
 
       {/* What's included */}
-      <section data-tone="dark" id="included" aria-labelledby="included-title" className="panel relative isolate scroll-mt-20 bg-night py-24 text-lav sm:py-32">
+      <section data-tone="dark" id="included" aria-labelledby="included-title" className="panel relative isolate scroll-mt-20 bg-night py-24 text-lav sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x relative">
           <SectionLabel light>
             What you get
@@ -173,7 +173,7 @@ export default function ServicesPage() {
       </section>
 
       {/* AI planner */}
-      <section id="planner" aria-label="AI project planner" className="panel relative scroll-mt-20 bg-paper py-12 sm:py-16">
+      <section id="planner" aria-label="AI project planner" className="panel relative scroll-mt-20 bg-paper py-12 sm:py-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x">
           <ProjectPlanner />
         </div>
@@ -184,7 +184,7 @@ export default function ServicesPage() {
       <Collaboration />
 
       {/* FAQ */}
-      <section id="faq" aria-labelledby="faq-title" className="panel relative bg-paper py-24 sm:py-32">
+      <section id="faq" aria-labelledby="faq-title" className="panel relative bg-paper py-24 sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>FAQ</SectionLabel>

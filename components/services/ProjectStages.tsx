@@ -15,7 +15,7 @@ export function ProjectStages() {
   const [open, setOpen] = useState<string | null>(offer.stages[0].id);
 
   return (
-    <section id="stages" aria-labelledby="stages-title" className="panel relative scroll-mt-24 bg-paper py-24 sm:py-32">
+    <section id="stages" aria-labelledby="stages-title" className="panel relative scroll-mt-24 bg-paper py-24 sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">

@@ -43,7 +43,7 @@ export default function AboutPage() {
       <AboutHero />
 
       {/* Who are we? */}
-      <section id="founders" data-tone="dark" aria-labelledby="founders-title" className="panel relative bg-night py-24 text-lav sm:py-32">
+      <section id="founders" data-tone="dark" aria-labelledby="founders-title" className="panel relative bg-night py-24 text-lav sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x">
           <SectionLabel light>The founders</SectionLabel>
           <div className="mt-6 grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
@@ -71,7 +71,7 @@ export default function AboutPage() {
       <AboutStory />
 
       {/* Principles */}
-      <section id="principles" aria-labelledby="principles-title" className="panel relative isolate overflow-hidden bg-paper py-24 sm:py-32">
+      <section id="principles" aria-labelledby="principles-title" className="panel relative isolate overflow-hidden bg-paper py-24 sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x">
           <SectionLabel>What we believe</SectionLabel>
           <SplitReveal id="principles-title" as="h2" text="Six principles we build by." className="display-lg mt-6 max-w-4xl" />
@@ -100,7 +100,7 @@ export default function AboutPage() {
       />
 
       {/* Why choose us? */}
-      <section data-tone="dark" id="different" aria-labelledby="different-title" className="panel relative isolate overflow-hidden bg-night py-24 text-lav sm:py-32">
+      <section data-tone="dark" id="different" aria-labelledby="different-title" className="panel relative isolate overflow-hidden bg-night py-24 text-lav sm:py-32 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-[calc(var(--header-h)+3rem)]">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel light>
