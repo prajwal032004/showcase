@@ -39,7 +39,7 @@ export function ServicesPreview() {
   };
 
   return (
-    <section id="what-we-do" aria-labelledby="services-title" className="panel relative bg-paper py-20 sm:py-28 lg:flex lg:h-svh lg:min-h-[46rem] lg:flex-col lg:pb-8 lg:pt-[calc(var(--header-h)+2.5rem)]">
+    <section id="what-we-do" aria-labelledby="services-title" className="panel relative bg-paper py-20 sm:py-28 lg:flex lg:min-h-svh lg:flex-col lg:pb-8 lg:pt-[calc(var(--header-h)+2.5rem)]">
       <div className="container-x lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -51,8 +51,8 @@ export function ServicesPreview() {
           </ButtonLink>
         </div>
 
-        <div onPointerMove={onMove} className="lg:min-h-0 lg:flex-1">
-          <Reveal className="mt-14 grid auto-rows-[minmax(21rem,auto)] gap-4 sm:mt-16 md:grid-cols-2 lg:mt-8 lg:h-full lg:grid-cols-12 lg:grid-rows-[repeat(3,minmax(0,1fr))] lg:gap-4" stagger={0.08}>
+        <div onPointerMove={onMove} className="lg:flex lg:flex-1 lg:flex-col">
+          <Reveal className="mt-14 grid auto-rows-[minmax(21rem,auto)] gap-4 sm:mt-16 md:grid-cols-2 lg:mt-8 lg:flex-1 lg:grid-cols-12 lg:grid-rows-[repeat(3,minmax(17rem,1fr))] lg:gap-4" stagger={0.08}>
             {featuredServices.map((s) => {
               const l = LAYOUT[s.slug] ?? { span: "lg:col-span-4", tone: "fog" as const };
               const dark = l.tone === "onyx";
@@ -96,8 +96,8 @@ export function ServicesPreview() {
                     <Scene slug={s.slug} />
                   </div>
 
-                  <h3 className={cn("font-display font-medium leading-[1.02] tracking-[-0.035em]", !hero && "lg:mt-auto lg:max-w-[50%]", hero ? "text-[clamp(2rem,3.2vw,3.4rem)]" : "text-[1.7rem] sm:text-[1.9rem] lg:text-[clamp(1.5rem,1.6vw,2.2rem)]")}>{s.title}</h3>
-                  <p className={cn("mt-2.5 max-w-md text-[0.95rem] leading-relaxed", !hero && "lg:line-clamp-3 lg:max-w-[50%]", dark ? "text-lav/65" : "text-ink/60")}>{s.short}</p>
+                  <h3 className={cn("font-display font-medium leading-[1.02] tracking-[-0.035em]", !hero && "lg:mt-auto lg:max-w-[50%]", hero ? "text-[clamp(2rem,3.2vw,3.4rem)] lg:text-[3.4rem]" : "text-[1.7rem] sm:text-[1.9rem] lg:text-[2rem]")}>{s.title}</h3>
+                  <p className={cn("mt-2.5 max-w-md text-[0.95rem] leading-relaxed", "shrink-0", !hero && "lg:line-clamp-2 lg:max-w-[50%]", dark ? "text-lav/65" : "text-ink/60")}>{s.short}</p>
                   <span className={cn("mt-5 inline-flex items-center gap-1.5 text-sm font-medium", dark ? "text-lav" : "text-ink")}>
                     Learn more
                     <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
@@ -140,7 +140,7 @@ function Scene({ slug }: { slug: string }) {
 /** Browser layout + brand palette + type specimen; the cursor glides to the button on hover. */
 function DesignScene() {
   return (
-    <svg viewBox="0 0 520 330" className="h-auto w-full max-w-[44rem]" aria-hidden>
+    <svg viewBox="0 0 520 330" className="h-auto w-full max-w-[44rem] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:max-h-full lg:w-auto lg:max-w-full" aria-hidden>
       {/* faint layout grid */}
       <g stroke="rgb(var(--rgb-lav)/.06)">
         {Array.from({ length: 13 }, (_, i) => (
