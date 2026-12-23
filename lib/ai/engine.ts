@@ -22,12 +22,11 @@ import { bestMatch, detectFeatures } from "./semantic";
 
 export type ChatAction =
   | { kind: "navigate"; label: string; href: string }
-  | { kind: "preview"; label: string; slug: string }
   | { kind: "prefill"; label: string; estimate: Estimate; description: string }
   | { kind: "copy"; label: string; text: string }
   | { kind: "link"; label: string; href: string };
 
-export type BotReply = { text: string; actions?: ChatAction[]; chips?: string[]; estimate?: Estimate; /** Project slugs to show as cards */ projects?: string[] };
+export type BotReply = { text: string; actions?: ChatAction[]; chips?: string[]; estimate?: Estimate; };
 
 export type Context = {
   lastIntent?: string;
@@ -162,10 +161,9 @@ const projectIntent = (p: (typeof projects)[number]): Intent => {
     examples: [`tell me about ${name}`, `what did you build for ${name}`, `${name} website`],
     reply: () => ({
       text: `**${p.title}**, ${p.client.location}\n${p.client.intro}\n\nWhat we focused on:\n${p.designNotes.map((d) => `• ${d}`).join("\n")}`,
-      projects: [p.slug],
       actions: [
         { kind: "link", label: "Visit the live site", href: p.liveUrl },
-        { kind: "preview", label: "Quick preview", slug: p.slug },
+        { kind: "link", label: "See all our work", href: site.workUrl },
       ],
       chips: ["I want something similar", "Show me your work", "Plan my project"],
     }),
@@ -288,9 +286,8 @@ const INTENTS: Intent[] = [
     keys: { work: 4, see: 1, show: 2, case: 2, study: 1 },
     examples: ["show me your work", "do you have examples", "portfolio", "previous projects", "who have you worked for", "who are your clients"],
     reply: () => ({
-      text: `We've designed and built ${projects.length === 2 ? "two" : projects.length} client websites, ${projects.length === 2 ? "both" : "all"} live right now:`,
-      projects: projects.map((p) => p.slug),
-      actions: [{ kind: "navigate", label: "See all work", href: "/showcase" }],
+      text: `We've designed and built ${projects.length === 2 ? "two" : projects.length} client websites, ${projects.length === 2 ? "both" : "all"} live right now: ${projects.map((p) => `**${p.short}** (${p.industry})`).join(" and ")}.`,
+      actions: [{ kind: "link", label: "See all our work", href: site.workUrl }],
       chips: [...projects.map((p) => `Tell me about ${p.short}`), "Plan my project"],
     }),
   },
@@ -381,7 +378,7 @@ function navigationReply(input: string): BotReply | null {
   );
   if (target) return { text: `Sure — taking you to **${target.label}**.`, actions: [{ kind: "navigate", label: `Go to ${target.label}`, href: target.href }] };
   const proj = projects.find((p) => t.includes(p.short.toLowerCase().split(" ")[0]));
-  if (proj) return { text: `Here's **${proj.title}**. ${proj.summary}`, projects: [proj.slug], chips: ["I want something similar", "Plan my project"], actions: [{ kind: "link", label: "Visit the live site", href: proj.liveUrl }, { kind: "preview", label: "Quick preview", slug: proj.slug }, { kind: "navigate", label: "Open case study", href: `/showcase/${proj.slug}` }] };
+  if (proj) return { text: `Here's **${proj.title}**. ${proj.summary}`, chips: ["I want something similar", "Plan my project"], actions: [{ kind: "link", label: "Visit the live site", href: proj.liveUrl }, { kind: "link", label: "See all our work", href: site.workUrl }] };
   return null;
 }
 
@@ -564,7 +561,6 @@ export function respond(input: string, ctx: Context, hint?: Hint): { reply: BotR
       return {
         reply: {
           text: replies.map((r) => r.text).join("\n\n"),
-          projects: replies.flatMap((r) => r.projects ?? []),
           actions: replies.flatMap((r) => r.actions ?? []).slice(0, 3),
           chips: [...new Set(replies.flatMap((r) => r.chips ?? []))].slice(0, 4),
         },

@@ -2,14 +2,10 @@
  * ─────────────────────────────────────────────────────────────
  *  OUR WORK — live client websites only, in display order.
  *
- *  To add one: copy an entry, put its screenshots in
- *  /public/projects/ and set `media`. It then appears on the home
- *  page, the showcase, the About page, the menu, the sitemap and
- *  in the assistant.
+ *  Known to the assistant. Screens and case studies live on the
+ *  main site: tevanza.com/work.
  * ─────────────────────────────────────────────────────────────
  */
-
-export type LaunchPhoto = { src: string; alt: string; caption?: string };
 
 export type Project = {
   slug: string;
@@ -25,18 +21,8 @@ export type Project = {
   features: string[];
   technologies: string[];
   liveUrl: string;
-  media: { desktop: string; mobile: string; gallery?: string[]; /** short names for the gallery screens, in the same order */ galleryNames?: string[] };
   /** How they are introduced in "Who have we worked for?" on the About page. */
   client: { intro: string; industry: string; location: string; work: string };
-  launchPhotos?: LaunchPhoto[];
-  theme: {
-    bg: string;
-    ink: string;
-    accent: string;
-    soft: string;
-    headline: string;
-    brand: string;
-  };
 };
 
 export const projects: Project[] = [
@@ -64,16 +50,6 @@ export const projects: Project[] = [
     ],
     technologies: ["Custom build", "Responsive design", "Performance-focused"],
     liveUrl: "https://www.bsmsecurityagency.com",
-    media: {
-      desktop: "/projects/bsm-v2-home.webp",
-      mobile: "/projects/bsm-v2-mobile.webp",
-      gallery: ["/projects/bsm-v2-clients.webp", "/projects/bsm-v2-about.webp"],
-      galleryNames: ["Clients", "About"],
-    },
-    // Launch-day photos: put the files in /public/projects/bsm-launch/ and list them here, best one first, e.g.
-    // { src: "/projects/bsm-launch/1.webp", alt: "The BSM team at the website launch", caption: "Launch day, Goa" }
-    // They appear on the About page and the BSM case study. While the list is empty, nothing is shown.
-    launchPhotos: [],
     client: {
       intro:
         "A security and facility management company in Goa. We designed and built their website, so organisations can see who BSM works with, find the right service and request it in a few taps.",
@@ -81,7 +57,6 @@ export const projects: Project[] = [
       location: "Goa, India",
       work: "Design and development",
     },
-    theme: { bg: "#0B0B0C", ink: "#F2EEE6", accent: "#D4A65A", soft: "#2A241A", headline: "Building Trust.", brand: "BSM" },
   },
   {
     slug: "synkyn-studios",
@@ -107,12 +82,6 @@ export const projects: Project[] = [
     ],
     technologies: ["Custom build", "Responsive design", "Motion-led"],
     liveUrl: "https://www.synkynstudios.com",
-    media: {
-      desktop: "/projects/synkyn-home.webp",
-      mobile: "/projects/synkyn-mobile.webp",
-      gallery: ["/projects/synkyn-pipeline.webp"],
-      galleryNames: ["Pipeline"],
-    },
     client: {
       intro:
         "A film and creative production studio in Bengaluru. We designed and built a website that puts their imagery and showreel first, then makes it easy for brands and agencies to see the work and get in touch.",
@@ -120,7 +89,6 @@ export const projects: Project[] = [
       location: "Bengaluru, India",
       work: "Design and development",
     },
-    theme: { bg: "#050505", ink: "#F5F5F5", accent: "#F2D91A", soft: "#2B2A1C", headline: "Less Syn More Kyn", brand: "SYNKYN" },
   },
 ];
 

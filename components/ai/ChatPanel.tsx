@@ -8,11 +8,9 @@ import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Eye, Maximize2, Minimiz
 import { respondSmart, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
 import type { Estimate } from "@/lib/ai/estimator";
 import { planText } from "@/lib/ai/planText";
-import { openProjectPreview } from "@/components/showcase/previewBus";
 import { useToast } from "@/components/layout/Providers";
 import { copyText, cn } from "@/lib/utils";
 import { site } from "@/lib/site";
-import { getProject } from "@/lib/projects";
 
 type Msg = { id: number; role: "user" | "bot"; text: string; reply?: BotReply; streamed?: boolean };
 const STORE = "tevanza-chat-2";
@@ -85,26 +83,6 @@ function PlanCard({ e }: { e: Estimate }) {
           </ul>
         </>
       )}
-    </div>
-  );
-}
-
-/** Real client sites, shown as small tappable previews. */
-function ProjectCards({ slugs }: { slugs: string[] }) {
-  return (
-    <div className={cn("mt-3 grid gap-2", slugs.length > 1 && "grid-cols-2")}>
-      {slugs.map((slug) => {
-        const p = getProject(slug);
-        if (!p) return null;
-        return (
-          <button key={slug} type="button" onClick={() => openProjectPreview(slug)} className="group overflow-hidden rounded-xl text-left ring-1 ring-ink/10" aria-label={`Preview ${p.title}`}>
-            <span className="relative block aspect-[16/10] overflow-hidden" style={{ background: p.theme.bg }}>
-              <Image src={p.media.desktop} alt="" fill sizes="360px" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-            </span>
-            <span className="block px-3 py-2 text-[0.8rem] font-medium text-ink">{p.short}</span>
-          </button>
-        );
-      })}
     </div>
   );
 }
@@ -222,9 +200,6 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         else router.push(a.href);
         if (window.innerWidth < 640) onClose();
         break;
-      case "preview":
-        openProjectPreview(a.slug);
-        break;
       case "copy":
         toast((await copyText(a.text)) ? "Copied to clipboard" : "Couldn't copy", "ok");
         break;
@@ -327,7 +302,6 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                       {m.role === "bot" ? <Rich text={text} /> : m.text}
                       {isStreaming && <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse rounded-sm bg-deep align-middle" />}
                       {showExtras && m.reply?.estimate && <PlanCard e={m.reply.estimate} />}
-                      {showExtras && !!m.reply?.projects?.length && <ProjectCards slugs={m.reply.projects} />}
                     </div>
                     {showExtras && m.reply?.actions && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -338,7 +312,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                             onClick={() => runAction(a)}
                             className="inline-flex items-center gap-1.5 rounded-full bg-deep/10 px-3 py-2 text-[0.8rem] font-medium leading-none text-deep transition-colors hover:bg-deep hover:text-lav"
                           >
-                            {a.kind === "preview" ? <Eye className="size-3.5" aria-hidden /> : a.kind === "copy" ? <Copy className="size-3.5" aria-hidden /> : a.kind === "link" ? <ArrowUpRight className="size-3.5" aria-hidden /> : <ArrowRight className="size-3.5" aria-hidden />}
+                            {a.kind === "copy" ? <Copy className="size-3.5" aria-hidden /> : a.kind === "link" ? <ArrowUpRight className="size-3.5" aria-hidden /> : <ArrowRight className="size-3.5" aria-hidden />}
                             {a.label}
                           </button>
                         ))}

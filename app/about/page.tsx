@@ -9,7 +9,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutStory } from "@/components/about/AboutStory";
 import { WhatWeDo } from "@/components/about/WhatWeDo";
-import { ClientWork } from "@/components/work/ClientWork";
 import { FounderCard } from "@/components/about/FounderCard";
 
 
@@ -93,7 +92,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ClientWork />
 
       <Marquee
         className="panel poster bg-fog py-7 text-[clamp(1.8rem,3.6vw,3.6rem)] text-graphite"

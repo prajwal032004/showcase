@@ -1,5 +1,4 @@
 import { site } from "@/lib/site";
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 
 export default function NotFound() {
@@ -19,9 +18,9 @@ export default function NotFound() {
         </div>
         <p className="mt-8 text-sm text-ink/50">
           Or explore the{" "}
-          <Link href="/showcase" className="text-deep underline underline-offset-4">
-            showcase
-          </Link>
+          <a href={site.workUrl} className="text-deep underline underline-offset-4">
+            work we&apos;ve built
+          </a>
           .
         </p>
       </div>

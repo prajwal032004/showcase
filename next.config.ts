@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
-  // Earlier design concepts are no longer shown; send old links to the work page.
   // Contact, terms and the privacy policy live on the main Tevanza site.
   redirects: async () => [
     { source: "/contact", destination: "https://tevanza.com/#contact", permanent: false },
@@ -22,11 +21,9 @@ const nextConfig: NextConfig = {
       destination: "https://tevanza.com/terms/",
       permanent: false,
     })),
-    ...["maison-aurelle", "flowboard", "ember-roast", "arden-residences", "studio-noor", "kinetic-labs"].map((slug) => ({
-      source: `/showcase/${slug}`,
-      destination: "/showcase",
-      permanent: false,
-    })),
+    // Our work lives on the main site now.
+    { source: "/showcase", destination: "https://tevanza.com/work/", permanent: true },
+    { source: "/showcase/:path*", destination: "https://tevanza.com/work/", permanent: true },
   ],
   env: { SITE_URL_RESOLVED: siteUrl },
 };

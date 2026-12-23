@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { nav, legalNav, site } from "@/lib/site";
-import { projects } from "@/lib/projects";
 
 import { MARK, MARK_COLORS } from "@/lib/brand";
 type Phase = "idle" | "cover" | "reveal";
@@ -16,8 +15,6 @@ function labelFor(path: string) {
   const p = path.split(/[?#]/)[0];
   const n = [...nav, ...legalNav].find((x) => x.href === p);
   if (n) return n.label;
-  const proj = projects.find((x) => p === `/showcase/${x.slug}`);
-  if (proj) return proj.title;
   return site.shortName;
 }
 

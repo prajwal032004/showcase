@@ -10,7 +10,6 @@ import { Loader } from "@/components/layout/Loader";
 import { ContextMenu } from "@/components/layout/ContextMenu";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { PreviewModal } from "@/components/showcase/PreviewModal";
 import { ChatLauncher } from "@/components/ai/ChatLauncher";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { FaviconMotion } from "@/components/layout/FaviconMotion";
@@ -97,7 +96,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <ContextMenu />
           <ScrollToTop />
-          <PreviewModal />
           <ChatLauncher />
           <RouteTransition />
           <FaviconMotion />

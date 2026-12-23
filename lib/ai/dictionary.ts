@@ -416,7 +416,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     examples: ["do you work with my industry", "have you built for restaurants", "can you make a site for a clinic"],
     answer: "Yes — we design for almost any business: clinics, restaurants, real estate, schools, salons, gyms, law and CA firms, manufacturers, NGOs, hotels, creators and startups. Every site is crafted around your audience, not a template.",
     chips: ["Plan my project", "Show me your work"],
-    link: { label: "See our work", href: "/showcase" },
+    link: { label: "See our work", href: site.workUrl },
   },
   {
     id: "warranty",

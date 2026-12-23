@@ -27,9 +27,7 @@ import {
 } from "lucide-react";
 import { useSmoothScroll, useToast } from "./Providers";
 import { copyText } from "@/lib/utils";
-import { getProject } from "@/lib/projects";
 import { site } from "@/lib/site";
-import { openProjectPreview } from "@/components/showcase/previewBus";
 import { openChat } from "@/components/ai/ChatLauncher";
 import { usePathname } from "next/navigation";
 
@@ -60,8 +58,6 @@ export function ContextMenu() {
     (target: HTMLElement): Group[] => {
       const groups: Group[] = [];
       const selection = window.getSelection()?.toString().trim() ?? "";
-      const projectEl = target.closest<HTMLElement>("[data-project-slug]");
-      const imageEl = target.closest<HTMLElement>("img,[data-ctx-image]");
 
       if (selection) {
         groups.push({
@@ -104,7 +100,7 @@ export function ContextMenu() {
       }
 
       const linkEl = target.closest<HTMLAnchorElement>("a[href]");
-      if (linkEl && !projectEl) {
+      if (linkEl) {
         const href = linkEl.href;
         groups.push({
           title: "Link",
@@ -112,31 +108,6 @@ export function ContextMenu() {
             { id: "open-tab", label: "Open in new tab", icon: ExternalLink, action: () => window.open(href, "_blank", "noopener,noreferrer") },
             { id: "copy-href", label: "Copy link address", icon: LinkIcon, action: async () => toast((await copyText(href)) ? "Link copied" : "Couldn't copy link") },
           ],
-        });
-      }
-
-      if (projectEl) {
-        const slug = projectEl.dataset.projectSlug!;
-        const p = getProject(slug);
-        if (p) {
-          const items: Item[] = [
-            { id: "view", label: "View project", icon: LayoutTemplate, action: () => router.push(`/showcase/${slug}`) },
-            { id: "preview", label: "Quick preview", icon: Eye, action: () => openProjectPreview(slug) },
-            {
-              id: "copy-link",
-              label: "Copy project link",
-              icon: LinkIcon,
-              action: async () =>
-                toast((await copyText(`${window.location.origin}/showcase/${slug}`)) ? "Project link copied" : "Couldn't copy link"),
-            },
-          ];
-          if (p.liveUrl) items.push({ id: "live", label: "Open live site", icon: ExternalLink, action: () => window.open(p.liveUrl, "_blank", "noopener,noreferrer") });
-          groups.push({ title: p.title, items });
-        }
-      } else if (imageEl) {
-        groups.push({
-          title: "Image",
-          items: [{ id: "showcase", label: "Browse the showcase", icon: Eye, action: () => router.push("/showcase") }],
         });
       }
 
@@ -170,10 +141,10 @@ export function ContextMenu() {
         { id: "home", label: "Home", icon: House, action: () => router.push("/") },
         { id: "about", label: "About", icon: User, action: () => router.push("/about") },
         { id: "services", label: "Services", icon: Layers, action: () => router.push("/services") },
-        { id: "showcase", label: "Showcase", icon: LayoutTemplate, action: () => router.push("/showcase") },
+        { id: "work", label: "Our work", icon: LayoutTemplate, action: () => window.location.assign(site.workUrl) },
         { id: "contact", label: "Start a project", icon: Mail, action: () => window.location.assign(site.contactUrl) },
       ].filter((it) => {
-        const href = it.id === "home" ? "/" : it.id === "contact" ? site.contactUrl : `/${it.id}`;
+        const href = it.id === "home" ? "/" : it.id === "contact" || it.id === "work" ? "external" : `/${it.id}`;
         return href === "/" ? pathname !== "/" : !pathname.startsWith(href);
       });
       groups.push({ title: "Go to", items: pages });

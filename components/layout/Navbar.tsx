@@ -7,8 +7,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CalendarClock, ChevronDown, Clock, Copy, Globe2, Mail, MessageSquareText, Sparkles } from "lucide-react";
 import { site, websites } from "@/lib/site";
-import { projects } from "@/lib/projects";
-import { DesktopMockup } from "@/components/showcase/SiteMockup";
 import { founders } from "@/lib/founders";
 import { Logo, LogoMark } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -305,26 +303,7 @@ function MegaPanel({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
         </Link>
       </div>
 
-      {menu.feature === "project" ? (
-        <ul className="col-span-9 grid grid-cols-2 gap-5">
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/showcase/${p.slug}`} onClick={onNavigate} className="group block">
-                <div className="overflow-hidden rounded-2xl">
-                  <DesktopMockup project={p} chrome={false} sizes="30vw" className="shadow-none transition-transform duration-700 group-hover:scale-[1.03]" />
-                </div>
-                <span className="mt-3 flex items-center justify-between gap-4">
-                  <span>
-                    <span className="block text-[1.05rem] font-medium text-ink group-hover:text-deep">{p.short}</span>
-                    <span className="text-sm text-ink/60">{p.industry}</span>
-                  </span>
-                  <ArrowUpRight className="size-5 text-deep transition-transform group-hover:rotate-45" aria-hidden />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : menu.feature === "contact" ? (
+      {menu.feature === "contact" ? (
         <div className="col-span-5">
           <p className="eyebrow mb-3 text-ink/40">How would you like to start?</p>
           <div className="grid grid-cols-2 gap-3">

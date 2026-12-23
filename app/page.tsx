@@ -3,7 +3,6 @@ import { Hero } from "@/components/home/Hero";
 import { BrandPromise } from "@/components/home/BrandPromise";
 import { Statement } from "@/components/home/Statement";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { SelectedWork } from "@/components/home/SelectedWork";
 import { Process } from "@/components/home/Process";
 import { WhyUs } from "@/components/home/WhyUs";
 import { Included } from "@/components/home/Included";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <BrandPromise />
       <Statement />
       <ServicesPreview />
-      <SelectedWork />
       <Process />
       <WhyUs />
       <Included />

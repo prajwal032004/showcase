@@ -1,5 +1,4 @@
 import { services } from "@/lib/services";
-import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 /** Mega-menu content for every top-level nav item. */
@@ -66,18 +65,6 @@ export const navMenus: NavMenu[] = [
           { label: "How it works", href: "/services#stages", desc: "Seven stages" },
           { label: "FAQ", href: "/services#faq", desc: "Quick answers" },
         ],
-      },
-    ],
-  },
-  {
-    href: "/showcase",
-    label: "Work",
-    intro: "Websites we built that are live today.",
-    feature: "project",
-    columns: [
-      {
-        title: "Browse",
-        links: [{ label: "All work", href: "/showcase" }, ...projects.map((p) => ({ label: p.short, href: `/showcase/${p.slug}`, desc: p.industry }))],
       },
     ],
   },
