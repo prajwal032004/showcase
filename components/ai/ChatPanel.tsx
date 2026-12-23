@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Eye, Maximize2, Minimize2, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { respondSmart, welcome, type BotReply, type ChatAction, type Context } from "@/lib/ai/engine";
-import { useSemanticStatus } from "@/components/ai/useSemantic";
 import type { Estimate } from "@/lib/ai/estimator";
 import { planText } from "@/lib/ai/planText";
 import { openProjectPreview } from "@/components/showcase/previewBus";
@@ -65,6 +64,14 @@ function PlanCard({ e }: { e: Estimate }) {
           </motion.li>
         ))}
       </ul>
+      <div className="mt-3 flex gap-1 overflow-hidden rounded-full text-[0.62rem]">
+        {e.phases.map((p, i) => (
+          <span key={p.id} style={{ flexGrow: p.days }} className={cn("basis-0 truncate px-2 py-1", i === 2 ? "bg-ember/30" : "bg-lav/12")} title={`${p.label}: ~${p.days} days`}>
+            {p.label.split(" ")[0]}
+          </span>
+        ))}
+      </div>
+      <p className="mt-2 text-[0.7rem] text-lav/60">{e.tier} scope · shaped most by {e.drivers[0]?.toLowerCase()}</p>
       {features.length > 0 && (
         <>
           <p className="mt-4 text-xs text-lav/70">Features</p>
@@ -116,7 +123,6 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const idRef = useRef(1);
   // Start loading the on-device model as soon as the assistant opens
-  const ai = useSemanticStatus(open);
 
   // Restore session conversation
   useEffect(() => {
@@ -273,14 +279,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             <div className="relative min-w-0 flex-1">
               <p className="font-display text-lg font-medium leading-tight tracking-[-0.02em]">{site.shortName} Assistant</p>
               <p className="flex items-center gap-1.5 text-xs text-lav/65" aria-live="polite">
-                <span
-                  className={cn(
-                    "inline-block size-1.5 rounded-full",
-                    ai === "ready" ? "bg-ember" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40"
-                  )}
-                  aria-hidden
-                />
-                {ai === "ready" ? "Ready to help" : ai === "loading" ? "Getting sharper… you can ask already" : "Ready to help"}
+                <span className="inline-block size-1.5 rounded-full bg-ember" aria-hidden />
+                Ready to help
               </p>
             </div>
             <button type="button" onClick={reset} aria-label="Start a new conversation" className="relative grid size-9 place-items-center rounded-full text-lav/70 hover:bg-lav/10 hover:text-lav">

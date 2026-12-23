@@ -55,14 +55,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const instance = new Lenis({
-      duration: 1.35,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Frame-rate independent easing: responsive under the wheel, no floaty lag at 60/120/144 Hz.
+      lerp: 0.1,
       smoothWheel: true,
-      // Touch keeps native momentum (feels best on phones/tablets), Lenis still drives ScrollTrigger sync.
+      // Touch keeps the device's native momentum (feels best on phones/tablets); Lenis still syncs ScrollTrigger.
       syncTouch: false,
-      touchMultiplier: 1.2,
-      // a touch under 1:1, so long pinned sections glide instead of rushing past
-      wheelMultiplier: 0.85,
+      wheelMultiplier: 1,
       anchors: { offset: -96 },
     });
     instance.on("scroll", ScrollTrigger.update);
@@ -128,7 +126,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     (target, opts) => {
       const offset = opts?.offset ?? -88;
       if (lenis) {
-        lenis.scrollTo(target as never, { offset, immediate: opts?.immediate, duration: 1.4, force: true });
+        lenis.scrollTo(target as never, { offset, immediate: opts?.immediate, duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), force: true });
         return;
       }
       if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });

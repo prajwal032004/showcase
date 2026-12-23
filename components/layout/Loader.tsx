@@ -8,8 +8,8 @@ import { MARK, MARK_COLORS } from "@/lib/brand";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CURTAIN = [0.83, 0, 0.17, 1] as const;
-const MIN_MS = 2100; // long enough to savour the mark and read the tagline
-const HOLD_MS = 620; // the ember seam draws across the screen before it splits
+const MIN_MS = 1500; // long enough to savour the mark and read the tagline
+const HOLD_MS = 480; // the ember seam draws across the screen before it splits
 const PHASES = ["Discover", "Design", "Develop", "Deliver"];
 // Keep the last two words together so the line never ends on a lone word ("You / Deserve.")
 const TAGLINE = site.tagline.replace(/ (\S+)$/, "\u00a0$1").split(" ");
@@ -46,7 +46,7 @@ export function Loader() {
     try {
       repeat = !!sessionStorage.getItem("tevanza-intro");
     } catch {}
-    const minMs = repeat ? 1400 : MIN_MS;
+    const minMs = repeat ? 850 : MIN_MS;
     const start = performance.now();
     let loaded = document.readyState === "complete";
     const onLoad = () => (loaded = true);
@@ -90,7 +90,7 @@ export function Loader() {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    const safety = setTimeout(() => (loaded = true), 3500);
+    const safety = setTimeout(() => (loaded = true), 2400);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(safety);

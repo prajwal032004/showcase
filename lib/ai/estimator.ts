@@ -124,6 +124,14 @@ export type Estimate = {
   confidence: number;
   summary: string;
   notes: string[];
+  /** Working days per stage, in order: how the timeline is made up */
+  phases: { id: string; label: string; days: number }[];
+  /** Scope band the quote will sit in (no amounts: the team writes every quote) */
+  tier: "Starter" | "Standard" | "Extended" | "Bespoke";
+  /** What moves the quote up or down for this project, most important first */
+  drivers: string[];
+  /** Questions worth answering before the call, so the quote is exact */
+  questions: string[];
 };
 
 const NEGATION = /\b(?:no|without|remove|skip|drop|(?:do ?n['’]?t|do not) (?:need|want)|no need (?:for|of))\b\s+(?:any |a |an |the )?([^.,;!?\n]*?)(?=$|[.,;!?\n]|\b(?:but|instead|with)\b)/gi;
@@ -222,6 +230,7 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
   // Timeline
   const baseDays = type === "Landing page" ? 7 : 12;
   const days = baseDays + features.reduce((s, f) => s + f.days, 0) + extraPages;
+  // (the phase breakdown below sums to roughly the same working days)
   const wLow = Math.max(1, Math.round(days / 6));
   const wHigh = Math.max(wLow + 1, Math.round((days * 1.4) / 6));
 
@@ -234,6 +243,40 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
 
   const signals = features.length + (industry ? 1 : 0) + (pageMatch ? 1 : 0) + (type !== "Business website" ? 1 : 0);
   const confidence = Math.min(0.95, 0.35 + signals * 0.12 + Math.min(0.2, raw.length / 600));
+
+  // How the timeline is made up, stage by stage (working days)
+  const featureDays = features.reduce((s, f) => s + f.days, 0);
+  const designHeavy = features.some((f) => ["motion", "branding"].includes(f.id));
+  const phases = [
+    { id: "discover", label: "Discovery & plan", days: type === "Landing page" ? 1 : 2 },
+    { id: "design", label: "Design", days: (type === "Landing page" ? 2 : 4) + Math.ceil(extraPages / 2) + (designHeavy ? 2 : 0) },
+    { id: "build", label: "Build & features", days: (type === "Landing page" ? 3 : 4) + featureDays + Math.floor(extraPages / 2) },
+    { id: "launch", label: "Testing & launch", days: type === "Landing page" ? 1 : 2 },
+  ];
+
+  const tier: Estimate["tier"] = complexity < 30 && pageCount <= 5 ? "Starter" : complexity < 55 && pageCount <= 8 ? "Standard" : complexity < 80 && pageCount <= 15 ? "Extended" : "Bespoke";
+
+  // What shapes the quote, biggest first
+  const drivers: string[] = [];
+  if (pageCount > includedPages) drivers.push(`${pageCount} pages (${extraPages} beyond the usual ${includedPages})`);
+  features
+    .filter((f) => f.weight >= 6)
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 3)
+    .forEach((f) => drivers.push(f.label.replace(/\s*\(.*?\)/g, "")));
+  if (wantsApp) drivers.push("App-like features through third-party tools");
+  if (type === "Website redesign") drivers.push("Moving content from the existing site");
+  if (!drivers.length) drivers.push(type === "Landing page" ? "A single focused page keeps the scope tight" : "Core pages only: the most straightforward scope");
+
+  const has = (id: string) => features.some((f) => f.id === id);
+  const questions: string[] = [];
+  if (!pageMatch && type !== "Landing page") questions.push("Which pages do you definitely need at launch?");
+  if (!has("copy")) questions.push("Do you have the text and photos ready, or should we help write them?");
+  if (has("booking")) questions.push("Do you already use a booking tool we should connect?");
+  if (has("shop")) questions.push("Roughly how many products, and how should people order them?");
+  if (has("i18n")) questions.push("Which languages, and who will provide the translations?");
+  if (!industry) questions.push("What does your business do, and who is the site for?");
+  questions.push("Do you have a launch date in mind?");
 
   const notes: string[] = [];
   if (wantsApp)
@@ -263,9 +306,13 @@ export function analyzeProject(raw: string, semantic: string[] = []): Estimate {
     confidence,
     summary,
     notes,
+    phases,
+    tier,
+    drivers,
+    questions: questions.slice(0, 3),
   };
 }
 
 export function estimateToText(e: Estimate) {
-  return `Here's a starting plan: **${e.summary}**\n${e.pageCount === 1 ? "One focused page" : `Around ${e.pageCount} pages`}, roughly **${e.weeks[0]}–${e.weeks[1]} weeks** from kick-off to launch.${e.notes.length ? `\n\nGood to know: ${e.notes[0]}` : ""}`;
+  return `Here's a starting plan: **${e.summary}**\n${e.pageCount === 1 ? "One focused page" : `Around ${e.pageCount} pages`}, roughly **${e.weeks[0]}–${e.weeks[1]} weeks** from kick-off to launch. That's a **${e.tier}** scope; what shapes your quote most: ${e.drivers.slice(0, 2).join("; ").toLowerCase()}.${e.notes.length ? `\n\nGood to know: ${e.notes[0]}` : ""}`;
 }

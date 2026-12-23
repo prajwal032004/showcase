@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PreviewModal } from "@/components/showcase/PreviewModal";
 import { ChatLauncher } from "@/components/ai/ChatLauncher";
 import { RouteTransition } from "@/components/layout/RouteTransition";
+import { FaviconMotion } from "@/components/layout/FaviconMotion";
 
 const display = Inter_Tight({
   subsets: ["latin"],
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PreviewModal />
           <ChatLauncher />
           <RouteTransition />
+          <FaviconMotion />
         </Providers>
       </body>
     </html>

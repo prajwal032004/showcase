@@ -9,8 +9,7 @@ import { site } from "@/lib/site";
 import { useToast } from "@/components/layout/Providers";
 import { cn, copyText } from "@/lib/utils";
 import { moderate, FORM_MODERATION_MESSAGE } from "@/lib/ai/moderation";
-import { detectFeatures, semanticReady } from "@/lib/ai/semantic";
-import { useSemanticStatus } from "@/components/ai/useSemantic";
+import { detectFeatures } from "@/lib/ai/semantic";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const EXAMPLES = [
@@ -30,15 +29,13 @@ export function ProjectPlanner() {
   const [placeholder, setPlaceholder] = useState("");
   const toast = useToast();
   const timers = useRef<number[]>([]);
-  const [engaged, setEngaged] = useState(false);
-  const ai = useSemanticStatus(engaged); // the model starts loading once the visitor engages
   const [live, setLive] = useState<string[]>([]);
   const [aiIds, setAiIds] = useState<Set<string>>(new Set());
 
   // Live understanding: as the visitor types, show which features the model picked up
   useEffect(() => {
     const desc = text.trim();
-    if (ai !== "ready" || desc.split(/\s+/).length < 4 || moderate(desc).flagged) {
+    if (desc.split(/\s+/).length < 4 || moderate(desc).flagged) {
       setLive([]);
       return;
     }
@@ -52,7 +49,7 @@ export function ProjectPlanner() {
       cancelled = true;
       clearTimeout(t);
     };
-  }, [text, ai]);
+  }, [text]);
 
   // Typewriter placeholder cycling through examples
   useEffect(() => {
@@ -92,7 +89,6 @@ export function ProjectPlanner() {
       toast(FORM_MODERATION_MESSAGE, "error");
       return;
     }
-    setEngaged(true);
     timers.current.forEach(clearTimeout);
     setResult(null);
     setCopied(false);
@@ -100,7 +96,7 @@ export function ProjectPlanner() {
     STAGES.forEach((_, i) => timers.current.push(window.setTimeout(() => setStage(i), i * 380)));
     // Understand the description with the on-device model (waits briefly if it is still loading)
     const minDelay = new Promise((r) => timers.current.push(window.setTimeout(r, STAGES.length * 380 + 150)));
-    const ids = (await semanticReady(2500)) ? await detectFeatures(desc).catch(() => []) : [];
+    const ids = await detectFeatures(desc).catch(() => []);
     await minDelay;
     const est = analyzeProject(desc, ids);
     const keywordOnly = new Set(analyzeProject(desc).features.map((f) => f.id));
@@ -127,15 +123,9 @@ export function ProjectPlanner() {
           Describe your idea and get a website plan.
         </h2>
         <p className="mt-2 max-w-lg text-sm text-lav/65">Runs privately in your browser. Copy the plan and send it to us for a written quote.</p>
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lav/10 px-3 py-1 text-[0.7rem] text-lav/70" aria-live="polite">
-          <span className={cn("size-1.5 rounded-full", ai === "ready" ? "bg-ember" : ai === "loading" ? "animate-pulse bg-lav/60" : "bg-lav/40")} aria-hidden />
-          {ai === "ready"
-            ? "AI ready, just write naturally"
-            : ai === "loading"
-              ? "Loading the AI (one time, about 25 MB)…"
-              : ai === "unavailable"
-                ? "Ready"
-                : "The AI loads when you start typing"}
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lav/10 px-3 py-1 text-[0.7rem] text-lav/70">
+          <span className="size-1.5 rounded-full bg-ember" aria-hidden />
+          On-device AI, instant and private: just write naturally
         </p>
 
         <div className="mt-6 rounded-2xl bg-lav/10 p-1.5 ring-1 ring-lav/15 focus-within:ring-2 focus-within:ring-ember">
@@ -148,7 +138,6 @@ export function ProjectPlanner() {
             value={text}
             data-lenis-prevent
             onChange={(e) => setText(e.target.value)}
-            onFocus={() => setEngaged(true)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
             }}
@@ -209,7 +198,7 @@ export function ProjectPlanner() {
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   <Stat label="Pages" value={result.pageCount === 1 ? "One focused page" : `Around ${result.pageCount}`} />
                   <Stat label="Timeline" value={`${result.weeks[0]}–${result.weeks[1]} weeks`} />
-                  <Stat label="Complexity" value={result.complexityLabel} bar={result.complexity} />
+                  <Stat label="Scope" value={`${result.tier} · ${result.complexityLabel}`} bar={result.complexity} />
                 </div>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div>
@@ -237,6 +226,41 @@ export function ProjectPlanner() {
                           {aiIds.has(f.id) && <span aria-hidden>✦ </span>}
                           {f.label}
                         </motion.li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="mt-5">
+                  <p className="text-sm text-lav/70">How the timeline is made up</p>
+                  <div className="mt-2 flex h-9 w-full overflow-hidden rounded-full ring-1 ring-lav/15">
+                    {result.phases.map((p, i) => (
+                      <motion.div
+                        key={p.id}
+                        initial={{ flexGrow: 0.001 }}
+                        animate={{ flexGrow: p.days }}
+                        transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.08 }}
+                        className={cn("flex min-w-0 basis-0 items-center justify-center px-2 text-[0.68rem]", i % 2 ? "bg-lav/10" : "bg-lav/20", i === 2 && "bg-ember/30")}
+                        title={`${p.label}: about ${p.days} working days`}
+                      >
+                        <span className="truncate">{p.label} · {p.days}d</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-sm text-lav/70">What shapes your quote</p>
+                    <ul className="mt-2 space-y-1.5 text-xs text-lav/85">
+                      {result.drivers.map((d) => (
+                        <li key={d} className="flex gap-2"><span className="mt-1.5 size-1 shrink-0 rounded-full bg-ember" aria-hidden />{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-sm text-lav/70">Good to decide before the call</p>
+                    <ul className="mt-2 space-y-1.5 text-xs text-lav/85">
+                      {result.questions.map((q) => (
+                        <li key={q} className="flex gap-2"><span className="mt-1.5 size-1 shrink-0 rounded-full bg-lav/50" aria-hidden />{q}</li>
                       ))}
                     </ul>
                   </div>

@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  * JSON-LD. Set here on purpose rather than read from the host, so old or preview deployment
  * domains can never become the canonical one. Change this line when a custom domain goes live.
  */
-const OFFICIAL_URL = "https://crafto-official.vercel.app";
+const OFFICIAL_URL = "https://about.tevanza.com";
 const siteUrl = process.env.NODE_ENV === "production" ? OFFICIAL_URL : "http://localhost:3000";
 
 const nextConfig: NextConfig = {
@@ -16,10 +16,10 @@ const nextConfig: NextConfig = {
   // Earlier design concepts are no longer shown; send old links to the work page.
   // Contact, terms and the privacy policy live on the main Tevanza site.
   redirects: async () => [
-    { source: "/contact", destination: "https://tevanza-portfolio.vercel.app/#contact", permanent: false },
+    { source: "/contact", destination: "https://tevanza.com/#contact", permanent: false },
     ...["/terms", "/terms-and-conditions", "/privacy-policy"].map((source) => ({
       source,
-      destination: "https://tevanza-portfolio.vercel.app/terms/",
+      destination: "https://tevanza.com/terms/",
       permanent: false,
     })),
     ...["maison-aurelle", "flowboard", "ember-roast", "arden-residences", "studio-noor", "kinetic-labs"].map((slug) => ({

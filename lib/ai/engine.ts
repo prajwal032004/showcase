@@ -18,7 +18,7 @@ import { founders } from "@/lib/founders";
 import { analyzeProject, estimateToText, hasProjectSignal, type Estimate, nextIdeas } from "./estimator";
 import { SYNONYMS as DICT_SYNONYMS, KNOWLEDGE } from "./dictionary";
 import { moderate, boundaryReply } from "./moderation";
-import { bestMatch, detectFeatures, getSemanticStatus } from "./semantic";
+import { bestMatch, detectFeatures } from "./semantic";
 
 export type ChatAction =
   | { kind: "navigate"; label: string; href: string }
@@ -456,11 +456,11 @@ export async function respondSmart(input: string, ctx: Context): Promise<{ reply
     };
   }
   let hint: Hint | undefined;
-  if (getSemanticStatus() === "ready" && text.length > 2) {
+  if (text.length > 2) {
     try {
       const [m, features] = await Promise.all([bestMatch(text, intentGroups()), detectFeatures(text)]);
-      hint = { features, near: m && m.score >= 0.3 ? m.id : undefined };
-      if (m && m.score >= 0.45 && m.margin >= 0.04) Object.assign(hint, { intent: m.id, sim: m.score });
+      hint = { features, near: m && m.score >= 0.18 ? m.id : undefined };
+      if (m && m.score >= 0.26 && m.margin >= 0.06) Object.assign(hint, { intent: m.id, sim: m.score });
     } catch {
       hint = undefined;
     }

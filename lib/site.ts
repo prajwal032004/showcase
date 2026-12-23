@@ -21,11 +21,11 @@ export const site = {
   url: (process.env.SITE_URL_RESOLVED || "http://localhost:3000").replace(/\/$/, ""),
   email: "tevanza@zohomail.in",
   /** Every "contact" and "start a project" link on this site goes to the enquiry form here */
-  contactUrl: "https://tevanza-portfolio.vercel.app/#contact",
+  contactUrl: "https://tevanza.com/#contact",
   /** The studio's work page: the home page's "Our work" section links here */
-  workUrl: "https://tevanza-portfolio.vercel.app/work/",
+  workUrl: "https://tevanza.com/work/",
   /** The studio's terms of service and privacy policy */
-  termsUrl: "https://tevanza-portfolio.vercel.app/terms/",
+  termsUrl: "https://tevanza.com/terms/",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide
   location: "Bengaluru, India · Working worldwide",
   locale: "en_IN",
