@@ -3,7 +3,7 @@
  *  OUR WORK — live client websites only, in display order.
  *
  *  Known to the assistant. Screens and case studies live on the
- *  main site: tevanza.com/work.
+ *  main site: tevanza-portfolio.vercel.app/work.
  * ─────────────────────────────────────────────────────────────
  */
 

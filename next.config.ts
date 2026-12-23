@@ -22,8 +22,8 @@ const nextConfig: NextConfig = {
       permanent: false,
     })),
     // Our work lives on the main site now.
-    { source: "/showcase", destination: "https://tevanza.com/work/", permanent: true },
-    { source: "/showcase/:path*", destination: "https://tevanza.com/work/", permanent: true },
+    { source: "/showcase", destination: "https://tevanza-portfolio.vercel.app/work/", permanent: false },
+    { source: "/showcase/:path*", destination: "https://tevanza-portfolio.vercel.app/work/", permanent: false },
   ],
   env: { SITE_URL_RESOLVED: siteUrl },
 };

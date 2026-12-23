@@ -23,7 +23,7 @@ export const site = {
   /** Every "contact" and "start a project" link on this site goes to the enquiry form here */
   contactUrl: "https://tevanza.com/#contact",
   /** The studio's work page: the home page's "Our work" section links here */
-  workUrl: "https://tevanza.com/work/",
+  workUrl: "https://tevanza-portfolio.vercel.app/work/",
   /** The studio's terms of service and privacy policy */
   termsUrl: "https://tevanza.com/terms/",
   phone: "", // e.g. "+91 00000 00000" — leave empty to hide
